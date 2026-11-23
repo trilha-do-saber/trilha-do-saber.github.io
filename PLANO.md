@@ -11,6 +11,7 @@ Legenda: [x] publicada · [ ] a fazer
 ### Matemática
 - [x] Dezenas e unidades (EF02MA01)
 - [x] Antes e depois (EF02MA01)
+- [x] Reforço: Antes e depois, a trilha do sapo (EF02MA01) · lote 13
 - [x] Maior ou menor (EF02MA01)
 - [x] Somar sem reserva (EF02MA06)
 - [x] Subtrair sem reserva (EF02MA06)

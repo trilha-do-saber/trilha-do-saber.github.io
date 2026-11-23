@@ -1921,6 +1921,149 @@ CC_APROF.push(
    practice:['cc1s4Exper','cc1s4Exper','cc1s4Exper','cc1s4Exper','cc1s4Exper','cc1s4Exper'],quiz:['cc1s4Exper','cc1s4Exper','cc1s4Exper','cc1s4Exper','cc1s4Exper']},
 );
 
+/* ================= LOTE 13 · 22/11/2026 · reforço de antes e depois, bancos ampliados, cumprimentos em inglês ================= */
+Object.assign(GEN,{
+  antesOuDepois(){const L=LIM[nv('Antes e depois')],y=rnd(2,L-1),x=Math.random()<.5?y-1:y+1,r=x<y?'Antes':'Depois';
+    return{skill:'Antes e depois',text:`O ${x} vem ANTES ou DEPOIS do ${y}?`,visual:numline([Math.min(x,y),Math.max(x,y)],x<y?0:1),desc:`${x} antes ou depois de ${y}`,optClass:'txt',
+    options:shuffle(['Antes','Depois'].map(v=>({v,label:v,ok:v===r,type:v===r?null:'confundiu antes com depois'}))),
+    hint:'Na fila de números, quem é menor vem antes. Quem é maior vem depois.',explain:x<y?`${x} é um a menos que ${y}, então vem ANTES.`:`${x} é um a mais que ${y}, então vem DEPOIS.`}},
+  sapoPula:comoNum(()=>{const L=LIM[nv('Antes e depois')],fr=Math.random()<.5,n=fr?rnd(1,L-1):rnd(2,L),r=fr?n+1:n-1;
+    return{skill:'Antes e depois',text:`O sapinho está no ${n}. Ele pula 1 casa para ${fr?'a FRENTE':'TRÁS'}. Em que número ele para?`,visual:`<div class="emo" style="font-size:44px">🐸${fr?'➡️':'⬅️'}</div>`+numline([n-1,n,n+1],1),desc:`sapo no ${n} ${fr?'frente':'trás'}`,
+    options:opts(r,[{v:fr?n-1:n+1,type:'confundiu antes com depois'},{v:n,type:'repetiu o último'},{v:fr?n+2:n-2,type:'errou por 1'}]),
+    hint:fr?'Para a frente é o número DEPOIS: um a mais.':'Para trás é o número ANTES: um a menos.',explain:fr?`Pular para a frente é ir para o número depois: ${n} mais 1 dá ${r}.`:`Pular para trás é ir para o número antes: ${n} menos 1 dá ${r}.`}}),
+  viradaDezena:comoNum(()=>{const max=nv('Antes e depois')===1?50:90,dep=Math.random()<.5;
+    if(dep){const n=rnd(0,max/10-1)*10+9,r=n+1;return{skill:'Antes e depois',text:`Qual número vem logo depois do ${n}?`,visual:numline([n-1,n,'?']),desc:`virada depois de ${n}`,
+      options:opts(r,[{v:n-1,type:'confundiu antes com depois'},{v:n+11,type:'pulou uma dezena'},{v:n+2,type:'errou por 1'}]),
+      hint:'Quando as unidades chegam no 9, a dezena muda.',explain:`Depois do ${n} as unidades acabam. Juntamos 10 e a dezena sobe: vem o ${r}.`}}
+    const n=rnd(1,max/10)*10,r=n-1;return{skill:'Antes e depois',text:`Qual número vem logo antes do ${n}?`,visual:numline(['?',n,n+1]),desc:`virada antes de ${n}`,
+      options:opts(r,[{v:n+1,type:'confundiu antes com depois'},{v:n-11,type:'pulou uma dezena'},{v:n-2,type:'errou por 1'}]),
+      hint:'Antes de um número redondo vem um número que termina em 9.',explain:`Antes do ${n} vem o ${r}: a dezena anterior termina no 9.`}}),
+  entreNum:comoNum(()=>{const L=LIM[nv('Antes e depois')],a=rnd(1,L-2),r=a+1;
+    return{skill:'Antes e depois',text:`Qual número fica entre o ${a} e o ${a+2}?`,visual:numline([a,'?',a+2]),desc:`entre ${a} e ${a+2}`,
+    options:opts(r,[{v:a-1,type:'contou um a menos'},{v:a+3,type:'contou um a mais'},{v:r+10,type:'confundiu vizinho com dezena'}]),
+    hint:'É o número depois do primeiro e antes do último.',explain:`Depois do ${a} vem o ${r}, e depois do ${r} vem o ${a+2}. O do meio é ${r}.`}}),
+});
+MAT_LESSONS.splice(MAT_LESSONS.findIndex(l=>l.id==='vizinhos')+1,0,
+  {id:'antes-depois-sapo',titulo:'Antes e depois: a trilha do sapo',icone:'🐸',bncc:'EF02MA01',
+   slides:[{t:'Imagine uma trilha de números no chão. Pular para a FRENTE é ir para o número DEPOIS: um a mais.',v:'<div class="emo" style="font-size:44px">🐸➡️</div>'+numline([12,13,14,15,16],3)},
+    {t:'Pular para TRÁS é ir para o número ANTES: um a menos. Antes do 14 vem o 13.',v:'<div class="emo" style="font-size:44px">⬅️🐸</div>'+numline([12,13,14,15,16],1)},
+    {t:'Atenção no 9! Depois do 29 as unidades acabam e a dezena muda: vem o 30. E antes do 40 vem o 39.',v:numline([28,29,30,31],2)}],
+   practice:['antesOuDepois','sapoPula','antesOuDepois','sapoPula','entreNum','viradaDezena'],quiz:['sapoPula','entreNum','viradaDezena','depois','antes']});
+/* bancos ampliados (ela já viu metade ou mais) */
+addBanco('corpo',[
+ ['Qual sentido usamos para sentir o cheiro de uma flor?','Olfato',['Audição','Paladar'],'🌸','Sentimos o cheiro com o nariz. Esse sentido se chama olfato.'],
+ ['Qual sentido usamos para ver as cores?','Visão',['Tato','Olfato'],'🌈','Vemos as cores com os olhos. Esse sentido é a visão.'],
+ ['Qual sentido nos diz se a comida é doce ou salgada?','Paladar',['Audição','Visão'],'🍬','A língua sente o gosto. Esse sentido é o paladar.'],
+ ['Onde fica o cotovelo?','No braço',['Na perna','No pé'],'💪','O cotovelo é a dobra do meio do braço.'],
+ ['O que a pele faz pelo nosso corpo?','Cobre e protege o corpo',['Faz a gente ouvir','Bombeia o sangue'],'🖐️','A pele cobre o corpo todo e protege o que está dentro.'],
+ ['Por que cada pessoa deve usar a sua própria escova de dentes?','Para não passar germes de uma pessoa para outra',['Porque a dos outros é feia','Para a escova durar menos'],'🪥','Cada um usa a sua escova para não trocar germes.'],
+ ['Antes de comer uma fruta, o que devemos fazer com ela?','Lavar bem',['Jogar no chão','Guardar no bolso'],'🍎','Lavamos a fruta para tirar a sujeira e os germes.'],
+ ['O que os músculos nos ajudam a fazer?','Mexer o corpo',['Ver as cores','Sentir cheiro'],'🏃','Os músculos puxam os ossos, e assim mexemos o corpo.'],
+ ['Qual destes é um bom hábito para a saúde?','Brincar ao ar livre e se mexer',['Ficar o dia todo sentado na tela','Dormir muito tarde todo dia'],'⚽','Mexer o corpo e brincar ao ar livre deixa o corpo forte.'],
+ ['Quando tossimos, devemos cobrir a boca com...','O braço',['A mão do amigo','Nada'],'🤧','Cobrir com o braço segura os germes e não suja as mãos.'],
+ ['Onde ficam as costelas?','No peito, protegendo o coração e os pulmões',['Nos pés','Nas orelhas'],'🫁','As costelas são ossos do peito. Elas protegem o coração e os pulmões.'],
+ ['Quantos dedos temos nas duas mãos juntas?','10',['5','20'],'🙌','São 5 dedos em cada mão. 5 mais 5 dá 10.']],'confundiu o conceito');
+addBanco('plantas',[
+ ['Qual destes alimentos é um caule?','Cana-de-açúcar',['Cenoura','Tomate'],'🎋','A cana-de-açúcar é o caule da planta. É dela que vem o açúcar.'],
+ ['Qual destes alimentos é feito de flores?','Brócolis',['Batata','Laranja'],'🥦','O brócolis que comemos é um monte de florzinhas fechadas.'],
+ ['O que a semente precisa para começar a brotar?','Água e calor',['Frio e escuridão total','Açúcar'],'🌱','Com água e um pouco de calor, a semente acorda e brota.'],
+ ['Para que servem as cores e o cheiro das flores?','Para atrair abelhas e borboletas',['Para assustar a chuva','Para fazer sombra'],'🌺','Cores e cheiros chamam os insetos, que levam o pólen de flor em flor.'],
+ ['Qual destes animais espalha sementes quando come frutas?','Os pássaros',['O tubarão','A baleia'],'🐦','Os pássaros comem frutas e soltam as sementes em outros lugares. Assim nascem plantas novas.'],
+ ['Uma planta no vaso cresce virando para...','O lado da luz',['O lado escuro','O chão'],'🪴','A planta cresce na direção da luz, porque precisa dela para fazer o seu alimento.'],
+ ['O que acontece se regarmos uma planta com água demais, todo dia?','A raiz pode apodrecer',['Ela vira árvore na hora','Ela dá chocolate'],'💧','Água demais encharca a terra e a raiz pode estragar. Cada planta precisa da água certa.'],
+ ['Qual destas é uma árvore que dá frutos?','Mangueira',['Grama','Samambaia'],'🥭','A mangueira é uma árvore e dá manga.'],
+ ['As plantas são seres vivos porque...','Nascem, crescem, se reproduzem e morrem',['Ficam paradas','São verdes'],'🌳','Todo ser vivo nasce, cresce, se reproduz e morre. As plantas também.'],
+ ['O que segura a árvore firme no chão quando venta?','As raízes',['As flores','Os frutos'],'🌬️','As raízes se espalham embaixo da terra e seguram a árvore firme.'],
+ ['O que é adubo?','Alimento para a terra, que ajuda a planta',['Um tipo de inseto','Uma flor azul'],'🧺','O adubo deixa a terra mais rica, e a planta cresce mais forte.']],'confundiu as partes da planta');
+addBanco('sol',[
+ ['Onde o Sol aparece de manhã cedinho?','Baixinho, perto do horizonte',['Bem no alto do céu','Embaixo da terra'],'🌅','De manhã o Sol aparece baixinho, perto do horizonte, e vai subindo.'],
+ ['A sombra fica do mesmo lado da luz ou do outro lado?','Do outro lado',['Do mesmo lado da luz','Em cima do objeto'],'🔦','A luz bate no objeto e a sombra aparece atrás dele, do lado oposto.'],
+ ['Uma janela de vidro deixa a luz passar. Ela faz uma sombra bem escura?','Não, a luz atravessa o vidro',['Sim, bem preta','Sim, mais escura que a de uma parede'],'🪟','O vidro transparente deixa a luz passar. Por isso quase não faz sombra.'],
+ ['Qual destes faz sombra no chão?','Uma árvore no sol',['O ar','A luz da lanterna'],'🌳','A árvore bloqueia a luz do Sol e faz sombra no chão.'],
+ ['O que acontece com a sombra quando uma nuvem tapa o Sol?','Ela fica fraquinha ou some',['Ela fica mais escura','Ela vira água'],'☁️','Sem a luz forte do Sol, a sombra quase desaparece.'],
+ ['O Sol esquenta a Terra e nos dá...','Luz e calor',['Chuva e neve','Frio e escuro'],'☀️','O Sol é uma estrela que dá luz e calor para a Terra.'],
+ ['Quando é noite no Brasil, o Sol...','Está iluminando o outro lado da Terra',['Apagou','Caiu no mar'],'🌍','A Terra gira. Quando o nosso lado fica longe do Sol, é noite aqui e dia do outro lado.'],
+ ['Quanto tempo a Terra leva para dar uma volta nela mesma?','Um dia',['Uma semana','Um minuto'],'🔄','A Terra dá uma volta inteira em um dia. Por isso temos dia e noite.'],
+ ['Por que as plantas precisam do Sol?','Para fazer o seu alimento',['Para dormir','Para ficar com frio'],'🌻','Com a luz do Sol, as plantas fazem o próprio alimento nas folhas.'],
+ ['Para fazer a sombra de um boneco com a lanterna, o boneco fica...','Entre a lanterna e a parede',['Atrás da parede','Dentro da lanterna'],'🧸','O boneco precisa ficar no caminho da luz, entre a lanterna e a parede.'],
+ ['Qual destes também dá luz, como o Sol?','Uma lâmpada acesa',['Uma pedra','Um livro'],'💡','A lâmpada acesa produz luz. A pedra e o livro não.']],'confundiu dia, noite e sombra');
+addBanco('tempo',[
+ ['A festa do seu próximo aniversário está no...','Futuro',['Passado','Presente'],'🎂','Ainda não aconteceu, então está no futuro.'],
+ ['O café da manhã que você tomou hoje cedo já está no...','Passado',['Futuro','Presente'],'🥣','Já aconteceu, então é passado.'],
+ ['Agora você está respondendo esta pergunta. Isso é o...','Presente',['Passado','Futuro'],'📱','O que acontece agora é o presente.'],
+ ['Quantos dias tem uma semana?','7',['5','10'],'📅','A semana tem 7 dias, de domingo a sábado.'],
+ ['Depois da noite vem a...','Manhã',['Tarde','Noite de novo'],'🌄','Depois da noite o Sol nasce e começa a manhã.'],
+ ['O que mostra que uma pessoa cresceu?','Fotos de quando ela era menor',['Um copo de água','Uma bola nova'],'📷','Comparando fotos antigas e novas, vemos como a pessoa cresceu.'],
+ ['Qual é a ordem certa da vida de uma pessoa?','Bebê, criança, adulto, idoso',['Adulto, bebê, idoso, criança','Idoso, criança, bebê, adulto'],'👶','Primeiro somos bebês, depois crianças, adultos e, por fim, idosos.'],
+ ['Quantos anos tem uma década?','10',['2','100'],'🔟','Uma década são 10 anos.'],
+ ['Qual destes conta a história da família?','O álbum de fotos dos avós',['A lista do mercado','O controle da TV'],'📔','O álbum guarda fotos e lembranças de muitos anos da família.'],
+ ['O ano em que você nasceu é passado ou futuro?','Passado',['Futuro','Presente'],'🍼','Você já nasceu, então esse ano já passou.'],
+ ['Antes do 2º ano, a criança estuda no...','1º ano',['3º ano','5º ano'],'🏫','O 1º ano vem antes do 2º ano.']],'confundiu passado, presente e futuro');
+addBanco('antigamente',[
+ ['Antes do avião, como as pessoas cruzavam o oceano?','De navio',['De carro','De bicicleta'],'⛵','Antigamente as viagens longas pelo mar eram de navio e demoravam muitos dias.'],
+ ['Antigamente, para escrever, muitas pessoas usavam...','Pena com tinta',['Tablet','Teclado de computador'],'🪶','Molhavam a pena na tinta para escrever no papel.'],
+ ['Antes do fogão a gás, muitas casas cozinhavam no...','Fogão a lenha',['Micro-ondas','Forno elétrico'],'🔥','O fogão a lenha queimava madeira para cozinhar.'],
+ ['Qual destas é uma brincadeira antiga de pular?','Pular corda',['Jogo de celular','Videogame de dança'],'🪢','Pular corda é brincadeira antiga, brincada até hoje.'],
+ ['Como as crianças faziam pipa antigamente?','Com papel, varetas e linha',['Comprando pela internet','Imprimindo numa máquina'],'🪁','A pipa era feita em casa com papel, varetas e linha.'],
+ ['O que é mais novo?','O celular',['O rádio','A carta'],'📱','O celular foi inventado bem depois do rádio e da carta.'],
+ ['Antigamente, como as pessoas tiravam fotos?','Com máquina de filme, que precisava revelar',['Com o celular','Com o tablet'],'📷','A foto ficava num filme e precisava ser revelada para virar papel.'],
+ ['Esconde-esconde e pega-pega são brincadeiras...','Antigas, que ainda brincamos hoje',['Que só existem no tablet','Que ninguém conhece'],'🙈','Essas brincadeiras passam dos avós para os pais e para os filhos.'],
+ ['Antes do ônibus e do carro, quem puxava as carroças?','Cavalos e bois',['Motores elétricos','Aviões'],'🐴','Animais fortes puxavam as carroças.'],
+ ['Antes da internet, onde as pessoas procuravam informações?','Em livros e enciclopédias',['No celular','No tablet'],'📚','Elas consultavam livros grandes chamados enciclopédias.'],
+ ['Antigamente, o que muitas crianças levavam para escrever na escola?','Uma lousinha e giz',['Um tablet','Um notebook'],'📝','Antigamente muitas crianças escreviam numa lousinha com giz.']],'confundiu antigamente com hoje');
+addBanco('transportes',[
+ ['Qual transporte voa e tem uma hélice grande em cima?','Helicóptero',['Navio','Trem'],'🚁','O helicóptero voa com a hélice que gira em cima dele.'],
+ ['Qual transporte leva as crianças até a escola?','Ônibus escolar',['Avião','Navio'],'🚌','O ônibus escolar leva as crianças para a escola.'],
+ ['Qual destes é um meio de transporte aquático?','Canoa',['Moto','Patinete'],'🛶','A canoa anda na água. É transporte aquático.'],
+ ['Qual destes é um meio de transporte aéreo?','Balão de ar quente',['Metrô','Carroça'],'🎈','O balão voa pelo ar. É transporte aéreo.'],
+ ['Para falar com a vovó que mora longe e ver o rosto dela, usamos...','Chamada de vídeo',['Carta','Bilhete'],'📹','Na chamada de vídeo dá para ver e ouvir a pessoa na hora.'],
+ ['O que o sinal amarelo quer dizer para os carros?','Atenção, vai fechar',['Acelerar bem rápido','Pode estacionar'],'🚦','O amarelo avisa que logo vai ficar vermelho.'],
+ ['O jornal é um meio de...','Comunicação',['Transporte','Alimentação'],'📰','O jornal leva notícias para as pessoas. É um meio de comunicação.'],
+ ['Qual transporte não precisa de combustível?','Bicicleta',['Caminhão','Avião'],'🚲','A bicicleta anda com a força das pernas.'],
+ ['O que devemos fazer dentro do ônibus andando?','Ficar sentado ou segurar firme',['Correr pelo corredor','Pendurar na janela'],'🚍','Sentar ou segurar firme evita quedas.'],
+ ['Qual destes leva pessoas e carros de um lado do rio para o outro?','Balsa',['Bicicleta','Patinete'],'⛴️','A balsa atravessa o rio levando pessoas e carros.'],
+ ['Para chamar os bombeiros pelo telefone, ligamos para o...','193',['100','555'],'🚒','No Brasil, o número dos bombeiros é 193.']],'confundiu os meios de transporte');
+addBanco('lugares',[
+ ['Onde as pessoas guardam dinheiro com segurança?','No banco',['Na padaria','Na praça'],'🏦','O banco guarda o dinheiro das pessoas com segurança.'],
+ ['Onde levamos um cachorro doente?','No veterinário',['Na escola','No correio'],'🐶','O veterinário é o médico dos animais.'],
+ ['Onde o carro enche o tanque de combustível?','No posto de gasolina',['Na biblioteca','Na farmácia'],'⛽','O carro abastece no posto de gasolina.'],
+ ['Qual lugar da cidade tem muitas árvores, trilhas e espaço para brincar?','O parque',['O estacionamento','O banco'],'🌳','O parque tem árvores e espaço para brincar e passear.'],
+ ['O Paraná fica em qual região do Brasil?','Sul',['Norte','Nordeste'],'🧭','O Paraná fica na Região Sul, junto com Santa Catarina e Rio Grande do Sul.'],
+ ['Qual oceano banha o litoral do Brasil?','Oceano Atlântico',['Oceano Pacífico','Oceano Índico'],'🌊','O Brasil fica de frente para o Oceano Atlântico.'],
+ ['O que a cidade tem mais do que o campo?','Prédios, ruas e carros',['Plantações e vacas','Florestas fechadas'],'🏙️','Na cidade há mais construções, ruas e carros. No campo, mais plantações.'],
+ ['Onde assistimos a um filme numa tela bem grande?','No cinema',['No hospital','No posto de saúde'],'🎬','O cinema tem uma tela grande para ver filmes.'],
+ ['Quem cuida da segurança nas ruas?','A polícia',['O padeiro','O carteiro'],'👮','Os policiais ajudam a manter as pessoas seguras.'],
+ ['Qual destes é um elemento da natureza?','Uma cachoeira',['Um semáforo','Uma ponte'],'💧','A cachoeira é feita pela natureza. O semáforo e a ponte foram construídos pelas pessoas.'],
+ ['Onde as pessoas se reúnem para orar e louvar a Deus?','Na igreja',['No supermercado','No posto de gasolina'],'⛪','A igreja é o lugar onde as pessoas se reúnem para orar e louvar a Deus.']],'confundiu os lugares');
+addBanco('cc1s1Biblia',[
+ ['O que Deus criou no primeiro dia, segundo a Bíblia?','A luz',['Os peixes','As pessoas'],'💡','No primeiro dia Deus disse: haja luz. E a luz apareceu.'],
+ ['No sexto dia da criação, Deus fez os animais da terra e...','O homem e a mulher',['O Sol e a Lua','Os peixes'],'👫','No sexto dia Deus fez os animais da terra e as pessoas.'],
+ ['O que Deus fez no sétimo dia?','Descansou',['Criou o mar','Fez a arca'],'😌','No sétimo dia Deus descansou de tudo o que tinha feito.'],
+ ['Quem foram os dois primeiros filhos de Adão e Eva?','Caim e Abel',['Davi e Golias','Moisés e Arão'],'👦','Adão e Eva tiveram os filhos Caim e Abel.'],
+ ['Quanto tempo choveu no dilúvio?','40 dias e 40 noites',['3 dias','100 anos'],'🌧️','A Bíblia conta que choveu 40 dias e 40 noites.'],
+ ['Quem entrou na arca com Noé?','A família dele e os animais',['Só os peixes','Ninguém'],'🚢','Noé entrou na arca com a esposa, os filhos, as noras e os animais.'],
+ ['O que o arco-íris lembra, segundo a Bíblia?','A promessa de Deus de não mandar outro dilúvio',['Que vai chover chocolate','Que o Sol está bravo'],'🌈','Deus prometeu que não mandaria outro dilúvio, e o arco-íris é o sinal dessa promessa.'],
+ ['De que Deus formou Adão, segundo a Bíblia?','Do pó da terra',['De ouro','De nuvem'],'🌍','A Bíblia conta que Deus formou o homem do pó da terra e soprou nele a vida.'],
+ ['Na criação, o que Deus achou de tudo o que fez?','Que era muito bom',['Que estava feio','Que precisava jogar fora'],'✨','A Bíblia diz que Deus viu tudo o que tinha feito, e era muito bom.'],
+ ['Por que as pessoas quiseram construir a Torre de Babel?','Para ficarem famosas e chegarem até o céu',['Para guardar comida','Para os animais morarem'],'🗼','Elas queriam fama e uma torre até o céu, mas Deus confundiu as línguas.']],'confundiu as histórias da Bíblia');
+addBanco('cc1s1Exper',[
+ ['Se o copinho ficar num armário escuro, a plantinha fica...','Amarelada e fraca',['Mais verde','Cheia de flores na hora'],'🌑','Sem luz a planta não consegue fazer o seu alimento e fica amarelada.'],
+ ['O que o cientista faz enquanto espera o experimento?','Observa e anota',['Esquece dele','Mexe em tudo toda hora'],'📝','Observar e anotar ajuda a descobrir o que mudou.'],
+ ['A casca do feijão serve para...','Proteger a plantinha lá dentro',['Dar cheiro','Fazer barulho'],'🫘','A casca é como uma capa que protege a plantinha.'],
+ ['Antes de brotar, o feijão no algodão molhado fica...','Maior e inchado',['Menor e seco','Azul'],'💧','O feijão bebe água e incha antes de brotar.'],
+ ['Quando aparecem as folhas, de que cor elas são?','Verdes',['Pretas','Transparentes'],'🍃','As folhas são verdes, prontas para pegar a luz do Sol.'],
+ ['Antes do experimento, o nosso palpite sobre o que vai acontecer se chama...','Hipótese',['Bagunça','Lanche'],'🤔','A hipótese é o nosso palpite. Depois o experimento mostra se acertamos.'],
+ ['Depois que cresce bastante, a plantinha de feijão precisa ir para...','Um vaso com terra',['A geladeira','Uma gaveta'],'🪴','No vaso com terra, as raízes acham água e alimento para crescer.'],
+ ['Os feijões novos que a planta faz nascem dentro da...','Vagem',['Raiz','Folha'],'🫛','A planta de feijão dá flores, e delas nascem as vagens com feijões dentro.'],
+ ['Algodão cheio de água, como uma piscina, pode...','Estragar o feijão',['Fazer o feijão voar','Fazer o feijão virar flor na hora'],'🌊','Água demais tira o ar, e o feijão pode apodrecer. O algodão só precisa ficar úmido.'],
+ ['Por que deixamos o copinho perto da janela?','Para a plantinha receber luz',['Para o feijão ver a rua','Para esfriar o algodão'],'🪟','Depois que as folhas nascem, a planta precisa de luz.']],'confundiu o que aconteceu no experimento');
+/* cumprimentos em inglês: ela já viu quase todas as perguntas */
+ING_VOC.ola.push(['Hi','oi','🙂'],['Good evening','boa noite (chegando)','🌆'],['How are you?','como vai você?','🤗'],['I am fine','eu estou bem','😊'],
+  ['Nice to meet you','prazer em conhecer','🤝'],['See you later','até mais tarde','⏰'],['Excuse me','com licença','🙇'],['My name is','meu nome é','📛']);
+MISSOES.push(
+  {icone:'🐸',materia:'Matemática',texto:'Faça uma trilha de números de 1 a 30 com papeizinhos no chão. Pule para a frente e para trás e diga em voz alta: depois do 19 vem…, antes do 30 vem…'},
+  {icone:'🔦',materia:'Ciências',texto:'À noite, com uma lanterna, faça a sombra de um brinquedo na parede ficar grande e depois pequena. Conte para a família como conseguiu.'});
+
 MAT_LESSONS.forEach(l=>l.subject='Matemática');POR_LESSONS.forEach(l=>l.subject='Português');CIE_LESSONS.forEach(l=>l.subject='Ciências');FIN_LESSONS.forEach(l=>l.subject='Dinheiro');LOG_LESSONS.forEach(l=>l.subject='Lógica');ING_LESSONS.forEach(l=>l.subject='Inglês');HIS_LESSONS.forEach(l=>l.subject='História');GEO_LESSONS.forEach(l=>l.subject='Geografia');
 SUBJECTS[0].lessons=MAT_LESSONS;Object.assign(SUBJECTS[1],{lessons:POR_LESSONS,ready:true,ano:'2º ano'});
 Object.assign(SUBJECTS[2],{lessons:CIE_LESSONS,ready:true,ano:'2º ano'});
