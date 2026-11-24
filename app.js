@@ -369,6 +369,15 @@ const praticaDe=k=>{const[c,s]=k.split('|');return praticas().find(r=>String(r.c
 const experAtuais=()=>{if(typeof CC_EXPER==='undefined')return[];const lib=MEMINFO.lib;for(let i=lib.length-1;i>=0;i--){const xs=CC_EXPER.filter(e=>e.cc===lib[i].k);if(xs.length)return xs}return[]};
 const experFeito=id=>store.diario().find(r=>r.tipo==='experimento'&&r.ref===id);
 const praticaAtual=()=>{const lib=MEMINFO.lib;for(let i=lib.length-1;i>=0;i--){const p=praticaDe(lib[i].k);if(p)return p}return null};
+/* o que ficou de semanas anteriores (já liberadas) e o Pedro ainda não marcou como feito: continua na tela dela */
+function ccAtrasados(){const lib=MEMINFO.lib||[],atu=new Set(experAtuais().map(e=>e.id)),pa=praticaAtual(),out=[];
+  lib.forEach(w=>{const p=praticaDe(w.k);if(p&&!p.feita&&(!pa||p.id!==pa.id))out.push({tipo:'maos',k:w.k,p});
+    (typeof CC_EXPER!=='undefined'?CC_EXPER:[]).filter(e=>e.cc===w.k&&!atu.has(e.id)&&!experFeito(e.id)).forEach(e=>out.push({tipo:'exp',k:w.k,e}))});
+  return out}
+function ccAtrasadosHTML(){const it=ccAtrasados();if(!it.length)return '';const sem=k=>{const[c,s]=String(k).split('|');return `C${c} · S${s}`};
+  return `<div class="mini" style="align-items:flex-start;flex-direction:column;gap:6px;background:#FFF7E6"><b>📌 Ainda falta fazer (semanas anteriores)</b>${it.map(x=>x.tipo==='exp'
+    ?`<details style="width:100%"><summary style="cursor:pointer;font-weight:800">🧪 ${esc(x.e.titulo)} <span class="pill mid" style="font-size:12px">${sem(x.k)}</span></summary><small><i>${esc(x.e.pergunta)}</i></small>${x.e.passos.map((y,i)=>`<small style="display:block">${i+1}. ${esc(y)}</small>`).join('')}<small style="display:block">🧺 ${esc(x.e.materiais.join(', '))}</small><button class="speak" data-act="sayexper" data-arg="${x.e.id}" aria-label="Ouvir o experimento">🔊</button></details>`
+    :`<details style="width:100%"><summary style="cursor:pointer;font-weight:800">🖐️ ${esc(x.p.titulo)} <span class="pill mid" style="font-size:12px">${sem(x.k)}</span></summary>${(x.p.passos||[]).map((y,i)=>`<small style="display:block">${i+1}. ${esc(y)}</small>`).join('')}${x.p.materiais&&x.p.materiais.length?`<small style="display:block">🧺 ${esc(x.p.materiais.join(', '))}</small>`:''}<button class="speak" data-act="saymaos" data-arg="${esc(x.p.id)}" aria-label="Ouvir a atividade">🔊</button></details>`).join('')}</div>`}
 function maosParentHTML(){
   const ps=praticas().sort((a,b)=>String(a.ciclo).localeCompare(String(b.ciclo))||a.semana-b.semana);
   return `<hr style="border:0;border-top:2px dashed #D5DDEE;margin:6px 0">
@@ -561,6 +570,7 @@ function renderMap(){
     <div class="mini"><span class="ic">${m.icone}</span><span><b>Missão da semana ${f?'✅':''}</b><small>${esc(m.texto)}</small></span><button class="speak" data-act="saymissao" aria-label="Ouvir a missão">🔊</button></div>
     ${experAtuais().map(e=>`<div class="mini" style="align-items:flex-start"><span class="ic">🧪</span><span><b>Experimento: ${esc(e.titulo)} ${experFeito(e.id)?'✅':((ccSemanaNova()||{}).k===e.cc?'<span class="badge-novo" style="position:static">NOVO</span>':'')}</b><small><i>${esc(e.pergunta)}</i></small>${e.passos.map((x,i)=>`<small>${i+1}. ${esc(x)}</small>`).join('')}<small>🧺 ${esc(e.materiais.join(', '))}</small><details><summary style="font-weight:800;color:var(--pri);cursor:pointer">Por que acontece?</summary><small>${esc(e.explica)}</small></details></span><button class="speak" data-act="sayexper" data-arg="${e.id}" aria-label="Ouvir o experimento">🔊</button></div>`).join('')}
     ${(()=>{const p=praticaAtual();if(!p)return '';return `<div class="mini" style="align-items:flex-start"><span class="ic">🖐️</span><span><b>Mãos na massa ${p.feita?'✅':((ccSemanaNova()||{}).k===`${p.ciclo}|${p.semana}`?'<span class="badge-novo" style="position:static">NOVO</span>':'')}</b><small><b>${esc(p.titulo)}</b></small>${p.passos.map((x,i)=>`<small>${i+1}. ${esc(x)}</small>`).join('')}${p.materiais&&p.materiais.length?`<small>🧺 ${esc(p.materiais.join(', '))}</small>`:''}</span><button class="speak" data-act="saymaos" aria-label="Ouvir a atividade">🔊</button></div>`})()}
+    ${ccAtrasadosHTML()}
     ${(()=>{const c=potesCfg();if(!c.ativo)return '';const sd=saldos(),mi=metaInfo();return `<button class="mini" data-act="subj" data-arg="fin"><span class="ic">🐷</span><span><b>Meus potes</b><small>🛍️ ${brl(sd.gastar)} · 🐷 ${brl(sd.guardar)} · 📈 ${brl(sd.investir)}</small>${mi?`<small>🎯 ${esc(c.metaNome)}: ${mi.pct}%</small><span class="bar" style="height:8px"><i style="width:${mi.pct}%"></i></span>`:''}</span></button>`})()}
     <button class="mini" data-act="estante"><span class="ic">📚</span><span><b>Minha estante</b><small>${lv.length} livro${lv.length===1?'':'s'} lido${lv.length===1?'':'s'}${lv.length?' · último: '+esc(leituras()[0].livro):''}</small></span></button></div>`})()}
   ${livre&&typeof jogosHTML==='function'?jogosHTML():''}
@@ -1001,7 +1011,7 @@ const ACT={
   sayexper(id){const e=(typeof CC_EXPER!=='undefined'?CC_EXPER:[]).find(x=>x.id===id);if(e)speak('Experimento: '+e.titulo+'. '+e.pergunta+' '+e.passos.map((x,i)=>'Passo '+(i+1)+': '+x).join(' '))},
   experok(id){store.setDiario({id:'expfeito-'+id,tipo:'experimento',ref:id,data:today(),ts:Date.now(),feita:true});toast('Experimento marcado como feito!');const y=window.scrollY;renderParent();window.scrollTo(0,y)},
   estante(){renderEstante()},saylivro(t){speak(t)},
-  saymaos(){const p=praticaAtual();if(p)speak('Mãos na massa: '+p.titulo+'. '+p.passos.map((x,i)=>'Passo '+(i+1)+': '+x).join(' '))},
+  saymaos(id){const p=id?praticas().find(x=>x.id===id):praticaAtual();if(p)speak('Mãos na massa: '+p.titulo+'. '+p.passos.map((x,i)=>'Passo '+(i+1)+': '+x).join(' '))},
   ccmanual(){const c=ccLerCampos();CCD={...c,itens:[{materia:'História',texto:''}]};ccRedraw()},
   ccadd(){ccSync();CCD.itens.push({materia:'',texto:''});ccRedraw()},
   ccdel(i){ccSync();CCD.itens.splice(+i,1);ccRedraw()},
