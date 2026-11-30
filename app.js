@@ -84,7 +84,7 @@ const aiOn=()=>!!(API.url&&API.aiReady);
 /* ATUALIZAÇÃO AUTOMÁTICA: o app confere se há versão nova e se atualiza sozinho quando ela não está no meio de uma lição
    (ao abrir, ao voltar para a tela inicial ou ao sair da área dos pais). Se a atualização não pegar, tenta de novo sozinha a cada 90 segundos.
    Ao publicar, mude APP_VERSAO, versao.json e VERSAO no sw.js para o mesmo valor. */
-const APP_VERSAO='trilha-v57';
+const APP_VERSAO='trilha-v58';
 let novaVersao=null;
 async function checarVersao(){
   try{const r=await fetch('versao.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -644,7 +644,7 @@ function marcarVista(q){
     Object.entries(vistosCache).sort((a,b)=>b[1]-a[1]).forEach(([k,t])=>{if(t>lim&&n<4000){m[k]=t;n++}});vistosCache=m;LS.set('vistos',m)},1500);
 }
 /* ---- Níveis: sobe com 7 acertos em 8 respostas; desce com 3 ou menos em 6 (só primeira tentativa) ---- */
-const HAB_NIVEL=['Antes e depois','Reta numérica','Contar pulando','Somar dezenas e unidades','Subtrair dezenas e unidades','Ler números com blocos','Problemas de somar','Problemas de subtrair','Problemas de comparar','Problemas: quanto falta','Grupos iguais','Dobro e metade','Horas no relógio','Medir com régua'];
+const HAB_NIVEL=['Antes e depois','Dividir nos potes','Reta numérica','Contar pulando','Somar dezenas e unidades','Subtrair dezenas e unidades','Ler números com blocos','Problemas de somar','Problemas de subtrair','Problemas de comparar','Problemas: quanto falta','Grupos iguais','Dobro e metade','Horas no relógio','Medir com régua'];
 function calcNiveis(){
   const ans=S.sessions.flatMap(x=>(x.answers||[])).filter(a=>HAB_NIVEL.includes(a.skill)&&(a.attempt||1)===1).sort((a,b)=>a.ts-b.ts);
   const est={};HAB_NIVEL.forEach(h=>est[h]={n:1,j:[]});

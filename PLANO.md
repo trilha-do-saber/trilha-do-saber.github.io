@@ -51,11 +51,11 @@ Legenda: [x] publicada · [ ] a fazer
 - [x] Animais: onde vivem e como se alimentam (EF02CI04)
 - [x] Plantas: partes e o que precisam (EF02CI05/06)
 - [x] Sol, dia e noite, luz e sombra (EF02CI07/08)
-- [ ] Materiais e segurança em casa (EF02CI01/03)
+- [x] Materiais e segurança em casa (EF02CI01/03) · lote 14
 
 ### História
 - [x] Eu e minha história (EF02HI01)
-- [ ] Família e comunidade (EF02HI02/03)
+- [x] Família e comunidade (EF02HI02/03) · lote 14
 - [x] Passado, presente e futuro; medir o tempo (EF02HI06/07)
 - [x] Brincadeiras de antigamente (EF02HI04)
 
@@ -70,7 +70,7 @@ Legenda: [x] publicada · [ ] a fazer
 - [x] Moedas e cédulas (EF02MA20)
 - [x] Comprar e troco (EF02MA20)
 - [x] Precisar, querer e guardar
-- [ ] Os 3 potes: gastar, guardar e investir (o dinheiro que cresce)
+- [x] Os 3 potes: gastar, guardar e investir (o dinheiro que cresce) · lote 14
 - [ ] De onde vem o dinheiro: trabalho e esforço
 - [ ] Comparar preços e escolher
 - [ ] Planejar uma compra (meta e semanas)
@@ -79,7 +79,7 @@ Legenda: [x] publicada · [ ] a fazer
 - [x] Padrões e sequências (EF02MA10)
 - [x] Programe o robô (comandos com setas)
 - [x] Passo a passo (algoritmos do dia a dia)
-- [ ] Repetição: o robô com "repita 3 vezes"
+- [x] Repetição: o robô com "repita 3 vezes" · lote 14
 - [ ] Classificar por cor, forma e tamanho
 - [ ] Se... então... (condições simples)
 
@@ -104,6 +104,7 @@ Legenda: [x] publicada · [ ] a fazer
 
 ### Memória CC
 Montada a partir da aba privada `MemoriaCC` da planilha (veja o CLAUDE.md). Não entra conteúdo do CC no repositório.
+- [x] Reforço: tabuada do 3 e do 4, passo a passo (Aprofunde do ciclo 1, semana 2) · lote 14
 
 ### Memória (estilo CC, letras originais)
 - [ ] Contar de 2, 5 e 10 em ritmo

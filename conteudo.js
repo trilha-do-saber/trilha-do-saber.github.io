@@ -2064,6 +2064,286 @@ MISSOES.push(
   {icone:'🐸',materia:'Matemática',texto:'Faça uma trilha de números de 1 a 30 com papeizinhos no chão. Pule para a frente e para trás e diga em voz alta: depois do 19 vem…, antes do 30 vem…'},
   {icone:'🔦',materia:'Ciências',texto:'À noite, com uma lanterna, faça a sombra de um brinquedo na parede ficar grande e depois pequena. Conte para a família como conseguiu.'});
 
+/* ================= LOTE 14 · 29/11/2026 · materiais e segurança, os 3 potes, o robô que repete, família e comunidade, reforço da tabuada do 3 e do 4, bancos ampliados ================= */
+/* ---- Ciências: materiais e segurança em casa ---- */
+const OBJ_MATERIAL=[ // [objeto, emoji, material]
+  ['a lâmpada','💡','Vidro'],['a janela','🪟','Vidro'],['o pote de geleia','🫙','Vidro'],['o espelho','🪞','Vidro'],
+  ['o palito de sorvete','🍦','Madeira'],['o lápis','✏️','Madeira'],['a porta','🚪','Madeira'],
+  ['a panela','🍳','Metal'],['a chave','🔑','Metal'],['a moeda','🪙','Metal'],['o garfo','🍴','Metal'],
+  ['a escova de dentes','🪥','Plástico'],['o canudinho','🥤','Plástico'],['a sacolinha do mercado','🛍️','Plástico'],['o balde de praia','🪣','Plástico'],
+  ['o caderno','📓','Papel'],['o livro','📖','Papel'],['a caixa de sapato','📦','Papel'],['o jornal','📰','Papel'],
+  ['a camiseta','👕','Tecido'],['a meia','🧦','Tecido'],['o boné','🧢','Tecido'],
+  ['o pneu','🛞','Borracha'],['o balão de festa','🎈','Borracha']];
+const MATERIAIS=[...new Set(OBJ_MATERIAL.map(o=>o[2]))];
+Object.assign(GEN,{
+  matObj(){const it=pick(OBJ_MATERIAL),[obj,e,mat]=it,fe=o=>o.startsWith('a ')?'feita':'feito';
+    if(Math.random()<.5){const outros=shuffle(MATERIAIS.filter(m=>m!==mat)).slice(0,2);
+      return{skill:'Materiais',text:`De que material é ${fe(obj)} ${obj}?`,visual:`<div class="emo" style="font-size:72px">${e}</div>`,desc:`material de ${obj}`,optClass:'txt',
+        options:shuffle([mat,...outros].map(v=>({v,label:v,ok:v===mat,type:v===mat?null:'confundiu os materiais'}))),
+        hint:'Pense: ele é duro ou mole? Transparente? Brilha? Vem da árvore?',explain:`${cap1(obj)} é ${fe(obj)} de ${mat.toLowerCase()}.`}}
+    const outros=shuffle(OBJ_MATERIAL.filter(o=>o[2]!==mat)).filter((o,i,a)=>a.findIndex(x=>x[2]===o[2])===i).slice(0,2);
+    return{skill:'Materiais',text:`Qual destes é feito de ${mat.toUpperCase()}?`,visual:'',desc:`feito de ${mat}: ${obj}`,optClass:'sent',
+      options:shuffle([it,...outros].map(o=>({v:o[0],label:`${o[1]} ${cap1(o[0])}`,ok:o===it,type:o===it?null:'confundiu os materiais'}))),
+      hint:'Imagine cada objeto na sua mão. Do que ele é feito?',explain:`${cap1(obj)} é ${fe(obj)} de ${mat.toLowerCase()}. ${outros.map(o=>`${cap1(o[0])} é de ${o[2].toLowerCase()}`).join('; ')}.`}},
+  matProp:bk('Materiais','confundiu os materiais',[
+    ['Qual material deixa a luz passar, e a gente vê através dele?','Vidro',['Madeira','Papelão'],'🪟','O vidro é transparente: a luz passa e dá para ver o outro lado.'],
+    ['Qual destes estica quando puxamos e depois volta?','O elástico de borracha',['O lápis de madeira','A colher de metal'],'🎈','A borracha é elástica: estica e depois volta ao normal.'],
+    ['Por que a panela é feita de metal?','Porque aguenta o fogo e esquenta a comida',['Porque é transparente','Porque é macia'],'🍳','O metal aguenta o calor do fogo e passa o calor para a comida.'],
+    ['Por que o cabo da panela costuma ser de plástico duro ou de madeira?','Para não queimar a mão',['Para a panela flutuar','Para a comida ficar doce'],'🫕','Madeira e plástico esquentam bem menos que o metal. Assim a mão não queima.'],
+    ['O que pode acontecer se um copo de vidro cair no chão?','Ele pode quebrar',['Ele quica como uma bola','Ele estica'],'💥','O vidro é frágil: quebra fácil, e os cacos cortam.'],
+    ['Qual material vem do tronco das árvores?','Madeira',['Vidro','Metal'],'🌳','A madeira vem do tronco das árvores.'],
+    ['Do que é feito o papel?','Da madeira das árvores',['Da areia da praia','Do leite'],'📄','O papel é feito com a madeira das árvores, bem moída e amassada.'],
+    ['Qual roupa é mais quentinha para o frio?','Um casaco de lã',['Uma camiseta fina','Uma regata'],'🧥','A lã segura o calor do corpo.'],
+    ['Qual material não deixa a água passar e é bom para capa de chuva?','Plástico',['Papel','Algodão'],'☔','O plástico é impermeável: a água não atravessa.'],
+    ['O que acontece com o papel quando ele molha?','Fica mole e rasga fácil',['Fica duro como pedra','Vira vidro'],'💧','O papel chupa a água, amolece e rasga.'],
+    ['Por que separamos o lixo em papel, plástico, vidro e metal?','Para que possam ser reciclados',['Para o lixo ficar mais pesado','Para esconder o lixo'],'♻️','Separando, esses materiais podem virar coisas novas. Isso é reciclar.'],
+    ['Qual destes é puxado por um ímã?','Um clipe de metal',['Uma folha de papel','Uma rolha de madeira'],'🧲','O ímã puxa alguns metais, como o ferro do clipe.']]),
+  segCasa:bk('Segurança em casa','não percebeu o perigo',[
+    ['Na tomada, nós...','Nunca colocamos o dedo nem objetos',['Colocamos o dedo para testar','Enfiamos um garfo'],'🔌','A tomada tem eletricidade, que dá choque e machuca muito.'],
+    ['O fogão está ligado. O que você faz?','Fica longe e chama um adulto',['Mexe na panela sozinha','Encosta a mão para ver se está quente'],'🔥','Fogão ligado queima. Cozinhar, só junto com um adulto.'],
+    ['Você achou um remédio em cima da mesa. O que fazer?','Não tomar e avisar um adulto',['Tomar, porque parece bala','Dar para o irmão'],'💊','Remédio só com um adulto dando a quantidade certa. Remédio errado faz mal.'],
+    ['Produtos de limpeza, como a água sanitária, são...','Perigosos: não podemos beber nem cheirar',['Sucos coloridos','Brinquedos de banho'],'🧴','Eles limpam a casa, mas fazem muito mal se a gente beber ou cheirar.'],
+    ['Faca e tesoura de ponta devem ser usadas...','Só com um adulto',['Para brincar de espada','Correndo pela casa'],'🔪','Objetos que cortam machucam. Use só com ajuda de um adulto.'],
+    ['Por que não devemos subir na janela?','Porque podemos cair',['Porque a janela fica triste','Porque o vidro é mole'],'🪟','Janelas e sacadas altas são perigosas. Nunca suba nelas.'],
+    ['Fósforo e isqueiro são...','Coisas de adulto, que podem causar incêndio',['Brinquedos de luz','Lápis de cor'],'🔥','O fogo se espalha muito rápido. Criança não mexe em fósforo.'],
+    ['Caiu água no chão do banheiro. O que pode acontecer?','Alguém pode escorregar',['O chão fica mais seguro','O chão fica mais quente'],'🚿','Chão molhado escorrega. Avise um adulto para secar.'],
+    ['Um copo quebrou no chão. O que você faz?','Não pega os cacos e chama um adulto',['Junta os cacos com a mão','Anda descalça por cima'],'🥛','Cacos de vidro cortam. Um adulto limpa com a vassoura.'],
+    ['Qual desenho no rótulo avisa que um produto é perigoso?','Uma caveira ☠️',['Uma estrela ⭐','Um coração ❤️'],'⚠️','A caveira no rótulo quer dizer: perigo, não mexa!'],
+    ['Para brincar perto da piscina, a criança precisa...','De um adulto olhando',['Pular sozinha no fundo','Correr na borda'],'🏊','Perto da água, sempre com um adulto olhando.'],
+    ['O ferro de passar roupa ligado...','Queima: não podemos encostar',['É gelado','É um brinquedo'],'👕','O ferro fica muito quente. Encostar queima a pele.']]),
+});
+CIE_LESSONS.push(
+  {id:'materiais',titulo:'Materiais e segurança em casa',icone:'🪑',bncc:'EF02CI01/03',
+   slides:[{t:'Tudo é feito de algum material. O copo pode ser de vidro, a cadeira de madeira e a panela de metal.',v:'<div class="emo" style="font-size:56px">🥛 🪑 🍳</div><div class="cap">vidro · madeira · metal</div>'},
+    {t:'Cada material tem um jeito. O vidro é transparente, mas quebra. A borracha estica. O metal é duro e esquenta rápido no fogo.',v:'<div class="emo" style="font-size:56px">🪟 🎈 🔑</div>'},
+    {t:'Em casa, algumas coisas são perigosas: tomada, fogão, faca, remédio e produtos de limpeza. Com elas, só junto com um adulto.',v:'<div class="emo" style="font-size:48px">🔌 🔥 🔪 💊 🧴</div>'}],
+   practice:['matObj','matProp','segCasa','matObj','segCasa','matProp'],quiz:['matObj','segCasa','matProp','segCasa','matObj']});
+
+/* ---- Dinheiro: os 3 potes ---- */
+Object.assign(GEN,{
+  poteQual:bk('Os 3 potes','confundiu os potes',[
+    ['Você quer comprar uma figurinha hoje. Usa o dinheiro de qual pote?','Gastar',['Guardar','Investir'],'🛍️','O pote Gastar é para as coisinhas de agora.'],
+    ['Você está juntando dinheiro para uma bicicleta. Que pote é esse?','Guardar',['Gastar','Investir'],'🚲','Guardar é juntar para uma meta que demora um pouco.'],
+    ['Qual pote é para o dinheiro crescer com o tempo?','Investir',['Gastar','Guardar'],'📈','No pote Investir o dinheiro fica quietinho e rende um pouco todo mês.'],
+    ['Podemos usar o dinheiro do pote Investir para comprar doce?','Não, ele fica lá para crescer',['Sim, todo dia','Só se for sorvete'],'🌱','O Investir não é para gastar: ele vai crescendo devagar.'],
+    ['Para que serve ter uma meta no pote Guardar?','Para saber o que queremos e quanto falta',['Para gastar tudo hoje','Para esquecer do dinheiro'],'🎯','A meta mostra o objetivo e ajuda a contar quanto ainda falta.'],
+    ['Rendimento é...','O dinheirinho a mais que o pote Investir ganha',['Uma conta para pagar','Uma moeda rasgada'],'🪙','Todo mês, o pote Investir ganha um pouquinho a mais. Isso é o rendimento.'],
+    ['Se você gastar tudo assim que ganha, o que acontece?','Não sobra nada para a meta',['O dinheiro dobra sozinho','Você ganha mais'],'💸','Gastando tudo, o pote Guardar fica vazio e a meta não chega.'],
+    ['Você ganhou R$ 2 da vovó. Qual é uma boa ideia?','Dividir um pouco em cada pote',['Gastar tudo na hora','Jogar fora'],'👵','Dividindo, tem dinheiro para agora, para a meta e para crescer.'],
+    ['Comprar um lanche na cantina hoje sai de qual pote?','Gastar',['Investir','Guardar'],'🥪','É uma compra de agora: pote Gastar.'],
+    ['Juntar para dar um presente de Natal daqui a algumas semanas é...','Guardar',['Investir','Gastar'],'🎁','Juntar para uma meta é o pote Guardar.'],
+    ['Quando o pote Guardar chega na meta, o que fazemos?','Compramos o que planejamos',['Jogamos o pote fora','Esquecemos a meta'],'🎉','Chegou na meta: é hora de comprar o que planejamos!'],
+    ['Por que é bom ter três potes, e não só um?','Para ter dinheiro para agora, para depois e para crescer',['Para o dinheiro ficar mais bonito','Para gastar três vezes mais'],'🫙','Cada pote tem um trabalho: agora, depois e crescer.']]),
+  potesConta:comoNum(()=>{const l=nv('Dividir nos potes'),L=l===1?10:l===2?20:30,f=rnd(1,3);
+    if(f===1){const T=rnd(4,L),g=rnd(1,T-2),s=rnd(1,T-g-1),r=T-g-s;
+      return{skill:'Dividir nos potes',text:`Você ganhou R$ ${T}. Pôs R$ ${g} no Gastar e R$ ${s} no Guardar. Quanto vai para o Investir?`,visual:'<div class="potes"><span>🛍️<b>R$ '+g+'</b></span><span>🐷<b>R$ '+s+'</b></span><span>📈<b>?</b></span></div>',desc:`potes ${T}-${g}-${s}`,
+        options:opts(r,[{v:T-g,type:'esqueceu um dos potes'},{v:T,type:'respondeu o total'},{v:g+s,type:'errou a conta'},{v:r+1,type:'errou a conta'}]),
+        hint:'Do total, tire o que foi para o Gastar e depois o que foi para o Guardar.',explain:`${T} menos ${g} dá ${T-g}. ${T-g} menos ${s} dá ${r}. Vão R$ ${r} para o Investir.`}}
+    if(f===2){const a=rnd(2,L),rd=rnd(1,3),r=a+rd;
+      return{skill:'Dividir nos potes',text:`O pote Investir tinha R$ ${a}. Neste mês ele rendeu R$ ${rd}. Quanto tem agora?`,visual:`<div class="emo" style="font-size:48px">📈 + 🪙</div>`,desc:`rendeu ${a}+${rd}`,
+        options:opts(r,[{v:a,type:'esqueceu o rendimento'},{v:a-rd,type:'subtraiu em vez de somar'},{v:r+1,type:'errou a conta'}]),
+        hint:'Rendeu quer dizer que ganhou mais: é conta de mais.',explain:`${a} mais ${rd} dá ${r}. O pote cresceu!`}}
+    const M=rnd(5,L),g=rnd(1,M-1),r=M-g;
+    return{skill:'Dividir nos potes',text:`A meta do pote Guardar é R$ ${M}. Já tem R$ ${g}. Quanto falta?`,visual:`<div class="emo" style="font-size:48px">🐷 🎯</div>`,desc:`meta ${M} tem ${g}`,
+      options:opts(r,[{v:M+g,type:'somou em vez de subtrair'},{v:g,type:'respondeu o que já tem'},{v:r+1,type:'errou a conta'}]),
+      hint:'Quanto falta é a meta menos o que já tem.',explain:`${M} menos ${g} dá ${r}. Faltam R$ ${r}.`}}),
+});
+FIN_LESSONS.push(
+  {id:'potes',titulo:'Os 3 potes: gastar, guardar e investir',icone:'🫙',bncc:'Ed. financeira',
+   slides:[{t:'Quando ganhamos dinheiro, podemos dividir em três potes: Gastar, Guardar e Investir.',v:'<div class="potes"><span>🛍️<b>Gastar</b></span><span>🐷<b>Guardar</b></span><span>📈<b>Investir</b></span></div>'},
+    {t:'Gastar é para agora, como um picolé. Guardar é para uma meta, como um brinquedo maior. Investir é para o dinheiro crescer com o tempo.',v:'<div class="emo" style="font-size:52px">🍦 · 🧸 · 🌱</div>'},
+    {t:'Exemplo: ganhei 10 reais. Pus 4 no Gastar, 4 no Guardar e 2 no Investir. 4 mais 4 mais 2 dá 10.',v:'<div class="potes"><span>🛍️<b>R$ 4</b></span><span>🐷<b>R$ 4</b></span><span>📈<b>R$ 2</b></span></div>'}],
+   practice:['poteQual','potesConta','poteQual','potesConta','poteQual','potesConta'],quiz:['potesConta','poteQual','potesConta','poteQual','potesConta']});
+
+/* ---- Lógica: o robô que repete ---- */
+const progTxt=p=>p.map(([s,k])=>k>1?`🔁${k} ${s}`:s).join('  ');
+function andaProg(x,y,p){for(const [s,k] of p){const [dx,dy]=SETAS[s];x+=dx*k;y+=dy*k;if(x<0||x>3||y<0||y>3)return null}return [x,y]}
+Object.assign(GEN,{
+  repRobo(){let x,y,p,fim;
+    for(;;){x=rnd(0,3);y=rnd(0,3);const a=pick(Object.keys(SETAS)),b=pick(Object.keys(SETAS).filter(s=>SETAS[s][0]!==-SETAS[a][0]||SETAS[s][1]!==-SETAS[a][1]));
+      p=Math.random()<.5?[[a,rnd(2,3)]]:[[a,rnd(2,3)],[b,rnd(1,2)]];if(p.length===2&&p[1][0]===a)continue;fim=andaProg(x,y,p);if(fim&&(fim[0]!==x||fim[1]!==y))break}
+    const um=andaProg(x,y,p.map(([s])=>[s,1])),livres=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(!(i===fim[0]&&j===fim[1])&&!(i===x&&j===y))livres.push([i,j]);
+    const o1=um&&!(um[0]===fim[0]&&um[1]===fim[1])&&!(um[0]===x&&um[1]===y)?um:pick(livres),o2=pick(livres.filter(c=>c[0]!==o1[0]||c[1]!==o1[1]));
+    const obj={[`${fim[0]},${fim[1]}`]:'🍎',[`${o1[0]},${o1[1]}`]:'⭐',[`${o2[0]},${o2[1]}`]:'🏠'};
+    let g='<div class="grade">';for(let j=0;j<4;j++)for(let i=0;i<4;i++)g+=`<span>${i===x&&j===y?'🤖':(obj[`${i},${j}`]||'')}</span>`;g+='</div>';
+    return{skill:'Repetição',text:'O robô segue o programa. Onde ele chega?',visual:g+`<div class="emo" style="font-size:34px">${progTxt(p)}</div>`,desc:`rep ${progTxt(p)} de ${x},${y}`,optClass:'txt',
+      options:shuffle(['🍎','⭐','🏠'].map(v=>({v,label:v,ok:v==='🍎',type:v==='🍎'?null:v==='⭐'&&o1===um?'esqueceu de repetir a seta':'errou a direção de uma seta'}))),
+      hint:'🔁3 quer dizer: faça 3 vezes. Ande com o dedo um quadradinho de cada vez.',explain:`O programa ${progTxt(p)} manda andar ${p.map(([s,k])=>`${k} vez${k>1?'es':''} ${s}`).join(' e depois ')}. O robô chega na 🍎.`}},
+  repIgual(){const ks=Object.keys(SETAS),a=pick(ks),k=rnd(2,5),dois=Math.random()<.4,b=pick(ks.filter(s=>s!==a)),k2=rnd(2,4);
+    const certo=dois?[[a,k],[b,k2]]:[[a,k]],seq=certo.map(([s,n])=>rep(s,n)).join('');
+    const errA=dois?[[a,k],[b,k2+1]]:[[a,k+(k>2&&Math.random()<.5?-1:1)]],errB=dois?[[b,k],[a,k2]]:[[b,k]];
+    const ops=[[certo,null],[errA,'contou uma seta a mais ou a menos'],[errB,'trocou a direção da seta']];
+    return{skill:'Repetição',text:'Qual programa faz o robô andar igualzinho a este?',visual:`<div class="emo" style="font-size:34px;letter-spacing:4px">${seq}</div>`,desc:`igual ${seq}`,optClass:'txt',
+      options:shuffle(ops.map(([pp,t])=>({v:progTxt(pp),label:progTxt(pp),ok:t===null,type:t}))),
+      hint:'Conte quantas setas iguais aparecem juntas. Esse é o número do 🔁.',explain:`${certo.map(([s,n])=>`${n} setas ${s}`).join(' e depois ')}: o programa é ${progTxt(certo)}.`}},
+  repPassos:comoNum(()=>{const ks=Object.keys(SETAS),n=rnd(1,3),p=[];for(let i=0;i<n;i++){let s;do{s=pick(ks)}while(p.length&&(p[p.length-1][0]===s||SETAS[s][0]+SETAS[p[p.length-1][0]][0]===0&&SETAS[s][1]+SETAS[p[p.length-1][0]][1]===0));p.push([s,rnd(1,5)])}
+    if(p.every(([,k])=>k===1))p[0][1]=rnd(2,5);const r=p.reduce((t,[,k])=>t+k,0);
+    return{skill:'Repetição',text:'Quantos passos o robô anda ao todo com este programa?',visual:`<div class="emo" style="font-size:34px">${progTxt(p)}</div>`,desc:`passos ${progTxt(p)}`,
+      options:opts(r,[{v:p.length,type:'esqueceu de repetir a seta'},{v:r+1,type:'errou a conta'},{v:r-1,type:'errou a conta'}]),
+      hint:'Cada 🔁 diz quantos passos. Seta sozinha é 1 passo. Some tudo.',explain:`${p.map(([,k])=>k).join(' + ')} = ${r} passos.`}}),
+});
+LOG_LESSONS.push(
+  {id:'repita',titulo:'Repetição: o robô que repete',icone:'🔁',bncc:'Computação',
+   slides:[{t:'O robô precisa andar 3 vezes para a direita. Podemos escrever ➡️ ➡️ ➡️.',v:'<div class="emo" style="font-size:44px">🤖 ➡️ ➡️ ➡️ 🍎</div>'},
+    {t:'Ou podemos usar o bloco de repetir: 🔁3 ➡️ quer dizer "faça 3 vezes: ande para a direita". Fica bem mais curto!',v:'<div class="emo" style="font-size:40px">➡️➡️➡️ = 🔁3 ➡️</div>'},
+    {t:'Depois de repetir, o robô passa para o próximo bloco. 🔁2 ⬇️ ➡️ quer dizer: desce 2 vezes e depois anda 1 para a direita.',v:'<div class="emo" style="font-size:40px">🔁2 ⬇️ &nbsp; ➡️</div>'}],
+   practice:['repIgual','repRobo','repPassos','repIgual','repRobo','repRobo'],quiz:['repRobo','repIgual','repPassos','repRobo','repRobo']});
+
+/* ---- História: família e comunidade ---- */
+Object.assign(GEN,{
+  famBank:bk('Família','confundiu os papéis na família',[
+    ['O pai do seu pai ou da sua mãe é o seu...','Avô',['Tio','Primo'],'👴','O pai do papai ou da mamãe é o avô.'],
+    ['O irmão da sua mãe é o seu...','Tio',['Avô','Primo'],'👨','O irmão do papai ou da mamãe é o tio.'],
+    ['O filho do seu tio é o seu...','Primo',['Irmão','Avô'],'🧒','Os filhos dos tios são os primos.'],
+    ['As famílias são todas iguais?','Não, cada família é de um jeito',['Sim, todas têm o mesmo tamanho','Sim, todas moram na mesma casa'],'🏡','Tem família grande e pequena, com avós em casa ou não. Cada uma tem o seu jeito.'],
+    ['Como podemos ajudar em casa?','Guardando os brinquedos e arrumando a cama',['Deixando tudo bagunçado','Brigando com o irmão'],'🧸','Se cada um ajuda um pouquinho, a casa fica em ordem.'],
+    ['A irmã da sua mãe é a sua...','Tia',['Avó','Prima'],'👩','A irmã do papai ou da mamãe é a tia.'],
+    ['A mãe do seu pai é a sua...','Avó',['Tia','Irmã'],'👵','A mãe do papai ou da mamãe é a avó.'],
+    ['Onde podemos aprender a história da nossa família?','Conversando com os avós e vendo fotos',['No jornal de hoje','No desenho da TV'],'📸','Os avós e as fotos antigas guardam as histórias da família.'],
+    ['Uma regra boa para a família conviver bem é...','Respeitar e ouvir uns aos outros',['Gritar para ser ouvido','Pegar as coisas sem pedir'],'🤝','Com respeito e conversa, todos convivem melhor.'],
+    ['Os pais da sua mãe são os seus...','Avós',['Primos','Tios'],'👵','Os pais do papai e da mamãe são os avós.'],
+    ['Quando alguém da família está triste, podemos...','Dar um abraço e ajudar',['Rir dele','Fingir que não viu'],'🤗','Na família, um cuida do outro.'],
+    ['Uma árvore genealógica mostra...','Quem é quem na família: avós, pais e filhos',['Os tipos de frutas','O caminho da escola'],'🌳','É um desenho da família, como uma árvore: os avós, os pais e os filhos.']]),
+  comBank:bk('Comunidade','confundiu os trabalhos da comunidade',[
+    ['O que é uma comunidade?','Um grupo de pessoas que vive e convive no mesmo lugar',['Um tipo de animal','Uma brincadeira de roda'],'🏘️','Comunidade é um grupo de pessoas que convive: no bairro, na escola, na igreja.'],
+    ['Quem entrega cartas e encomendas?','O carteiro',['O dentista','O padeiro'],'📬','O carteiro leva cartas e pacotes até as casas.'],
+    ['Quem cuida da saúde dos nossos dentes?','O dentista',['O carteiro','O pedreiro'],'🦷','O dentista cuida dos dentes.'],
+    ['Quem constrói casas e muros?','O pedreiro',['O médico','O professor'],'🧱','O pedreiro levanta paredes e muros.'],
+    ['Quem recolhe o lixo das ruas?','O coletor de lixo',['O bombeiro','O piloto de avião'],'🚛','O coletor de lixo passa recolhendo os sacos de lixo.'],
+    ['Na escola, quem ensina as crianças?','A professora ou o professor',['O motorista','O carteiro'],'👩‍🏫','Os professores ensinam as crianças a ler, escrever e muito mais.'],
+    ['Quem planta e colhe os alimentos no campo?','O agricultor',['O carteiro','O policial'],'👨‍🌾','O agricultor trabalha no campo plantando e colhendo.'],
+    ['Para que serve uma praça na comunidade?','Para as pessoas passearem, brincarem e se encontrarem',['Para guardar carros quebrados','Para jogar lixo'],'🌳','A praça é um lugar de todos, para passear e brincar.'],
+    ['Uma atitude boa para a comunidade é...','Jogar o lixo no lixo',['Riscar as paredes','Arrancar as flores da praça'],'🗑️','Cuidar dos lugares de todos deixa a comunidade bonita.'],
+    ['Por que existem regras na escola?','Para todos conviverem bem e com segurança',['Para deixar todos tristes','Para ninguém brincar'],'📋','As regras ajudam todos a conviver bem.'],
+    ['Quem dirige o ônibus que leva as pessoas?','O motorista',['O padeiro','O dentista'],'🚌','O motorista dirige o ônibus com cuidado.'],
+    ['Vizinhos que se ajudam deixam a comunidade...','Mais unida',['Mais bagunçada','Mais vazia'],'🤝','Quando um ajuda o outro, a comunidade fica unida.']]),
+});
+HIS_LESSONS.push(
+  {id:'familia-comunidade',titulo:'Família e comunidade',icone:'🏘️',bncc:'EF02HI02/03',
+   slides:[{t:'A família é o nosso primeiro grupo. Tem pais, avós, tios, primos... e cada família é de um jeito.',v:'<div class="emo" style="font-size:52px">👨‍👩‍👧 👵👴</div>'},
+    {t:'Também fazemos parte de outros grupos: a turma da escola, a igreja, os vizinhos do bairro. Isso é comunidade.',v:'<div class="emo" style="font-size:52px">🏫 ⛪ 🏘️</div>'},
+    {t:'Na comunidade, cada pessoa ajuda de um jeito: o carteiro, a professora, o agricultor, o médico. E todos seguem regras para conviver bem.',v:'<div class="emo" style="font-size:48px">📬 👩‍🏫 👨‍🌾 🩺</div>'}],
+   practice:['famBank','comBank','famBank','comBank','famBank','comBank'],quiz:['comBank','famBank','comBank','famBank','comBank']});
+
+/* ---- Reforço: tabuada do 3 e do 4 (57% na semana; errou mais o "contar pulando" e o 3 × 6) ---- */
+Object.assign(GEN,{
+  t34Grupos:comoNum(()=>{const f=pick([3,4]),n=rnd(1,6),r=f*n;
+    return{skill:'Tabuada do 3 e do 4',text:`São ${n} grupo${n>1?'s':''} de ${f}. Quantas bolinhas ao todo?`,visual:gruposHTML(n,f,'🔵'),desc:`grupos ${n} de ${f}`,
+      options:opts(r,[{v:r+f,type:'contou um grupo a mais'},{v:r-f,type:'contou um grupo a menos'},{v:f+n,type:'somou em vez de multiplicar'}]),
+      hint:`Conte de ${f} em ${f}, um grupo de cada vez.`,explain:`Contando de ${f} em ${f}: ${Array.from({length:n},(_,i)=>f*(i+1)).join(', ')}. São ${r}. Por isso ${f} × ${n} = ${r}.`}}),
+  t34Soma:comoNum(()=>{const f=pick([3,4]),n=rnd(2,7),r=f*n;
+    return{skill:'Tabuada do 3 e do 4',text:`Quanto é ${Array(n).fill(f).join(' + ')}?`,visual:'',desc:`soma ${n} vezes ${f}`,
+      options:opts(r,[{v:r+f,type:'contou um grupo a mais'},{v:r-f,type:'contou um grupo a menos'},{v:r+1,type:'errou a conta'}]),
+      hint:`Some de ${f} em ${f}, apontando cada número com o dedo.`,explain:`${Array.from({length:n},(_,i)=>f*(i+1)).join(', ')}: dá ${r}. Somar o ${f}, ${n} vezes, é o mesmo que ${f} × ${n}.`}}),
+  t34Reta:comoNum(()=>{const f=pick([3,4]),k=rnd(2,8),r=f*k,mostra=Array.from({length:k},(_,i)=>f*i).slice(-4);
+    return{skill:'Tabuada do 3 e do 4',text:`O sapo pula de ${f} em ${f}. Em que número ele cai agora?`,visual:'<div class="emo" style="font-size:36px">🐸</div>'+numline([...mostra,'?']),desc:`reta de ${f} até ${r}`,
+      options:opts(r,[{v:r+f,type:'errou o pulo'},{v:r-f+1,type:'somou 1 em vez de pular'},{v:r+1,type:'errou o pulo'}]),
+      hint:`Pegue o último número e some ${f}. Pode contar ${f} nos dedos.`,explain:`O último número é ${r-f}. ${r-f} mais ${f} dá ${r}.`}}),
+  t34Dobro:comoNum(()=>{const n=rnd(1,10),d=2*n,r=4*n;
+    return{skill:'Tabuada do 3 e do 4',text:`2 × ${n} = ${d}. A tabuada do 4 é o dobro da do 2. Quanto é 4 × ${n}?`,visual:`<div class="big" style="font-size:32px">${d} + ${d} = ?</div>`,desc:`dobro 4x${n}`,
+      options:opts(r,[{v:d,type:'esqueceu de dobrar'},{v:r+4,type:'contou um grupo a mais'},{v:r-4,type:'contou um grupo a menos'}]),
+      hint:`Dobrar é somar o número com ele mesmo: ${d} + ${d}.`,explain:`${d} mais ${d} dá ${r}. Então 4 × ${n} = ${r}.`}}),
+});
+CC_APROF.splice(CC_APROF.findIndex(l=>l.id==='cc-c1-s2-tab')+1,0,
+  {id:'cc-c1-s2-tab-reforco',cc:'1|2',titulo:'Aprofunde: tabuada do 3 e do 4, passo a passo',icone:'🐸',bncc:'CC + EF02MA07',
+   slides:[{t:'Vamos devagar. 3 × 4 quer dizer 4 grupos de 3. Conte um grupo de cada vez: 3, 6, 9, 12.',v:gruposHTML(4,3,'🔵')+'<div class="cap">3 · 6 · 9 · 12</div>'},
+    {t:'O sapo da tabuada do 3 pula sempre 3 casas: 0, 3, 6, 9, 12, 15, 18. Cada pulo é do mesmo tamanho! O sapo do 4 pula 4: 0, 4, 8, 12, 16, 20.',v:'<div class="emo" style="font-size:36px">🐸</div>'+numline([0,3,6,9,12,15,18])},
+    {t:'Truque do 4: é o dobro do 2. Se 2 × 6 = 12, então 4 × 6 = 12 + 12 = 24.',v:'<div class="big" style="font-size:32px">2 × 6 = 12 → 4 × 6 = 24</div>'}],
+   practice:['t34Grupos','t34Soma','t34Reta','t34Grupos','t34Soma','t34Reta'],quiz:['t34Dobro','t34Reta','t34Grupos','cc1s2Tab','t34Dobro']});
+
+/* ---- bancos ampliados (ela já viu metade ou mais) ---- */
+addBanco('animais',[
+ ['Qual animal tem o pescoço bem comprido?','Girafa',['Porco','Galinha'],'🦒','A girafa tem o pescoço comprido para alcançar as folhas lá no alto.'],
+ ['Qual destes animais pula de galho em galho na floresta?','Macaco',['Peixe','Vaca'],'🐒','O macaco usa os braços e o rabo para se pendurar nos galhos.'],
+ ['O que o pássaro tem para voar?','Asas e penas',['Escamas','Barbatanas'],'🪶','As aves têm asas cobertas de penas.'],
+ ['Qual destes animais tem o corpo coberto de escamas?','Peixe',['Gato','Galinha'],'🐟','O corpo do peixe é coberto de escamas.'],
+ ['De qual animal vem a lã para fazer roupas?','Ovelha',['Cachorro','Pato'],'🐑','A lã é o pelo da ovelha, cortado com cuidado.'],
+ ['O filhote da vaca se chama...','Bezerro',['Potro','Pintinho'],'🐄','O filhote da vaca é o bezerro.'],
+ ['O filhote da galinha se chama...','Pintinho',['Cabrito','Leitão'],'🐣','O pintinho nasce do ovo da galinha.'],
+ ['Qual ave enxerga bem à noite e caça ratos?','Coruja',['Galinha','Pombo'],'🦉','A coruja tem olhos grandes e caça à noite.'],
+ ['Qual destes animais vive nos rios e lagoas do Brasil?','Jacaré',['Pinguim','Urso polar'],'🐊','O jacaré vive nos rios e lagoas do Brasil, como no Pantanal.'],
+ ['O que o camelo guarda na corcova?','Gordura, uma reserva de energia',['Água gelada','Os filhotes'],'🐫','A corcova guarda gordura. Ela ajuda o camelo a passar muitos dias no deserto.'],
+ ['Qual é o maior animal do mar?','Baleia-azul',['Sardinha','Cavalo-marinho'],'🐋','A baleia-azul é o maior animal do mundo.'],
+ ['O tamanduá usa a língua comprida para comer...','Formigas e cupins',['Capim','Peixes'],'🐜','O tamanduá pega formigas e cupins com a língua comprida e grudenta.']],'confundiu o conceito');
+addBanco('sol',[
+ ['Quando o Sol se põe, no fim do dia, começa a...','Noite',['Manhã','Hora do almoço'],'🌇','Depois que o Sol se põe, chega a noite.'],
+ ['A sombra de uma pessoa tem o formato...','Parecido com o da pessoa',['De um quadrado, sempre','De uma estrela'],'🧍','A sombra copia o contorno de quem bloqueia a luz.'],
+ ['Se eu me mexo, a minha sombra...','Se mexe junto comigo',['Fica parada','Vai embora para sempre'],'🏃','A sombra acompanha os movimentos de quem a forma.'],
+ ['Uma bola de vidro e uma bola de madeira no sol: qual faz a sombra mais escura?','A bola de madeira',['A bola de vidro','As duas iguais'],'⚽','A madeira não deixa a luz passar, então faz sombra escura. O vidro deixa passar quase toda a luz.'],
+ ['A Lua aparece no céu...','À noite, e às vezes até de dia',['Só ao meio-dia','Nunca'],'🌙','Muitas vezes dá para ver a Lua de dia também!'],
+ ['O Sol nasce de um lado do céu e se põe...','Do outro lado',['No mesmo lugar','Embaixo da cama'],'🌄','O Sol parece andar pelo céu: nasce de um lado e se põe do outro.'],
+ ['Por que o Sol parece pequeno no céu?','Porque está muito, muito longe',['Porque é do tamanho de uma bola','Porque está cansado'],'☀️','O Sol é enorme, bem maior que a Terra, mas está muito longe.'],
+ ['Qual destes animais costuma sair só à noite?','Morcego',['Galinha','Borboleta'],'🦇','O morcego dorme de dia e sai à noite para comer.'],
+ ['O que é o horizonte?','A linha onde o céu parece encostar na terra ou no mar',['Uma estrela','Uma nuvem de chuva'],'🌅','O horizonte é onde o céu parece tocar a terra. É ali que vemos o Sol nascer e se pôr.'],
+ ['Quando é dia no Brasil, do outro lado da Terra, no Japão, é...','Noite',['Dia também','Sempre meio-dia'],'🌏','Enquanto o nosso lado está virado para o Sol, o outro lado está no escuro.'],
+ ['Se a lanterna fica bem longe do boneco, a sombra fica...','Menor',['Maior','Colorida'],'🔦','Com a luz mais longe, a sombra diminui.']],'confundiu dia, noite e sombra');
+addBanco('tempo',[
+ ['Quantas horas tem um dia inteiro, com dia e noite?','24',['12','7'],'🕛','Um dia inteiro, contando o dia e a noite, tem 24 horas.'],
+ ['Qual mês vem depois de dezembro?','Janeiro',['Novembro','Março'],'🎆','Depois de dezembro o ano acaba e começa janeiro.'],
+ ['Hoje é domingo. Amanhã será...','Segunda-feira',['Sábado','Sexta-feira'],'📅','Depois do domingo vem a segunda-feira.'],
+ ['Quantos anos tem um século?','100',['10','12'],'💯','Um século são 100 anos.'],
+ ['Os brinquedos de quando você era bebê ajudam a contar a sua...','História',['Previsão do tempo','Receita de bolo'],'🧸','Objetos antigos ajudam a lembrar a nossa história.'],
+ ['Ontem foi sábado. Hoje é...','Domingo',['Sexta-feira','Segunda-feira'],'📆','Depois do sábado vem o domingo.'],
+ ['Qual estação do ano costuma ser a mais quente?','Verão',['Inverno','Outono'],'🏖️','O verão é a estação mais quente do ano.'],
+ ['O que costuma mudar quando uma pessoa envelhece?','O cabelo pode ficar branco',['Ela fica menor que um bebê','Ela volta a ser criança'],'👵','Com os anos, o cabelo pode ficar branco e a pele ganha ruguinhas.'],
+ ['Uma semana tem 7 dias. Duas semanas têm...','14 dias',['7 dias','10 dias'],'🗓️','7 mais 7 dá 14 dias.'],
+ ['A palavra "antigamente" fala do...','Passado',['Futuro','Presente'],'⏳','Antigamente quer dizer muito tempo atrás: é o passado.'],
+ ['Quantas estações tem o ano?','4',['2','12'],'🍂','São 4: primavera, verão, outono e inverno.']],'confundiu passado, presente e futuro');
+addBanco('cc1s2Reinos',[
+ ['A minhoca pertence a qual reino?','Animais (Animalia)',['Plantas (Plantae)','Fungos (Fungi)'],'🪱','A minhoca se move e se alimenta: é um animal.'],
+ ['O pé de alface pertence a qual reino?','Plantas (Plantae)',['Animais (Animalia)','Fungos (Fungi)'],'🥬','A alface é uma planta: faz o próprio alimento com a luz do Sol.'],
+ ['A borboleta pertence a qual reino?','Animais (Animalia)',['Plantas (Plantae)','Protistas'],'🦋','A borboleta é um inseto, e inseto é animal.'],
+ ['A grama do jardim pertence a qual reino?','Plantas (Plantae)',['Fungos (Fungi)','Animais (Animalia)'],'🌱','A grama é uma planta.'],
+ ['O champignon da pizza é um...','Fungo',['Animal','Planta'],'🍕','O champignon é um cogumelo, e cogumelo é fungo.'],
+ ['Qual destes seres só conseguimos ver com o microscópio?','Bactéria',['Elefante','Girassol'],'🔬','As bactérias são tão pequenas que só aparecem no microscópio.'],
+ ['Os fungos fazem o próprio alimento com a luz do Sol?','Não, eles tiram alimento de outras coisas',['Sim, igual às plantas','Sim, mas só à noite'],'🍄','Os fungos não usam a luz do Sol. Eles se alimentam de coisas como folhas caídas e pão velho.'],
+ ['Por que o cachorro não é uma planta?','Porque ele se move e come outros seres',['Porque ele é marrom','Porque ele tem nome'],'🐕','Animais se movem e comem outros seres. Plantas fazem o próprio alimento.'],
+ ['O jacaré pertence a qual reino?','Animais (Animalia)',['Plantas (Plantae)','Fungos (Fungi)'],'🐊','O jacaré é um animal.'],
+ ['O pinheiro pertence a qual reino?','Plantas (Plantae)',['Animais (Animalia)','Protistas'],'🌲','O pinheiro é uma árvore, e árvore é planta.'],
+ ['Algumas bactérias boas ajudam a fazer...','Iogurte',['Vidro','Plástico'],'🥛','Bactérias boas transformam o leite em iogurte.']],'confundiu os reinos');
+addBanco('cc1s2Fatos',[
+ ['Os egípcios antigos escreviam com desenhos chamados...','Hieróglifos',['Emojis','Números romanos'],'📜','Os hieróglifos eram desenhos que funcionavam como letras e palavras.'],
+ ['Os sumérios escreviam em tabuinhas de...','Barro',['Plástico','Papel de caderno'],'🧱','Eles marcavam o barro mole com um pauzinho e depois deixavam secar.'],
+ ['Os faraós eram os reis do...','Egito',['Brasil','Japão'],'👑','Faraó era o nome dado ao rei do Egito antigo.'],
+ ['Hamurabi foi um rei da...','Babilônia',['China','Grécia'],'📜','Hamurabi foi o rei da Babilônia que mandou escrever leis numa pedra.'],
+ ['Nínive, a cidade dos assírios, ficava perto de qual rio?','Rio Tigre',['Rio Nilo','Rio Paraná'],'🏞️','Nínive ficava às margens do Rio Tigre.'],
+ ['Os assírios eram conhecidos por terem um exército...','Muito forte',['Sem nenhum soldado','De robôs'],'🛡️','Os assírios tinham um exército forte e conquistaram muitos lugares.'],
+ ['Na China antiga, a dinastia Shang fazia objetos bonitos de...','Bronze',['Plástico','Isopor'],'🔔','O bronze é um metal. Os Shang faziam vasos e sinos de bronze.'],
+ ['O Rio Nilo passa por qual continente?','África',['Europa','América'],'🌍','O Nilo é um grande rio da África e passa pelo Egito.'],
+ ['Para que serviam as pirâmides do Egito?','Eram túmulos dos faraós',['Eram escolas','Eram mercados'],'🔺','As pirâmides foram construídas como túmulos para os faraós.'],
+ ['Por que a Babilônia foi construída perto de um rio?','Para ter água para beber e plantar',['Para nadar no inverno','Porque não existia terra'],'💧','Os povos antigos moravam perto dos rios por causa da água.'],
+ ['No mapa do Império Assírio, o Mar Negro fica ao norte ou ao sul?','Ao norte, lá em cima',['Ao sul, lá embaixo','Bem no meio dos rios'],'🧭','No mapa, o norte fica em cima. O Mar Negro está lá no alto.']],'confundiu os povos antigos');
+addBanco('cc1s2Exper',[
+ ['O telégrafo foi inventado antes ou depois do celular?','Antes',['Depois','No mesmo dia'],'📡','O telégrafo é bem mais antigo que o telefone e o celular.'],
+ ['No nosso código, 1 piscada bem longa quer dizer...','VEM AQUI',['SIM','NÃO'],'🔦','Combinamos: 1 piscada bem longa = VEM AQUI.'],
+ ['Por que escrevemos o código no papel?','Para não esquecer o que cada sinal quer dizer',['Para enfeitar a parede','Para a lanterna ler'],'📝','Com o código escrito, ninguém esquece o combinado.'],
+ ['Além da lanterna, que outro jeito usamos para mandar o código?','Batidinhas na mesa',['Cheiro de flor','Gosto de bala'],'✊','O código funciona com luz e também com som.'],
+ ['Se só uma pessoa conhece o código, a outra...','Não entende a mensagem',['Entende tudo','Sai voando'],'🤷','Os dois precisam conhecer o código para conversar.'],
+ ['Qual brinquedo também tem peso embaixo para voltar a ficar em pé?','O joão-bobo',['A pipa','O balão de festa'],'🥊','O joão-bobo tem um peso no fundo. Empurrado, ele balança e volta a ficar em pé.'],
+ ['O ovinho sem a massinha fica mais leve ou mais pesado?','Mais leve',['Mais pesado','Pesado como uma pedra'],'🪶','Tirando a massinha, ele perde o peso de baixo e fica mais leve.'],
+ ['O que mostrou que o peso faz diferença no boneco?','Com a massinha ele levanta, sem ela fica deitado',['Ele mudou de cor','Ele começou a falar'],'🔬','Testamos com e sem a massinha. Só mudou uma coisa, e o resultado mudou.'],
+ ['Na mensagem de piscadas, quantas pessoas precisam brincar?','Pelo menos duas',['Só uma','Nenhuma'],'👥','Uma pessoa manda o recado e a outra recebe.'],
+ ['O que é um código secreto?','Sinais combinados que só quem sabe entende',['Um tipo de bolo','Uma música alta'],'🔐','Um código são sinais combinados antes, com um significado para cada um.']],'confundiu o que aconteceu no experimento');
+/* cores em inglês: o banco é pequeno e ela já viu metade */
+ING_VOC.cores.push(['gray','cinza','🩶'],['gold','dourado','🥇'],['silver','prateado','🥈'],['light blue','azul-claro','🩵']);
+/* textos de Português: perguntas novas sobre os mesmos textos */
+[[['Em que dia eles foram ao campo?','No sábado',['No domingo','Na segunda-feira']],['Aonde Caio e o avô foram?','Ao campo',['À praia','Ao mercado']]],
+ [['De que cor é a mancha do Pingo?','Preta',['Branca','Amarela']],['Onde fica a mancha do Pingo?','No olho',['No rabo','Na pata']]],
+ [['Como se chama a professora?','Rosa',['Lia','Nina']],['Quanto tempo esperaram para colher?','Dois meses',['Dois dias','Um ano']]],
+ [['Quanto tempo choveu?','A manhã toda',['Só um minuto','A semana inteira']],['Com o que eles fizeram a cabana?','Com lençóis',['Com tijolos','Com folhas']]],
+ [['As abelhas vivem sozinhas ou em grupo?','Em grupo',['Sozinhas','Cada uma numa casa']],['Onde as abelhas buscam o néctar?','Nas flores',['Na água do rio','Nas pedras']]],
+ [['Com quem Nina foi à casa da vovó?','Com o papai',['Com o irmão','Com a professora']],['O que tem na geladeira?','Bolo',['Pizza','Sorvete']]],
+ [['De quem era a família do piquenique?','De Beto',['De Caio','De Nina']],['O que Beto fez quando viu a formiga?','Riu muito',['Chorou','Saiu correndo']]],
+ [['De que cor era a raiz?','Branquinha',['Azul','Vermelha']],['Quando apareceram as folhas?','Uma semana depois da raiz',['No mesmo dia','Um ano depois']]],
+ [['Quem cantou parabéns para Juca?','A turma',['O cachorro','Ninguém']],['O livro que Juca ganhou era sobre...','Dinossauros',['Carros','Planetas']]],
+ [['O que a tartaruga esconde no casco?','A cabeça e as patas',['A comida','Os ovos']],['Como é o casco da tartaruga?','Duro',['Mole','Transparente']]],
+ [['Quantos copos de água vão no suco?','1',['3','5']],['Depois de cortar, o que fazemos com as laranjas?','Espremer',['Congelar','Jogar fora']]],
+ [['Onde vai ser a festa?','Na escola',['Na praia','No hospital']],['Em que mês é a festa?','Junho',['Dezembro','Março']]]
+].forEach((qs,i)=>TEXTOS[i][2].push(...qs));
+MISSOES.push(
+  {icone:'🔎',materia:'Ciências',texto:'Faça uma caça aos materiais pela casa: ache 2 coisas de vidro, 2 de madeira, 2 de metal e 2 de plástico. Desenhe e escreva o nome de cada uma.'},
+  {icone:'✖️',materia:'Matemática',texto:'Com feijões ou tampinhas, monte grupos de 3 e de 4. Conte de 3 em 3 até 30 e de 4 em 4 até 40, falando em voz alta.'});
+
 MAT_LESSONS.forEach(l=>l.subject='Matemática');POR_LESSONS.forEach(l=>l.subject='Português');CIE_LESSONS.forEach(l=>l.subject='Ciências');FIN_LESSONS.forEach(l=>l.subject='Dinheiro');LOG_LESSONS.forEach(l=>l.subject='Lógica');ING_LESSONS.forEach(l=>l.subject='Inglês');HIS_LESSONS.forEach(l=>l.subject='História');GEO_LESSONS.forEach(l=>l.subject='Geografia');
 SUBJECTS[0].lessons=MAT_LESSONS;Object.assign(SUBJECTS[1],{lessons:POR_LESSONS,ready:true,ano:'2º ano'});
 Object.assign(SUBJECTS[2],{lessons:CIE_LESSONS,ready:true,ano:'2º ano'});
