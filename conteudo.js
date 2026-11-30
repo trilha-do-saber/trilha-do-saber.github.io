@@ -2554,6 +2554,16 @@ const ESCRITA=[
    passos:['Invente um título para a notícia.','Conte o que aconteceu, quando e onde.','Conte quem estava lá.'],
    confira:['Tem título','Diz o que aconteceu','Diz quando e onde']},
 ];
+/* ================= LOTE 17 · 30/11/2026 · Slides animados (anima.js) =================
+   Um slide com v:'<div class="anim" data-anim="..."></div>' vira animação. Veja os tipos no começo de anima.js. */
+{const L=[...MAT_LESSONS],ach=id=>L.find(l=>l.id===id),poe=(id,i,sl)=>{const l=ach(id);if(l)l.slides.splice(Math.min(i,l.slides.length),0,sl)},anim=(t,d)=>`<div class="anim" data-anim="${t}"${Object.entries(d||{}).map(([k,v])=>` data-${k}="${v}"`).join('')}></div>`;
+  poe('dez-uni',1,{t:'Olhe: 10 cubinhos se juntam e formam uma barra. A barra de 10 é uma DEZENA!',v:anim('cubos10')});
+  const c=ach('centenas');if(c)c.slides[0].v=anim('centena');
+  poe('reta',1,{t:'O sapinho começa no 4 e pula 3 casas para a frente: 5, 6, 7. Então 4 mais 3 é 7!',v:anim('sapo',{a:4,b:3})});
+  poe('antes-depois-sapo',1,{t:'Para achar quem vem DEPOIS, o sapinho pula uma casa para a frente: depois do 8 vem o 9.',v:anim('sapo',{a:8,b:1})});
+  poe('soma',1,{t:'Somar é andar para a frente na reta: 3 mais 4. O sapinho sai do 3 e pula 4 vezes. Chega no 7!',v:anim('sapo',{a:3,b:4})});
+  poe('sub',1,{t:'Subtrair é voltar na reta: 9 menos 3. O sapinho sai do 9 e pula 3 vezes para trás. Chega no 6!',v:anim('sapo',{a:9,b:-3})});
+  poe('relogio',1,{t:'O ponteiro grande dá a volta inteira em uma hora. No 12 é hora certa; no 6 é meia hora.',v:anim('relogio',{seq:'3:00,3:30,8:00,8:30'})});}
 MAT_LESSONS.forEach(l=>l.subject='Matemática');POR_LESSONS.forEach(l=>l.subject='Português');CIE_LESSONS.forEach(l=>l.subject='Ciências');FIN_LESSONS.forEach(l=>l.subject='Dinheiro');LOG_LESSONS.forEach(l=>l.subject='Lógica');ING_LESSONS.forEach(l=>l.subject='Inglês');HIS_LESSONS.forEach(l=>l.subject='História');GEO_LESSONS.forEach(l=>l.subject='Geografia');
 SUBJECTS[0].lessons=MAT_LESSONS;Object.assign(SUBJECTS[1],{lessons:POR_LESSONS,ready:true,ano:'2º ano'});
 Object.assign(SUBJECTS[2],{lessons:CIE_LESSONS,ready:true,ano:'2º ano'});
