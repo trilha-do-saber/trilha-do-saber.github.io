@@ -18,8 +18,9 @@ function cols(a,b,op,res){return `<div class="conta"><div>${a}</div><div><span c
 
 function opts(ans,cands){
   const m=new Map([[ans,null]]);
-  for(const c of cands){ if(m.size>=3)break; if(Number.isInteger(c.v)&&c.v>=0&&c.v<=100&&!m.has(c.v)) m.set(c.v,c.type); }
-  let g=0; while(m.size<3&&g++<60){const v=ans+pick([-3,-2,2,3,11,-11]); if(v>=0&&v<=100&&!m.has(v)) m.set(v,'outro erro');}
+  const lim=ans>100?1000:100;   // números até 1000 nas lições de centenas
+  for(const c of cands){ if(m.size>=3)break; if(Number.isInteger(c.v)&&c.v>=0&&c.v<=lim&&!m.has(c.v)) m.set(c.v,c.type); }
+  let g=0; while(m.size<3&&g++<60){const v=ans+pick(lim>100?[-100,100,-10,10,-1,1]:[-3,-2,2,3,11,-11]); if(v>=0&&v<=lim&&!m.has(v)) m.set(v,'outro erro');}
   return shuffle([...m].map(([v,type])=>({v,label:String(v),type,ok:v===ans})));
 }
 const NOMES=['a Bia','o Léo','a Duda','o Theo','a Malu','o Davi','a Lara','o Gui'];
@@ -463,7 +464,7 @@ const LEIT_PERGUNTAS=['O que você acha que vai acontecer agora?','Como o person
 
 /* ================= LOTE 3 · 17/11/2026 · mais variedade, níveis e reforços ================= */
 /* Níveis de dificuldade: o app calcula NIVEL[habilidade] (1 a 3) pelo desempenho dela. */
-const NIVEL={};const nv=sk=>NIVEL[sk]||1;const LIM={1:30,2:60,3:99};
+const NIVEL={};const nv=sk=>NIVEL[sk]||1;const LIM={1:30,2:60,3:99,4:999};   // nível 4 (até 1000) só depois da lição de centenas (calcNiveis)
 const comoNum=g=>()=>{const q=g();q.num=true;q.answer=q.options.find(o=>o.ok).v;return q};
 function addBanco(k,itens,erro){const b=GEN[k].banco;itens.forEach(([q,a,w,e,x])=>b.push({q,a,w,e,x,erro}))}
 Object.assign(GEN,{
@@ -2358,6 +2359,201 @@ LUMI_CURIOSIDADES.push(
   'A arara-azul é a maior arara do mundo e vive aqui no Brasil.','As Cataratas do Iguaçu, aqui no Paraná, têm mais de 200 quedas de água!',
   'O beija-flor bate as asas tão rápido que a gente quase não consegue ver.','As abelhas dançam para contar às amigas onde estão as flores.',
 );
+/* ================= LOTE 16 · 30/11/2026 · Números até 1000 (centenas) · EF02MA01/04/05/06/09 =================
+   Níveis próprios destas habilidades: 1 = até 300, 2 = até 600, 3 = até 1000 (LIM3). */
+const LIM3={1:300,2:600,3:999};
+const PLACA='<div style="width:58px;height:58px;border:3px solid var(--ten);border-radius:5px;background-color:var(--ten-cell);background-image:linear-gradient(var(--ten) 1px,transparent 1px),linear-gradient(90deg,var(--ten) 1px,transparent 1px);background-size:5.2px 5.2px;background-position:-1px -1px"></div>';
+function centenasHTML(c,t,u){const b=blocksHTML(t,u).replace('<div class="blocks">','');return '<div class="blocks" style="align-items:flex-end">'+rep(PLACA,c)+b}
+const UN_EXT=['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','catorze','quinze','dezesseis','dezessete','dezoito','dezenove'];
+const DZ_EXT=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];
+const CT_EXT=['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];
+function extenso(n){if(n===100)return 'cem';if(n===1000)return 'mil';const c=Math.floor(n/100),r=n%100,p=[];if(c)p.push(CT_EXT[c]);
+  if(r)p.push(r<20?UN_EXT[r]:DZ_EXT[Math.floor(r/10)]+(r%10?' e '+UN_EXT[r%10]:''));return p.join(' e ')||'zero'}
+function num3(sk,minC){const L=LIM3[nv(sk)],c=rnd(minC||1,Math.floor(L/100)),t=rnd(0,9),u=rnd(0,9);return {c,t,u,n:c*100+t*10+u}}
+function txtOpts(certa,erradas){const vs=new Set([certa]);const o=[{v:'ok',label:certa,ok:true,type:null}];erradas.forEach(([l,ty],i)=>{if(!vs.has(l)&&o.length<3){vs.add(l);o.push({v:'e'+i,label:l,ok:false,type:ty})}});return shuffle(o)}
+const PROB3=[['A escola tem {a} livros e ganhou mais {b}. Quantos livros tem agora?','+','livros'],['Um álbum tem {a} figurinhas. Chegaram mais {b}. Quantas figurinhas ficaram?','+','figurinhas'],
+  ['Na festa havia {a} balões e {b} estouraram. Quantos balões sobraram?','-','balões'],['Uma fazenda tinha {a} galinhas e vendeu {b}. Quantas galinhas ficaram?','-','galinhas'],
+  ['Um trem levava {a} pessoas e entraram mais {b}. Quantas pessoas estão no trem?','+','pessoas'],['Uma padaria fez {a} pães e vendeu {b}. Quantos pães sobraram?','-','pães'],
+  ['O livro tem {a} páginas. Já li {b}. Quantas páginas faltam?','-','páginas'],['No sábado vieram {a} visitantes ao parque e no domingo {b}. Quantos vieram nos dois dias?','+','visitantes']];
+Object.assign(GEN,{
+  /* Centenas, dezenas e unidades */
+  cenBlocos:comoNum(()=>{const {c,t,u,n}=num3('Centenas, dezenas e unidades');return{skill:'Centenas, dezenas e unidades',text:'Que número as peças mostram?',visual:centenasHTML(c,t,u),desc:`blocos ${c}c ${t}d ${u}u`,
+    options:opts(n,[{v:c*100+u*10+t,type:'trocou dezena com unidade'},{v:n+100,type:'contou centenas errado'},{v:n-10,type:'contou dezenas errado'},{v:n+1,type:'contou unidades errado'}]),
+    hint:'Cada placa vale 100. Conte as placas de 100 em 100, depois as barras de 10 em 10 e por fim os cubinhos.',explain:`São ${c} placas (${c*100}), ${t} barras (${t*10}) e ${u} cubinhos (${u}). Juntando: ${n}.`}}),
+  cenValor(){const L=LIM3[nv('Centenas, dezenas e unidades')];let c,t,u;do{c=rnd(1,Math.floor(L/100));t=rnd(1,9);u=rnd(1,9)}while(c===t||t===u||c===u);
+    const n=c*100+t*10+u,pos=pick(['c','t','u']),d={c,t,u}[pos],val={c:100,t:10,u:1}[pos]*d,nome={c:'centenas',t:'dezenas',u:'unidades'}[pos];
+    const ops=shuffle([d*100,d*10,d].map(v=>({v,label:String(v),ok:v===val,type:v===val?null:(v===d?'confundiu o valor com o algarismo':v>val?'confundiu dezena com centena':'confundiu centena com dezena')})));
+    return{skill:'Centenas, dezenas e unidades',text:`No número ${n}, quanto vale o algarismo ${d}?`,visual:`<div class="big" style="font-size:52px;letter-spacing:6px">${String(n).split('').map(x=>x===String(d)?`<b style="color:var(--pri)">${x}</b>`:x).join('')}</div>`,desc:`valor do ${d} em ${n}`,
+    options:ops,hint:'Olhe a casa do algarismo: da direita para a esquerda vêm unidades, dezenas e centenas.',explain:`O ${d} está na casa das ${nome}, então vale ${val}.`}},
+  cenQuantas(){const {c,t,u,n}=num3('Centenas, dezenas e unidades');const casa=pick(['centenas','dezenas']),r=casa==='centenas'?c:t;
+    const ops=new Map([[r,null]]);[[casa==='centenas'?t:c,'confundiu centena com dezena'],[u,'confundiu com as unidades'],[casa==='centenas'?c*10+t:t+1,casa==='centenas'?'contou as dezenas':'errou por 1'],[r+1,'errou por 1']].forEach(([v,ty])=>{if(ops.size<3&&!ops.has(v))ops.set(v,ty)});
+    let k=0;while(ops.size<3&&k++<20){const v=rnd(0,9);if(!ops.has(v))ops.set(v,'outro erro')}
+    return{skill:'Centenas, dezenas e unidades',text:`Quantas ${casa} tem o número ${n}?`,visual:`<div class="big" style="font-size:52px;letter-spacing:6px">${n}</div><div class="muted" style="font-weight:800">C · D · U</div>`,desc:`quantas ${casa} em ${n}`,
+    options:shuffle([...ops].map(([v,type])=>({v,label:String(v),type,ok:v===r}))),hint:'Leia o número da esquerda para a direita: centenas, dezenas, unidades.',explain:`${n} tem ${c} centena${c>1?'s':''}, ${t} dezena${t===1?'':'s'} e ${u} unidade${u===1?'':'s'}. Então são ${r} ${casa}.`}},
+  cenEscrita(){const {c,t,u,n}=num3('Centenas, dezenas e unidades');const r=String(n),e1=String(c*100)+String(t*10+u),e2=String(c)+String(u)+String(t),e3=String(c*100+u*10+t);
+    return{skill:'Centenas, dezenas e unidades',text:`Como se escreve "${extenso(n)}" com algarismos?`,speak:`Como se escreve ${extenso(n)} com algarismos?`,visual:`<div class="big" style="font-size:30px">✏️ ${extenso(n)}</div>`,desc:`escrever ${n}`,optClass:'txt',
+    options:txtOpts(r,[[e1,'escreveu cada parte separada'],[e3,'trocou dezena com unidade'],[e2,'trocou a ordem'],[String(n+100),'errou a centena']]),hint:'Pense: quantas centenas? Quantas dezenas? Quantas unidades? Escreva um algarismo em cada casa.',explain:`${extenso(n)} = ${c} centena${c>1?'s':''}, ${t} dezena${t===1?'':'s'} e ${u} unidade${u===1?'':'s'}: ${n}.`}},
+  /* Compor e decompor */
+  decSoma:comoNum(()=>{const {c,t,u,n}=num3('Compor e decompor');const parts=[c*100,t*10,u].filter(Boolean);return{skill:'Compor e decompor',text:`Quanto é ${parts.join(' + ')}?`,visual:`<div class="big" style="font-size:38px">${parts.join(' + ')} = ?</div>`,desc:`compor ${parts.join('+')}`,
+    options:opts(n,[{v:c+t+u,type:'somou só os algarismos'},{v:c*100+u*10+t,type:'trocou dezena com unidade'},{v:n+100,type:'errou a centena'}]),hint:'As centenas ficam na frente, depois as dezenas, depois as unidades.',explain:`${c*100} + ${t*10} + ${u} = ${n}.`}}),
+  decEscolhe(){let {c,t,u,n}=num3('Compor e decompor');if(!t)t=rnd(1,9);if(!u)u=rnd(1,9);n=c*100+t*10+u;
+    return{skill:'Compor e decompor',text:`Qual é a decomposição de ${n}?`,visual:`<div class="big" style="font-size:52px">${n}</div>`,desc:`decompor ${n}`,optClass:'txt',
+    options:txtOpts(`${c*100} + ${t*10} + ${u}`,[[`${c*10} + ${t*10} + ${u}`,'errou a centena'],[`${c} + ${t} + ${u}`,'somou só os algarismos'],[`${c*100} + ${t} + ${u}`,'usou o algarismo em vez do valor']]),
+    hint:'Cada algarismo vale conforme a casa: centenas valem 100, dezenas valem 10.',explain:`${n} tem ${c} centenas (${c*100}), ${t} dezenas (${t*10}) e ${u} unidades: ${c*100} + ${t*10} + ${u}.`}},
+  decFalta:comoNum(()=>{let {c,t,u,n}=num3('Compor e decompor');if(!t)t=rnd(1,9);if(!u)u=rnd(1,9);n=c*100+t*10+u;const falta=pick(['c','t']),r=falta==='c'?c*100:t*10,txt=falta==='c'?`? + ${t*10} + ${u} = ${n}`:`${c*100} + ? + ${u} = ${n}`;
+    return{skill:'Compor e decompor',text:'Qual número está faltando?',visual:`<div class="big" style="font-size:36px">${txt}</div>`,desc:`falta em ${txt}`,
+    options:opts(r,[{v:falta==='c'?c:t,type:'usou o algarismo em vez do valor'},{v:falta==='c'?c*10:t*100,type:'errou a casa'},{v:r+10,type:'outro erro'}]),hint:'Olhe o número inteiro e descubra que parte não apareceu.',explain:`Em ${n}, o ${falta==='c'?c:t} vale ${r}.`}}),
+  /* Comparar até 1000 */
+  cmp3Maior(){const L=LIM3[nv('Comparar até 1000')],C=Math.floor(L/100);const caso=rnd(1,3);let a,b,ty;
+    if(caso===1){const c1=rnd(1,C-1>0?C-1:1),c2=Math.min(C,c1+rnd(1,2));a=c2*100+rnd(0,3)*10+rnd(0,3);b=c1*100+rnd(6,9)*10+rnd(6,9);ty='olhou a dezena antes da centena'}
+    else if(caso===2){const c=rnd(1,C),t1=rnd(1,8);a=c*100+(t1+1)*10+rnd(0,3);b=c*100+t1*10+rnd(6,9);ty='olhou a unidade antes da dezena'}
+    else{const c=rnd(1,C),t=rnd(0,9),u1=rnd(1,9);a=c*100+t*10+u1;b=a-rnd(1,u1);ty='escolheu o menor'}
+    if(a===b)b=a-1;const q=pick(['MAIOR','MENOR']),r=q==='MAIOR'?a:b,w=q==='MAIOR'?b:a,ext=q==='MAIOR'?b-10>0?b-10:b+1:a+10;
+    const ops=[{v:r,label:String(r),ok:true,type:null},{v:w,label:String(w),ok:false,type:q==='MAIOR'?ty:'escolheu o maior'}];if(ext!==r&&ext!==w)ops.push({v:ext,label:String(ext),ok:false,type:'outro erro'});
+    return{skill:'Comparar até 1000',text:`Qual número é o ${q}?`,visual:`<div class="big" style="font-size:36px">${shuffle(ops.map(o=>o.label)).join('  ·  ')}</div>`,desc:`${q} entre ${ops.map(o=>o.v).sort((x,y)=>x-y).join(',')}`,
+    options:shuffle(ops),hint:'Compare primeiro as centenas. Se forem iguais, compare as dezenas. Se ainda forem iguais, as unidades.',explain:`${a} é maior que ${b}${Math.floor(a/100)!==Math.floor(b/100)?' porque tem mais centenas':Math.floor(a/10)!==Math.floor(b/10)?': as centenas são iguais, mas tem mais dezenas':': centenas e dezenas iguais, mas tem mais unidades'}.`}},
+  cmp3Ordem(){const L=LIM3[nv('Comparar até 1000')];const ns=new Set();while(ns.size<3)ns.add(rnd(100,L));const o=[...ns].sort((x,y)=>x-y),[x,y,z]=o;
+    return{skill:'Comparar até 1000',text:'Qual fila está em ordem do MENOR para o MAIOR?',visual:'<div class="emo" style="font-size:40px">🐜 ➜ 🐘</div>',desc:`ordem ${x},${y},${z}`,optClass:'txt',
+    options:txtOpts(`${x}, ${y}, ${z}`,[[`${z}, ${y}, ${x}`,'confundiu crescente com decrescente'],[`${y}, ${x}, ${z}`,'comparou só as unidades'],[`${x}, ${z}, ${y}`,'olhou a dezena antes da centena']]),
+    hint:'Encontre o menor de todos para começar. Compare as centenas primeiro.',explain:`O menor é ${x}, depois ${y}, e o maior é ${z}.`}},
+  cmp3Frase(){const L=LIM3[nv('Comparar até 1000')];const a=rnd(100,L-20);let b;do{b=Math.random()<.5?a+pick([1,9,10,90,100]):a-pick([1,9,10,90,99])}while(b<100||b>999||b===a);const r=a<b?'menor':'maior';
+    return{skill:'Comparar até 1000',text:`${a} é ______ que ${b}.`,speak:`${a} é maior ou menor que ${b}?`,visual:`<div class="big" style="font-size:40px">${a} ❓ ${b}</div>`,desc:`${a} vs ${b}`,optClass:'txt',
+    options:shuffle([{v:'menor',label:'menor',ok:r==='menor',type:r==='menor'?null:'confundiu maior com menor'},{v:'maior',label:'maior',ok:r==='maior',type:r==='maior'?null:'confundiu maior com menor'},{v:'igual',label:'igual',ok:false,type:'não comparou as casas'}]),
+    hint:'Compare casa por casa, começando pelas centenas.',explain:`${a} é ${r} que ${b}.`}},
+  /* Contar de 10 em 10 e de 100 em 100 */
+  p100Seq:comoNum(()=>{const l=nv('Contar de 10 e de 100');let st,a;if(l===1){st=100;a=100*rnd(0,5)+pick([0,10,20,50])}else if(l===2){st=10;const c=rnd(1,8);a=c*100+10*rnd(0,5)}else{st=pick([10,100]);a=st===100?rnd(1,3)*100+pick([0,50]):rnd(1,8)*100+pick([70,80])}
+    const seq=[a,a+st,a+2*st],r=a+3*st;return{skill:'Contar de 10 e de 100',text:`Contando de ${st} em ${st}, qual número vem depois?`,visual:numline([...seq,'?']),desc:`de ${st} em ${st}: ${seq.join(', ')}`,
+    options:opts(r,[{v:a+2*st+1,type:'contou de 1 em 1'},{v:r+st,type:'pulou um número'},{v:st===10?a+2*st+100:a+2*st+10,type:'errou a casa do pulo'}]),hint:st===10?'De 10 em 10, só a dezena muda. Depois do 9 na dezena, a centena sobe!':'De 100 em 100, só a centena muda.',explain:`${a+2*st} mais ${st} dá ${r}.`}}),
+  p100Falta:comoNum(()=>{const l=nv('Contar de 10 e de 100');const st=l===1?100:pick([10,100]),a=st===100?100*rnd(1,6):rnd(1,8)*100+10*rnd(1,7),r=a+st;
+    return{skill:'Contar de 10 e de 100',text:'Qual número está faltando na fila?',visual:numline([a-st,a,'?',a+2*st]),desc:`fila ${st}: ${a-st},${a},?`,
+    options:opts(r,[{v:a+1,type:'contou de 1 em 1'},{v:a+2*st,type:'repetiu o próximo'},{v:st===10?a+100:a+10,type:'errou a casa do pulo'}]),hint:'Descubra de quanto em quanto a fila pula.',explain:`A fila pula de ${st} em ${st}. Depois do ${a} vem ${r}.`}}),
+  p100Mais:comoNum(()=>{const l=nv('Contar de 10 e de 100');const {n}=num3('Contar de 10 e de 100');const st=l===1?100:pick([10,100]),mais=n+st<=999&&Math.random()<.6,r=mais?n+st:n-st;if(r<0||r>999)return GEN.p100Seq();
+    return{skill:'Contar de 10 e de 100',text:`Quanto é ${n} ${mais?'mais':'menos'} ${st}?`,visual:`<div class="big" style="font-size:40px">${n} ${mais?'+':'−'} ${st}</div>`,desc:`${n}${mais?'+':'-'}${st}`,
+    options:opts(r,[{v:mais?n+1:n-1,type:'mudou a unidade'},{v:mais?(st===10?n+100:n+10):(st===10?n-100:n-10),type:'errou a casa do pulo'},{v:mais?n-st:n+st,type:mais?'subtraiu em vez de somar':'somou em vez de subtrair'}]),
+    hint:st===10?'Mais ou menos 10: só a dezena muda (cuidado quando ela passa do 9).':'Mais ou menos 100: só a centena muda.',explain:`${n} ${mais?'+':'−'} ${st} = ${r}.`}}),
+  /* Somar e subtrair com centenas */
+  soma3:comoNum(()=>{const l=nv('Somar com centenas');let a,b;do{if(l===1){a=rnd(100,200);b=rnd(10,99)+100*rnd(0,1)}else if(l===2){a=rnd(100,400);b=rnd(10,199)}else{a=rnd(100,600);b=rnd(50,399)}}
+      while(a+b>999||(l===1&&((a%10)+(b%10)>9||(Math.floor(a/10)%10)+(Math.floor(b/10)%10)>9))||(l===2&&(Math.floor(a/10)%10)+(Math.floor(b/10)%10)>9));
+    const s=a+b,ru=(a%10)+(b%10)>9;return{skill:'Somar com centenas',text:`Quanto é ${a} mais ${b}?`,visual:cols(a,b,'+'),desc:`${a} + ${b}`,
+    options:opts(s,[{v:s-10,type:'esqueceu o vai um'},{v:s+100,type:'errou nas centenas'},{v:s+1,type:'errou nas unidades'},{v:a-b,type:'subtraiu em vez de somar'}]),
+    hint:'Some coluna por coluna: unidades, dezenas e centenas. Se passar de 9, vai um!',explain:`Unidades, dezenas e centenas somadas uma de cada vez${ru?' (com vai um)':''}: ${a} + ${b} = ${s}.`}}),
+  sub3:comoNum(()=>{const l=nv('Subtrair com centenas');let a,b;do{if(l===1){a=rnd(150,300);b=rnd(10,140)}else if(l===2){a=rnd(200,600);b=rnd(10,199)}else{a=rnd(300,999);b=rnd(50,299)}}
+      while(b>=a||(l===1&&((a%10)<(b%10)||(Math.floor(a/10)%10)<(Math.floor(b/10)%10)))||(l===2&&(Math.floor(a/10)%10)<(Math.floor(b/10)%10)));
+    const r=a-b,emp=(a%10)<(b%10);return{skill:'Subtrair com centenas',text:`Quanto é ${a} menos ${b}?`,visual:cols(a,b,'−'),desc:`${a} − ${b}`,
+    options:opts(r,[{v:r+10,type:'esqueceu de tirar a dezena emprestada'},{v:a+b,type:'somou em vez de subtrair'},{v:r-100,type:'errou nas centenas'},{v:r+1,type:'errou nas unidades'}]),
+    hint:'Tire coluna por coluna: unidades, dezenas e centenas. Se em cima tiver menos, pegue 10 emprestado.',explain:`Tirando unidades, dezenas e centenas${emp?' (com empréstimo)':''}: ${a} − ${b} = ${r}.`}}),
+  prob3:comoNum(()=>{const l=nv('Problemas com centenas'),[t,op,coisa]=pick(PROB3);let a,b;
+    if(op==='+'){do{a=rnd(100,l===1?250:l===2?450:650);b=rnd(l===1?10:50,l===1?140:300)}while(a+b>999||(l===1&&(a%10)+(b%10)>9))}else{do{a=rnd(l===1?150:200,l===1?300:l===2?600:999);b=rnd(10,l===1?120:250)}while(b>=a||(l===1&&(a%10)<(b%10)))}
+    const r=op==='+'?a+b:a-b;return{skill:'Problemas com centenas',text:t.replace('{a}',a).replace('{b}',b),visual:`<div class="big" style="font-size:30px">${a} ${op==='+'?'+':'−'} ${b} = ?</div>`,desc:`${coisa} ${a}${op}${b}`,
+    options:opts(r,[{v:op==='+'?a-b:a+b,type:op==='+'?'subtraiu em vez de somar':'somou em vez de subtrair'},{v:op==='+'?r-10:r+10,type:op==='+'?'esqueceu o vai um':'esqueceu de tirar a dezena emprestada'},{v:r+100,type:'errou nas centenas'}]),
+    hint:'Ganhou, chegou ou juntou: conta de mais. Perdeu, vendeu ou faltou: conta de menos.',explain:`É uma conta de ${op==='+'?'mais':'menos'}: ${a} ${op==='+'?'+':'−'} ${b} = ${r} ${coisa}.`}}),
+});
+MAT_LESSONS.push(
+  {id:'centenas',titulo:'Centenas: contando até 1000',icone:'💯',bncc:'EF02MA01/04',
+   slides:[{t:'Lembra? 10 cubinhos formam uma barra de 10, a dezena. E 10 barras juntas formam uma placa de 100: a CENTENA!',v:`<div class="blocks">${rep('<div class="ten">'+rep('<i></i>',10)+'</div>',10)}</div><div class="big" style="font-size:30px">= ${PLACA.replace('<div ','<div style="display:inline-block;vertical-align:middle" ')}</div>`},
+    {t:'O número 347 tem 3 placas (300), 4 barras (40) e 7 cubinhos (7). As casas são: centenas, dezenas e unidades.',v:centenasHTML(3,4,7)+'<div class="big" style="font-size:34px">C D U<br>3 4 7</div>'},
+    {t:'Com 10 placas de 100 chegamos ao 1000: mil! O zero guarda a casa vazia: em 405 não há dezenas.',v:'<div class="big" style="font-size:34px">10 × 💯 = 1000<br>405 = 4 centenas, 0 dezenas, 5 unidades</div>'}],
+   practice:['cenBlocos','cenQuantas','cenValor','cenBlocos','cenEscrita','cenValor'],quiz:['cenBlocos','cenValor','cenQuantas','cenEscrita','cenBlocos']},
+  {id:'decompor',titulo:'Compor e decompor números',icone:'🧱',bncc:'EF02MA04',
+   slides:[{t:'Decompor é separar o número nas suas casas. 528 é 500 + 20 + 8.',v:'<div class="big" style="font-size:36px">528 = 500 + 20 + 8</div>'},
+    {t:'Compor é o contrário: juntar as partes. 300 + 60 + 4 forma 364.',v:'<div class="big" style="font-size:36px">300 + 60 + 4 = 364</div>'}],
+   practice:['decSoma','decEscolhe','decFalta','decSoma','decEscolhe','decFalta'],quiz:['decEscolhe','decSoma','decFalta','decEscolhe','decSoma']},
+  {id:'comparar-1000',titulo:'Maior ou menor até 1000',icone:'⚖️',bncc:'EF02MA01',
+   slides:[{t:'Para comparar números grandes, olhe primeiro as CENTENAS. Quem tem mais centenas é maior: 412 é maior que 389.',v:'<div class="big" style="font-size:36px"><b style="color:var(--pri)">4</b>12 &gt; <b style="color:var(--pri)">3</b>89</div>'},
+    {t:'Se as centenas forem iguais, compare as dezenas. Se ainda forem iguais, compare as unidades.',v:'<div class="big" style="font-size:36px">2<b style="color:var(--pri)">7</b>5 &gt; 2<b style="color:var(--pri)">5</b>9</div>'}],
+   practice:['cmp3Maior','cmp3Frase','cmp3Ordem','cmp3Maior','cmp3Frase','cmp3Ordem'],quiz:['cmp3Maior','cmp3Ordem','cmp3Frase','cmp3Maior','cmp3Ordem']},
+  {id:'pular-100',titulo:'Contar de 10 em 10 e de 100 em 100',icone:'🦘',bncc:'EF02MA09/10',
+   slides:[{t:'De 100 em 100, só a centena muda: 100, 200, 300, 400...',v:numline([100,200,300,400,500])},
+    {t:'De 10 em 10, a dezena muda: 230, 240, 250. Quando a dezena passa do 9, a centena sobe: 280, 290, 300!',v:numline([270,280,290,300,310],3)}],
+   practice:['p100Seq','p100Falta','p100Mais','p100Seq','p100Falta','p100Mais'],quiz:['p100Seq','p100Mais','p100Falta','p100Seq','p100Mais']},
+  {id:'conta-centenas',titulo:'Somar e subtrair com centenas',icone:'➕',bncc:'EF02MA05/06',
+   slides:[{t:'Para somar números grandes, arme a conta: unidades embaixo de unidades, dezenas embaixo de dezenas, centenas embaixo de centenas.',v:cols(243,125,'+',368)},
+    {t:'Comece sempre pelas unidades. Se a soma passar de 9, junte 10 e leve 1 para a casa da esquerda: é o vai um.',v:cols(156,27,'+',183)},
+    {t:'Na conta de menos, se em cima tiver menos, pegue 10 emprestado da casa vizinha.',v:cols(352,128,'−',224)}],
+   practice:['soma3','sub3','soma3','sub3','soma3','sub3'],quiz:['soma3','sub3','soma3','sub3','soma3']},
+  {id:'problemas-centenas',titulo:'Problemas com números grandes',icone:'🧮',bncc:'EF02MA06',
+   slides:[{t:'Leia o problema com calma. Alguém ganhou, chegou ou juntou? Conta de MAIS. Perdeu, vendeu ou faltou? Conta de MENOS.',v:'<div class="emo" style="font-size:52px">📖 🤔 ➕➖</div>'},
+    {t:'Depois arme a conta com as casas certinhas e confira o resultado: ele faz sentido?',v:cols(245,130,'+',375)}],
+   practice:['prob3','prob3','prob3','prob3','prob3','prob3'],quiz:['prob3','prob3','prob3','prob3','prob3']},
+);
+/* ================= LOTE 16 · 30/11/2026 · Escrita no caderno (escrita.js) =================
+   Ela escreve à mão; o app orienta e o papai confere e aprova na área dos pais.
+   tipo: 'copia' (modelo = palavras para copiar), 'ditado' (ditado = o que a voz lê; NÃO aparece para ela) ou 'producao' (modelo = exemplo curto).
+   Campos: id (único e fixo), titulo, icone, bncc, tipo, pede, passos[], modelo, ditado[], confira[] (checklist dela e do papai). */
+const ESCRITA=[
+  {id:'esc-copia-1',titulo:'Letra caprichada: copiar palavras',icone:'✏️',bncc:'EF02LP07',tipo:'copia',pede:'Copie no caderno as 6 palavras abaixo, com letra bem caprichada.',
+   modelo:['janela','girafa','sorvete','bicicleta','abacaxi','tartaruga'],
+   passos:['Escreva a data no alto da página.','Copie uma palavra em cada linha.','Escreva devagar, letra por letra, olhando a palavra na tela.','No fim, leia em voz alta o que você escreveu.'],
+   confira:['Copiei as 6 palavras','Não faltou nenhuma letra','As letras ficaram em cima da linha']},
+  {id:'esc-ditado-1',titulo:'Ditado de palavras',icone:'🎧',bncc:'EF02LP04',tipo:'ditado',pede:'Toque em cada botão, ouça a palavra e escreva no caderno.',
+   ditado:['bola','casa','pato','dado','sapo','vela','mesa','foca'],
+   passos:['Escreva a data e a palavra DITADO.','Numere as linhas de 1 a 8.','Toque no botão, ouça bem e escreva. Pode ouvir de novo!','Fale a palavra baixinho, pedacinho por pedacinho, enquanto escreve.'],
+   confira:['Escrevi as 8 palavras','Toda sílaba tem uma vogal','Li de novo cada palavra']},
+  {id:'esc-frases-1',titulo:'Frases com letra maiúscula e ponto',icone:'🐶',bncc:'EF02LP01/09',tipo:'producao',pede:'Escreva 3 frases sobre o seu animal favorito.',
+   modelo:'O gato gosta de dormir no sol. Ele tem o pelo macio.',
+   passos:['Pense no animal: como ele é? O que ele faz?','Comece cada frase com letra maiúscula.','Deixe um espacinho entre as palavras.','Termine cada frase com ponto final.'],
+   confira:['Escrevi 3 frases','Cada frase começa com letra maiúscula','Cada frase termina com ponto','Deixei espaço entre as palavras']},
+  {id:'esc-lista-1',titulo:'Lista de piquenique',icone:'🧺',bncc:'EF02LP16',tipo:'producao',pede:'Escreva uma lista com 6 coisas para levar num piquenique.',
+   modelo:'Lista do piquenique:\n1. toalha\n2. suco\n3. ...',
+   passos:['Escreva o título: Lista do piquenique.','Coloque um número antes de cada item.','Escreva um item em cada linha.'],
+   confira:['Tem título','Tem 6 itens numerados','Um item em cada linha']},
+  {id:'esc-ditado-2',titulo:'Ditado com NH, LH e CH',icone:'🐣',bncc:'EF02LP01/04',tipo:'ditado',pede:'Ouça cada palavra e escreva. Atenção aos sons de NH, LH e CH!',
+   ditado:['ninho','palha','chuva','galinha','molho','chave','banho','olho'],
+   passos:['Numere as linhas de 1 a 8.','Ouça a palavra quantas vezes precisar.','Pense: esse som é de NH (ninho), LH (folha) ou CH (chuva)?'],
+   confira:['Escrevi as 8 palavras','Usei NH, LH ou CH onde precisava','Li de novo cada palavra']},
+  {id:'esc-pergunta-1',titulo:'Perguntas e exclamações',icone:'❓',bncc:'EF02LP09',tipo:'producao',pede:'Escreva 2 perguntas para fazer a alguém da família e 2 frases de alegria ou surpresa.',
+   modelo:'Qual é a sua comida favorita?\nQue dia lindo!',
+   passos:['Pense em 2 coisas que você quer perguntar.','Termine as perguntas com o ponto de interrogação (?).','Escreva 2 frases de alegria ou surpresa e termine com o ponto de exclamação (!).','Depois, faça as perguntas de verdade para a pessoa!'],
+   confira:['2 perguntas com ponto de interrogação','2 frases com ponto de exclamação','Comecei cada frase com letra maiúscula']},
+  {id:'esc-bilhete-1',titulo:'Bilhete para alguém da família',icone:'💌',bncc:'EF02LP13/16',tipo:'producao',pede:'Escreva um bilhete para alguém da sua família.',
+   modelo:'Vovó,\nobrigada pelo bolo de ontem. Estava delicioso!\nUm beijo,\n(o seu nome)',
+   passos:['Comece com o nome de quem vai receber.','Escreva a mensagem: o que você quer dizer?','Termine com uma despedida, como "Um beijo" ou "Com carinho".','Assine com o seu nome e entregue o bilhete!'],
+   confira:['Tem o nome de quem recebe','Tem a mensagem','Tem despedida e assinatura']},
+  {id:'esc-ditado-3',titulo:'Ditado com R e RR, S e SS',icone:'🚗',bncc:'EF02LP03',tipo:'ditado',pede:'Ouça cada palavra e escreva. O som do R e do S é forte ou fraco?',
+   ditado:['carro','caro','terra','pássaro','casa','osso','rato','assado'],
+   passos:['Numere as linhas de 1 a 8.','Ouça bem cada palavra.','Entre duas vogais, som forte de R é RR e som de S é SS.'],
+   confira:['Escrevi as 8 palavras','Pensei no som forte ou fraco','Li de novo cada palavra']},
+  {id:'esc-cursiva-1',titulo:'Letra cursiva',icone:'✍️',bncc:'EF02LP07',tipo:'copia',pede:'Copie cada palavra duas vezes: uma em letra de forma e outra em letra cursiva (letra de mão).',
+   modelo:['amor','bala','casa','dedo','uva','sol'],
+   passos:['Escreva a palavra em letra de forma.','Ao lado, escreva a mesma palavra em letra cursiva, ligando as letras.','Se precisar, peça para um adulto mostrar como se faz cada letra cursiva.'],
+   confira:['Copiei as 6 palavras','Escrevi em letra de forma e em letra cursiva','As letras cursivas ficaram ligadas']},
+  {id:'esc-relato-1',titulo:'Relato: meu fim de semana',icone:'📅',bncc:'EF02LP14/17',tipo:'producao',pede:'Conte por escrito o que você fez no fim de semana, em 4 frases.',
+   modelo:'No sábado, fui ao parque. Depois, tomei sorvete. No domingo, visitei a vovó. À noite, li um livro.',
+   passos:['Pense no que aconteceu primeiro, depois e por último.','Use palavras de tempo: primeiro, depois, no sábado, no domingo, à noite.','Comece as frases com letra maiúscula e termine com ponto.'],
+   confira:['Escrevi 4 frases','Usei palavras de tempo','Os fatos estão na ordem certa']},
+  {id:'esc-ditado-4',titulo:'Ditado com M, N e til',icone:'🍬',bncc:'EF02LP05',tipo:'ditado',pede:'Ouça cada palavra e escreva. Atenção aos sons nasais!',
+   ditado:['campo','bombom','lâmpada','tambor','limpo','pão','mãe','ponte'],
+   passos:['Numere as linhas de 1 a 8.','Antes de P e de B, use M.','Lembre do til (~) em palavras como pão e mãe.'],
+   confira:['Escrevi as 8 palavras','Usei M antes de P e B','Não esqueci o til']},
+  {id:'esc-receita-1',titulo:'Receita de sanduíche',icone:'🥪',bncc:'EF02LP16',tipo:'producao',pede:'Escreva a receita do seu sanduíche favorito.',
+   modelo:'Sanduíche de queijo\nIngredientes:\n- 2 fatias de pão\n- 1 fatia de queijo\nModo de fazer:\n1. Coloque o queijo no pão.\n2. ...',
+   passos:['Escreva o nome da receita.','Escreva os ingredientes, um em cada linha.','Escreva o modo de fazer, com os passos numerados.'],
+   confira:['Tem o título','Tem a lista de ingredientes','Tem o modo de fazer com passos numerados']},
+  {id:'esc-ditado-5',titulo:'Ditado de frases',icone:'🗣️',bncc:'EF02LP08',tipo:'ditado',pede:'Ouça cada frase e escreva no caderno, separando bem as palavras.',
+   ditado:['O gato bebe leite.','A menina pula corda.','Hoje vai chover.','Eu gosto de ler livros.'],
+   passos:['Numere as linhas de 1 a 4.','Ouça a frase inteira antes de começar.','Deixe um espaço entre uma palavra e outra.','Comece com letra maiúscula e termine com ponto.'],
+   confira:['Escrevi as 4 frases','Separei as palavras com espaço','Maiúscula no começo e ponto no fim']},
+  {id:'esc-convite-1',titulo:'Convite de aniversário',icone:'🎉',bncc:'EF02LP16',tipo:'producao',pede:'Faça um convite para uma festa de aniversário. Pode ser uma festa de mentirinha!',
+   modelo:'Convite\nVenha à festa do Ursinho!\nDia: 10 de maio\nHora: 4 da tarde\nLugar: na minha casa',
+   passos:['Escreva para quem é o convite.','Diga de quem é a festa.','Escreva o dia, a hora e o lugar.','Assine e enfeite com um desenho.'],
+   confira:['Tem o dia','Tem a hora','Tem o lugar','Tem quem convida']},
+  {id:'esc-relato-exp-1',titulo:'Relato do experimento',icone:'🌱',bncc:'EF02LP22/24',tipo:'producao',pede:'Escreva o que aconteceu em um experimento que você fez (como o do feijão).',
+   modelo:'O feijão que acorda\nUsei: copinho, algodão e feijão.\nFiz: molhei o algodão todo dia.\nAconteceu: o feijão abriu e nasceu uma raiz!',
+   passos:['Escreva o nome do experimento.','O que você usou? Escreva os materiais.','O que você fez? Escreva os passos.','O que aconteceu no fim?'],
+   confira:['Tem o nome','Tem os materiais','Tem o que aconteceu']},
+  {id:'esc-fabula-1',titulo:'Recontar uma fábula',icone:'🐢',bncc:'EF02LP27',tipo:'producao',pede:'Peça para alguém ler ou contar a fábula "A lebre e a tartaruga". Depois, escreva a história com as suas palavras.',
+   modelo:'Começo: quem eram os personagens?\nMeio: o que aconteceu?\nFim: como terminou?',
+   passos:['Ouça a história com atenção.','Escreva o começo: quem eram os personagens?','Escreva o meio: o que aconteceu na corrida?','Escreva o fim: quem ganhou e por quê?'],
+   confira:['Tem começo, meio e fim','Os personagens aparecem','Usei letra maiúscula e ponto']},
+  {id:'esc-cartaz-1',titulo:'Cartaz: cuide da natureza',icone:'🌳',bncc:'EF02LP18',tipo:'producao',pede:'Faça um cartaz pedindo para as pessoas cuidarem da natureza.',
+   modelo:'NÃO JOGUE LIXO NO CHÃO!\nLugar de lixo é no lixo.',
+   passos:['Escreva um título grande e chamativo.','Escreva uma frase curta com o pedido.','Faça um desenho bem bonito.'],
+   confira:['Tem título grande','Tem uma frase com o pedido','Tem desenho']},
+  {id:'esc-noticia-1',titulo:'Notícia: aconteceu lá em casa',icone:'📰',bncc:'EF02LP19',tipo:'producao',pede:'Escreva uma notícia curtinha sobre algo que aconteceu na sua casa.',
+   modelo:'GATO SOBE NA ÁRVORE\nOntem à tarde, o gato da vizinha subiu na mangueira. Ele só desceu com ajuda.',
+   passos:['Invente um título para a notícia.','Conte o que aconteceu, quando e onde.','Conte quem estava lá.'],
+   confira:['Tem título','Diz o que aconteceu','Diz quando e onde']},
+];
 MAT_LESSONS.forEach(l=>l.subject='Matemática');POR_LESSONS.forEach(l=>l.subject='Português');CIE_LESSONS.forEach(l=>l.subject='Ciências');FIN_LESSONS.forEach(l=>l.subject='Dinheiro');LOG_LESSONS.forEach(l=>l.subject='Lógica');ING_LESSONS.forEach(l=>l.subject='Inglês');HIS_LESSONS.forEach(l=>l.subject='História');GEO_LESSONS.forEach(l=>l.subject='Geografia');
 SUBJECTS[0].lessons=MAT_LESSONS;Object.assign(SUBJECTS[1],{lessons:POR_LESSONS,ready:true,ano:'2º ano'});
 Object.assign(SUBJECTS[2],{lessons:CIE_LESSONS,ready:true,ano:'2º ano'});

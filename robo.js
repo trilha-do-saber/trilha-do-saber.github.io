@@ -9,11 +9,14 @@
 
 /* ---------- dicas por tipo de erro (estratégia, nunca a resposta) ---------- */
 const ROBO_DICAS=[
+  [/mudou a unidade|casa do pulo/,'Mais 10 muda a dezena; mais 100 muda a centena. A unidade fica igual!'],
+  [/centena|algarismo|parte separada|errou a casa|trocou a ordem|só as unidades|dezena antes da|com as unidades|contou as dezenas/,'Olhe as casas: centenas, dezenas e unidades. Cada algarismo vale conforme a casa onde está. Comece comparando pelas centenas.'],
+  [/crescente|maior com menor|não comparou/,'Encontre primeiro o menor número. Compare casa por casa, começando pelas centenas.'],
   [/ponteiros|número vizinho|hora cheia/,'O ponteiro pequeno mostra a hora. O grande mostra os minutos: no 12 é hora cheia, no 6 é meia hora.'],
   [/vai um/,'Quando as unidades passam de 9, junte 10 e leve 1 para as dezenas. É o vai um!'],
   [/dezena emprestada|menor do maior na unidade/,'Se em cima tem menos unidades, pegue 10 emprestado da dezena. Depois lembre que a dezena ficou com 1 a menos.'],
   [/dezena com unidade|dezenas errado|unidades errado|montou as/,'Cada barra é uma dezena, um grupo de 10. Os quadradinhos soltos são as unidades. Conte primeiro as barras, de 10 em 10.'],
-  [/unidade antes da dezena|escolheu o (menor|maior)/,'Para comparar, olhe primeiro a dezena, que é o número da esquerda. Quem tem mais dezenas é maior.'],
+  [/unidade antes da dezena|escolheu o (menor|maior)/,'Para comparar, olhe primeiro o algarismo da esquerda, que é a casa maior. Quem tem mais ali é maior.'],
   [/multiplicar|somou 1 em vez de pular|errou o pulo|grupo a (mais|menos)|grupos com os itens/,'Vezes é contar pulando: 3 vezes 4 é dar 3 pulos de 4. Conte os pulos nos dedos.'],
   [/dobro|dobrar|metade|próprio número|dividir|partes diferentes|somou 2/,'Dobro é o número mais ele mesmo. Metade é dividir em duas partes iguais.'],
   [/(somou|subtraiu) em vez|mais em vez de menos|menos em vez de mais|inverteu a ordem/,'Antes da conta, pense: a quantidade vai aumentar ou diminuir? Ganhou ou juntou é de mais. Perdeu, gastou ou comeu é de menos.'],

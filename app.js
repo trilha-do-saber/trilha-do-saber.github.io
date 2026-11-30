@@ -84,7 +84,7 @@ const aiOn=()=>!!(API.url&&API.aiReady);
 /* ATUALIZAÇÃO AUTOMÁTICA: o app confere se há versão nova e se atualiza sozinho quando ela não está no meio de uma lição
    (ao abrir, ao voltar para a tela inicial ou ao sair da área dos pais). Se a atualização não pegar, tenta de novo sozinha a cada 90 segundos.
    Ao publicar, mude APP_VERSAO, versao.json e VERSAO no sw.js para o mesmo valor. */
-const APP_VERSAO='trilha-v61';
+const APP_VERSAO='trilha-v62';
 let novaVersao=null;
 async function checarVersao(){
   try{const r=await fetch('versao.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -94,14 +94,14 @@ async function checarVersao(){
 function atualizarSePuder(){
   if(!novaVersao)return;
   /* espera só no meio de uma lição (sessão aberta), na área dos pais ou no meio de uma partida; na tela de resultado e no menu de jogos pode atualizar */
-  if((R&&S.session)||S.view==='parent'||S.view==='pin'||S.view==='trava'||(S.view==='jogo'&&typeof JG!=='undefined'&&JG)||(S.view==='fotos'&&typeof FOTO_ATUAL!=='undefined'&&FOTO_ATUAL))return;
+  if((R&&S.session)||S.view==='parent'||S.view==='pin'||S.view==='trava'||S.view==='escrita'||(S.view==='jogo'&&typeof JG!=='undefined'&&JG)||(S.view==='fotos'&&typeof FOTO_ATUAL!=='undefined'&&FOTO_ATUAL))return;
   const t=LS.get('updTent',{});
   if(t.v===novaVersao&&Date.now()-t.ts<90000){setTimeout(atualizarSePuder,90000);return} // tentou há pouco: tenta de novo sozinho, sem botão
   LS.set('updTent',{v:novaVersao,ts:Date.now()});
   toast('Atualizando o app…');atualizarApp();
 }
 function mostrarAtualizacao(){}
-const ARQ_APP=['./','index.html','app.js','jogos.js','fotos.js','robo.js','trava.js','anos.js','conteudo.js','versao.json','sw.js','manifest.webmanifest'];
+const ARQ_APP=['./','index.html','app.js','jogos.js','fotos.js','robo.js','trava.js','anos.js','escrita.js','conteudo.js','versao.json','sw.js','manifest.webmanifest'];
 async function atualizarApp(){
   const b=document.querySelector('[data-act=atualizar]');if(b){b.disabled=true;b.textContent='Atualizando…'}
   try{flushSession&&flushSession()}catch(e){}
@@ -644,12 +644,18 @@ function marcarVista(q){
     Object.entries(vistosCache).sort((a,b)=>b[1]-a[1]).forEach(([k,t])=>{if(t>lim&&n<4000){m[k]=t;n++}});vistosCache=m;LS.set('vistos',m)},1500);
 }
 /* ---- Níveis: sobe com 7 acertos em 8 respostas; desce com 3 ou menos em 6 (só primeira tentativa) ---- */
-const HAB_NIVEL=['Antes e depois','Dividir nos potes','Reta numérica','Contar pulando','Somar dezenas e unidades','Subtrair dezenas e unidades','Ler números com blocos','Problemas de somar','Problemas de subtrair','Problemas de comparar','Problemas: quanto falta','Grupos iguais','Dobro e metade','Horas no relógio','Medir com régua'];
+const HAB_NIVEL=['Antes e depois','Dividir nos potes','Reta numérica','Contar pulando','Somar dezenas e unidades','Subtrair dezenas e unidades','Ler números com blocos','Problemas de somar','Problemas de subtrair','Problemas de comparar','Problemas: quanto falta','Grupos iguais','Dobro e metade','Horas no relógio','Medir com régua','Centenas, dezenas e unidades','Compor e decompor','Comparar até 1000','Contar de 10 e de 100','Somar com centenas','Subtrair com centenas','Problemas com centenas'];
+/* habilidades com números até 1000: níveis 1 a 3 = até 300, 600 e 1000 */
+const HAB_CENT=['Centenas, dezenas e unidades','Compor e decompor','Comparar até 1000','Contar de 10 e de 100','Somar com centenas','Subtrair com centenas','Problemas com centenas'];
+/* nível 4 (números até 1000) nas habilidades antigas que aceitam números grandes, só depois da lição de centenas */
+const HAB_NIVEL4=['Antes e depois','Reta numérica'];
+const nivelMax=h=>HAB_NIVEL4.includes(h)&&((S.progress.centenas||{}).stars||0)>=1?4:3;
+function nivelLabel(k,n){return HAB_CENT.includes(k)?['','🟢 1 (até 300)','🟡 2 (até 600)','🔵 3 (até 1000)'][n]:['','🟢 1 (até 30)','🟡 2 (até 60)','🔵 3 (até 100)','🟣 4 (até 1000)'][n]}
 function calcNiveis(){
   const ans=S.sessions.flatMap(x=>(x.answers||[])).filter(a=>HAB_NIVEL.includes(a.skill)&&(a.attempt||1)===1).sort((a,b)=>a.ts-b.ts);
   const est={};HAB_NIVEL.forEach(h=>est[h]={n:1,j:[]});
   ans.forEach(a=>{const e=est[a.skill];e.j.push(!!a.ok);const u8=e.j.slice(-8),u6=e.j.slice(-6);
-    if(u8.length>=8&&u8.filter(Boolean).length>=7&&e.n<3){e.n++;e.j=[]}
+    if(u8.length>=8&&u8.filter(Boolean).length>=7&&e.n<nivelMax(a.skill)){e.n++;e.j=[]}
     else if(u6.length>=6&&u6.filter(Boolean).length<=3&&e.n>1){e.n--;e.j=[]}});
   HAB_NIVEL.forEach(h=>NIVEL[h]=est[h].n);
 }
@@ -854,7 +860,7 @@ function renderParent(){
   <div class="sec"><h2>Análise com IA</h2>
     <div class="row"><button class="btn small" data-act="aianalyze">Gerar análise da semana</button><span class="muted" style="font-size:14px">Envia só números e erros, sem o nome dela.</span></div><div id="aianalysis">${aiAnaliseHTML()}</div></div>
   <div class="sec"><h2>Desempenho por habilidade</h2><div class="card tbl">${st.skills.length?`<table><thead><tr><th>Habilidade</th><th>Acerto</th><th>Nível</th><th class="n">Respostas</th><th class="n">Tempo médio</th></tr></thead><tbody>
-    ${st.skills.map(s=>`<tr><td>${esc(s.k)}</td><td>${meter(s.pct)}</td><td>${HAB_NIVEL.includes(s.k)?['','🟢 1 (até 30)','🟡 2 (até 60)','🔵 3 (até 100)'][NIVEL[s.k]||1]:'—'}</td><td class="n">${s.n}</td><td class="n">${s.avg} s</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Ainda sem respostas. Os dados aparecem depois da primeira lição.</p>'}</div></div>
+    ${st.skills.map(s=>`<tr><td>${esc(s.k)}</td><td>${meter(s.pct)}</td><td>${HAB_NIVEL.includes(s.k)?nivelLabel(s.k,NIVEL[s.k]||1):'—'}</td><td class="n">${s.n}</td><td class="n">${s.avg} s</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Ainda sem respostas. Os dados aparecem depois da primeira lição.</p>'}</div></div>
   <div class="sec"><h2>Lições</h2><div class="card tbl"><table><thead><tr><th>Lição</th><th>BNCC</th><th>Estrelas</th><th class="n">Tentativas</th><th class="n">Melhor desafio</th></tr></thead><tbody>
     ${LESSONS.map(l=>{const p=S.progress[l.id]||{};return `<tr><td>${esc(l.subject)} · ${esc(l.titulo)}</td><td>${l.bncc}</td><td>${starHTML(p.stars||0)}</td><td class="n">${p.tries||0}</td><td class="n">${p.tries?`${p.best}/${l.quiz.length}`:'—'}</td></tr>`}).join('')}</tbody></table></div></div>
   <div class="sec"><h2>Erros mais frequentes</h2><div class="card">${st.errs.length?st.errs.slice(0,6).map(([t,n])=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid #E3E9F5"><span>${esc(t)}</span><span class="pill no">${n}×</span></div>`).join(''):'<p class="muted">Nenhum erro registrado.</p>'}</div></div>
