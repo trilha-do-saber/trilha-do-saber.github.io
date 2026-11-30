@@ -146,12 +146,14 @@ const LUMI_HUMOR={feliz:['😊','Feliz','Que bom@n! Então vamos com tudo hoje! 
 let LUMI={modo:null,adiv:null,ver:false,txt:''};
 const lumiSaudacao=()=>{const h=new Date().getHours();return h<12?'Bom dia! ☀️':h<18?'Boa tarde! 🌤️':'Boa noite! 🌙'};
 const lumiDia=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
-/* curiosidade do dia: uma ordem embaralhada fixa (sempre a mesma em todos os aparelhos) percorrida um dia por vez;
-   só repete depois de passar por todas */
-function lumiCurioDia(){if(typeof LUMI_CURIOSIDADES==='undefined'||!LUMI_CURIOSIDADES.length)return '';const L=LUMI_CURIOSIDADES,n=L.length;
-  const ord=[...Array(n).keys()];let x=20261119;const rnd=()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648};
-  for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
-  return L[ord[((lumiDia()%n)+n)%n]]}
+/* curiosidade do dia: as 71 primeiras numa ordem embaralhada fixa; as que a rotina semanal acrescenta entram no fim da fila.
+   Um dia por vez a partir de 30/11/2026: como entram curiosidades novas toda semana, a fila não chega ao fim e nada se repete. */
+const LUMI_CURIO_BASE=71,LUMI_CURIO_DIA0=Math.floor(Date.UTC(2026,10,30)/864e5);
+function lumiCurioDia(){if(typeof LUMI_CURIOSIDADES==='undefined'||!LUMI_CURIOSIDADES.length)return '';const L=LUMI_CURIOSIDADES,n=L.length,b=Math.min(LUMI_CURIO_BASE,n);
+  const ord=[...Array(b).keys()];let x=20261119;const rnd=()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648};
+  for(let i=b-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
+  for(let i=b;i<n;i++)ord.push(i);
+  return L[ord[(((lumiDia()-LUMI_CURIO_DIA0)%n)+n)%n]]}
 /* dias seguidos estudando (sábado e domingo sem estudo não quebram a sequência) */
 function lumiSequencia(){const dias=new Set((S.sessions||[]).filter(x=>x.phaseReached==='done').map(x=>x.date));
   const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;

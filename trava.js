@@ -1,5 +1,5 @@
 /* Trilha do Saber · Tela de entrada com a Lumi.
-   1) A Lumi pergunta "Como você está hoje?" (uma vez por dia; a resposta fica só no aparelho).
+   1) A Lumi pergunta "Como você está hoje?" toda vez que a tela aparece (a resposta fica só no aparelho).
    2) A "senha" é uma continha sempre diferente, com teclado de números. Depois de 2 erros aparece uma dica com bolinhas.
    3) Segunda opção: "🔑 Senha do papai" = o PIN da área dos pais (S.config.pin); dá para entrar no app ou ir direto à área dos pais.
    A tela volta quando o app é aberto de novo ou depois de 15 minutos fora dele (nunca no meio de uma lição). */
@@ -44,7 +44,7 @@ function travaHTML(){
     ${TRAVA.etapa==='pin'?(TRAVA.pinOk?'':`<button class="btn small ghost" data-act="travavolta">⬅ Voltar</button>`)
       :(S.config.pin?`<button class="btn small ghost" data-act="travapin" style="margin-top:6px">🔑 Senha do papai</button>`:'')}
   </div>`}
-function renderTrava(falar){S.view='trava';if(!TRAVA.etapa)TRAVA.etapa=LS.get('lumiHumor:'+today(),null)?'conta':'humor';
+function renderTrava(falar){S.view='trava';if(!TRAVA.etapa)TRAVA.etapa='humor';
   if(TRAVA.etapa==='conta'&&!TRAVA.q)TRAVA.q=travaConta();
   app.innerHTML=travaHTML();window.scrollTo(0,0);
   if(falar!==false&&S.config.autoRead!==false)setTimeout(()=>{if(S.view==='trava')roboFala(TRAVA.fala)},500)}
