@@ -2344,6 +2344,20 @@ MISSOES.push(
   {icone:'🔎',materia:'Ciências',texto:'Faça uma caça aos materiais pela casa: ache 2 coisas de vidro, 2 de madeira, 2 de metal e 2 de plástico. Desenhe e escreva o nome de cada uma.'},
   {icone:'✖️',materia:'Matemática',texto:'Com feijões ou tampinhas, monte grupos de 3 e de 4. Conte de 3 em 3 até 30 e de 4 em 4 até 40, falando em voz alta.'});
 
+/* ================= LOTE 15 · 30/11/2026 · Mais curiosidades da Lumi (verdadeiras e simples) ================= */
+LUMI_CURIOSIDADES.push(
+  'O urso-polar tem a pele preta. O pelo dele nem é branco: é transparente e só parece branco!','A tartaruga não consegue sair do casco: ele faz parte do corpo dela.',
+  'A minhoca não tem olhos, mas sente a luz pela pele.','O caracol tem milhares de dentinhos bem pequenininhos.',
+  'O filhote de canguru nasce do tamanho de uma jujuba e cresce dentro da bolsa da mãe.','A maioria dos peixes dorme de olho aberto, porque eles não têm pálpebras.',
+  'Na Lua não tem vento. Por isso as pegadas dos astronautas continuam lá até hoje!','O Sol é tão grande que caberia mais de um milhão de Terras dentro dele.',
+  'Vênus é o planeta mais quente do Sistema Solar, mesmo não sendo o mais perto do Sol.','Os anéis de Saturno são feitos de pedaços de gelo e de pedra.',
+  'Uma nuvem grande de chuva pode pesar mais que muitos elefantes juntos.','O raio é mais quente que a superfície do Sol!',
+  'A gente vê o relâmpago antes de ouvir o trovão porque a luz é mais rápida que o som.','As unhas e o cabelo crescem o tempo todo, até quando a gente dorme.',
+  'O menor osso do nosso corpo fica bem lá dentro da orelha.','O ipê-amarelo fica todo florido no fim do inverno, quando quase não tem folhas.',
+  'O Brasil é o país com mais tipos de plantas e de bichos do mundo.','O tamanduá-bandeira não tem dentes. Ele come formigas com a língua comprida e grudenta.',
+  'A arara-azul é a maior arara do mundo e vive aqui no Brasil.','As Cataratas do Iguaçu, aqui no Paraná, têm mais de 200 quedas de água!',
+  'O beija-flor bate as asas tão rápido que a gente quase não consegue ver.','As abelhas dançam para contar às amigas onde estão as flores.',
+);
 MAT_LESSONS.forEach(l=>l.subject='Matemática');POR_LESSONS.forEach(l=>l.subject='Português');CIE_LESSONS.forEach(l=>l.subject='Ciências');FIN_LESSONS.forEach(l=>l.subject='Dinheiro');LOG_LESSONS.forEach(l=>l.subject='Lógica');ING_LESSONS.forEach(l=>l.subject='Inglês');HIS_LESSONS.forEach(l=>l.subject='História');GEO_LESSONS.forEach(l=>l.subject='Geografia');
 SUBJECTS[0].lessons=MAT_LESSONS;Object.assign(SUBJECTS[1],{lessons:POR_LESSONS,ready:true,ano:'2º ano'});
 Object.assign(SUBJECTS[2],{lessons:CIE_LESSONS,ready:true,ano:'2º ano'});

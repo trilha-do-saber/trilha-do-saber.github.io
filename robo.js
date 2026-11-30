@@ -146,7 +146,12 @@ const LUMI_HUMOR={feliz:['😊','Feliz','Que bom@n! Então vamos com tudo hoje! 
 let LUMI={modo:null,adiv:null,ver:false,txt:''};
 const lumiSaudacao=()=>{const h=new Date().getHours();return h<12?'Bom dia! ☀️':h<18?'Boa tarde! 🌤️':'Boa noite! 🌙'};
 const lumiDia=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
-const lumiCurioDia=()=>(typeof LUMI_CURIOSIDADES!=='undefined'&&LUMI_CURIOSIDADES.length)?LUMI_CURIOSIDADES[(lumiDia()*7)%LUMI_CURIOSIDADES.length]:'';
+/* curiosidade do dia: uma ordem embaralhada fixa (sempre a mesma em todos os aparelhos) percorrida um dia por vez;
+   só repete depois de passar por todas */
+function lumiCurioDia(){if(typeof LUMI_CURIOSIDADES==='undefined'||!LUMI_CURIOSIDADES.length)return '';const L=LUMI_CURIOSIDADES,n=L.length;
+  const ord=[...Array(n).keys()];let x=20261119;const rnd=()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648};
+  for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
+  return L[ord[((lumiDia()%n)+n)%n]]}
 /* dias seguidos estudando (sábado e domingo sem estudo não quebram a sequência) */
 function lumiSequencia(){const dias=new Set((S.sessions||[]).filter(x=>x.phaseReached==='done').map(x=>x.date));
   const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -157,6 +162,7 @@ function lumiConteudo(){const m=ROBO_ATUAL,b=(a,arg,t,cls)=>`<button class="btn 
   const humor=LS.get('lumiHumor:'+today(),null);
   if(!humor&&LUMI.modo!=='reacao'&&LUMI.modo!=='adivinha')return {txt:lumiSaudacao().replace('!',comNome('@n!'))+' Como você está hoje?',
     bts:`<div class="row" style="gap:6px;flex-wrap:wrap">${Object.entries(LUMI_HUMOR).map(([k,[e,t]])=>b('lumihumor',k,`${e} ${t}`)).join('')}</div>`};
+  if(LUMI.modo==='troca')return {txt:comNome('Como você está agora@n?'),bts:`<div class="row" style="gap:6px;flex-wrap:wrap">${Object.entries(LUMI_HUMOR).map(([k,[e,t]])=>b('lumihumor',k,`${e} ${t}`)).join('')}${b('lumivolta','','⬅ Voltar')}</div>`};
   if(LUMI.modo==='humor')return {txt:comNome(LUMI_HUMOR[humor][2]),bts:b('lumivolta','','Continuar ➜','okb')};
   if(LUMI.modo==='curio')return {txt:comNome('💡 Sabia@n? ')+lumiCurioDia(),bts:b('lumivolta','','⬅ Voltar')};
   if(LUMI.modo==='reacao')return {txt:comNome(LUMI.txt),bts:b('lumivolta','','⬅ Voltar')};
@@ -164,7 +170,7 @@ function lumiConteudo(){const m=ROBO_ATUAL,b=(a,arg,t,cls)=>`<button class="btn 
   return {txt:m.txt,bts:(m.treino?b('robotreino',esc(m.treino),'💪 Treinar agora','okb'):'')+(lumiCurioDia()?b('lumicurio','','💡 Curiosidade do dia'):'')}}
 function lumiHomeHTML(){const c=lumiConteudo(),seq=lumiSequencia();LUMI.falaAtual=c.txt;
   return `<div class="card robo"><button class="av" data-act="lumitoque" aria-label="Tocar na ${ROBO_NOME} para ouvir">${roboImg(80)}</button>
-    <div class="balao"><span class="nome">${ROBO_NOME} diz:${seq>=2?` <span class="pill" style="font-size:13px;margin-left:6px">🔥 ${seq} dias seguidos estudando!</span>`:''}</span><span id="lumi-txt">${esc(c.txt)}</span>
+    <div class="balao"><span class="nome">${ROBO_NOME} diz:${(()=>{const h=LS.get('lumiHumor:'+today(),null);return h&&LUMI_HUMOR[h]?` <button class="pill" data-act="lumihumortroca" title="Trocar" style="font-size:13px;margin-left:6px;border:0;cursor:pointer">Hoje estou: ${LUMI_HUMOR[h][0]} ${LUMI_HUMOR[h][1]}</button>`:''})()}${seq>=2?` <span class="pill" style="font-size:13px;margin-left:6px">🔥 ${seq} dias seguidos estudando!</span>`:''}</span><span id="lumi-txt">${esc(c.txt)}</span>
     ${c.bts?`<div class="acoes">${c.bts}</div>`:''}</div></div>`}
 function lumiRedraw(falar){const d=document.getElementById('robo-home');if(!d)return;d.innerHTML=lumiHomeHTML();
   if(falar){roboFala(LUMI.falaAtual);const av=d.querySelector('.av');if(av){av.classList.remove('pula');void av.offsetWidth;av.classList.add('pula')}}}
@@ -223,6 +229,7 @@ Object.assign(ACT,{
   lumihumor(k){if(!LUMI_HUMOR[k])return;LS.set('lumiHumor:'+today(),k);LUMI.modo='humor';lumiRedraw(true)},
   lumivolta(){const f=LUMI.modo==='humor';LUMI.modo=null;LUMI.ver=false;lumiRedraw(f)},
   lumicurio(){LUMI.modo='curio';lumiRedraw(true)},
+  lumihumortroca(){LUMI.modo='troca';lumiRedraw(true)},
   lumiresp(){LUMI.ver=true;lumiRedraw(true);if(typeof confetti==='function')confetti()},
   /* tocar na Lumi: ela fala o que está no balão; tocando de novo logo em seguida, faz uma surpresa (reação ou adivinha) */
   lumitoque(){const agora=Date.now(),av=document.querySelector('#robo-home .av');
