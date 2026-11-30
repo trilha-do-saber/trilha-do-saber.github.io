@@ -2367,4 +2367,6 @@ SUBJECTS.splice(SUBJECTS.findIndex(x=>x.id==='mem'),0,
   {id:'log',nome:'Lógica',ic:'🧩',ano:'2º ano',ready:true,lessons:LOG_LESSONS},
   {id:'ing',nome:'Inglês',ic:'🌎',ano:'2º ano',ready:true,lessons:ING_LESSONS});
 const LESSONS=[...MAT_LESSONS,...POR_LESSONS,...CIE_LESSONS,...FIN_LESSONS,...LOG_LESSONS,...ING_LESSONS,...HIS_LESSONS,...GEO_LESSONS];
+/* matérias que já têm lições do ano seguinte (campo ano:3) mostram os dois anos no botão */
+SUBJECTS.forEach(x=>{const an=[...new Set((x.lessons||[]).map(l=>Number(l.ano||2)))].sort();if(an.length>1)x.ano=an.map(n=>n+'º').join(' e ')+' ano';else if(an.length&&an[0]!==2)x.ano=an[0]+'º ano'});
 const PRAISE=['Muito bem!','Isso aí!','Arrasou!','Perfeito!','Você acertou!'];

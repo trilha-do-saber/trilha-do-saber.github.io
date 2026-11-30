@@ -21,7 +21,7 @@ Legenda: [x] publicada · [ ] a fazer
 - [x] Dobro e metade (EF02MA08)
 - [x] Ideia de multiplicação: grupos iguais (EF02MA07)
 - [x] Horas no relógio (EF02MA18/19)
-- [ ] Dinheiro: moedas e cédulas (EF02MA20)
+- [x] Dinheiro: moedas e cédulas (EF02MA20) · na trilha Dinheiro
 - [x] Formas geométricas planas e sólidas (EF02MA14/15)
 - [x] Medidas: comprimento, massa e capacidade (EF02MA16/17)
 - [x] Problemas do dia a dia: juntar, tirar, comparar e quanto falta (EF02MA06)
