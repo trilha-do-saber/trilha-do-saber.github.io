@@ -2564,6 +2564,40 @@ const ESCRITA=[
   poe('soma',1,{t:'Somar é andar para a frente na reta: 3 mais 4. O sapinho sai do 3 e pula 4 vezes. Chega no 7!',v:anim('sapo',{a:3,b:4})});
   poe('sub',1,{t:'Subtrair é voltar na reta: 9 menos 3. O sapinho sai do 9 e pula 3 vezes para trás. Chega no 6!',v:anim('sapo',{a:9,b:-3})});
   poe('relogio',1,{t:'O ponteiro grande dá a volta inteira em uma hora. No 12 é hora certa; no 6 é meia hora.',v:anim('relogio',{seq:'3:00,3:30,8:00,8:30'})});}
+/* ================= LOTE 18 · 03/12/2026 · Dicas do dia da Lumi (robo.js) =================
+   Usadas quando não há habilidade para melhorar: dicas de estudo e desafios rápidos fora da tela. "@n" vira ", <nome>". Pode acrescentar mais. */
+const LUMI_DICAS_DIA=[
+  'Dica de estudo: quando errar, leia a explicação com calma. É errando e entendendo que a cabeça aprende@n! 🧠',
+  'Desafio fora da tela: conte quantas janelas tem na sua casa. Depois conte de novo, de 2 em 2! 🪟',
+  'Dica de estudo: antes de responder, leia a pergunta duas vezes. Muita resposta errada vem da pressa! 🐢',
+  'Desafio fora da tela: escolha um objeto da casa e descubra se ele é feito de madeira, metal, vidro ou plástico. 🔍',
+  'Dica de estudo: explique para alguém da família o que você aprendeu hoje. Quem ensina aprende duas vezes@n! 👩‍🏫',
+  'Desafio fora da tela: olhe o relógio da casa agora e diga que horas são. Depois confira com um adulto! 🕒',
+  'Dica de estudo: beber água e dormir bem ajudam o cérebro a guardar o que você estudou. 💧😴',
+  'Desafio fora da tela: invente uma rima com o seu nome ou com o nome de um bicho. 🎵',
+  'Dica de estudo: se ficar difícil, respire fundo três vezes e tente de novo. Você consegue@n! 🌬️',
+  'Desafio fora da tela: procure em casa 3 coisas que começam com a letra M. 🔤',
+  'Dica de estudo: use os dedos ou desenhe bolinhas para conferir uma conta. Os bons matemáticos conferem! ✍️',
+  'Desafio fora da tela: some a idade de duas pessoas da sua família. Quanto dá? ➕',
+  'Dica de estudo: ler um pouquinho todo dia deixa você mais rápida para entender as perguntas. 📚',
+  'Desafio fora da tela: observe o céu hoje. Tem nuvens? Dá para ver a Lua ou o Sol? Conte para o papai! ☁️',
+  'Dica de estudo: quando acertar, pense no porquê. Saber o porquê faz você acertar de novo amanhã! 💡',
+  'Desafio fora da tela: arrume seus brinquedos em grupos de 5 e conte de 5 em 5. 🧸',
+  'Dica de estudo: estude num lugar calmo, sem televisão ligada. A cabeça presta mais atenção@n. 🤫',
+  'Desafio fora da tela: escreva num papel a lista do que você quer fazer amanhã. 📝',
+  'Dica de estudo: errou a mesma coisa duas vezes? Peça para um adulto te mostrar outro jeito de pensar. 🤝',
+  'Desafio fora da tela: no próximo lanche, divida algo em duas partes iguais. Cada parte é a metade! 🍎',
+  'Dica de estudo: um pouquinho todo dia vale mais do que muito de uma vez só@n. 🌱',
+  'Desafio fora da tela: ache em casa uma coisa maior que você e uma menor que a sua mão. 📏',
+  'Dica de estudo: ficou com dúvida numa palavra? Pergunte o que ela quer dizer. Palavra nova é tesouro! 💎',
+  'Desafio fora da tela: conte de 10 em 10 até 100 enquanto pula num pé só! 🦘',
+  'Dica de estudo: depois de terminar, confira a sua resposta. Conferir é coisa de quem é caprichosa@n! ✅',
+  'Desafio fora da tela: diga 3 palavras que rimam com "pão". 🍞',
+  'Dica de estudo: seu cérebro é como um músculo: quanto mais você treina, mais forte ele fica! 💪',
+  'Desafio fora da tela: descubra que dia da semana vai ser daqui a 3 dias. 📅',
+  'Dica de estudo: agradeça a quem te ajuda a estudar. Um obrigado deixa todo mundo feliz@n! 💖',
+  'Desafio fora da tela: escolha uma moeda e descubra quantas dela formam 1 real. 🪙',
+];
 MAT_LESSONS.forEach(l=>l.subject='Matemática');POR_LESSONS.forEach(l=>l.subject='Português');CIE_LESSONS.forEach(l=>l.subject='Ciências');FIN_LESSONS.forEach(l=>l.subject='Dinheiro');LOG_LESSONS.forEach(l=>l.subject='Lógica');ING_LESSONS.forEach(l=>l.subject='Inglês');HIS_LESSONS.forEach(l=>l.subject='História');GEO_LESSONS.forEach(l=>l.subject='Geografia');
 SUBJECTS[0].lessons=MAT_LESSONS;Object.assign(SUBJECTS[1],{lessons:POR_LESSONS,ready:true,ano:'2º ano'});
 Object.assign(SUBJECTS[2],{lessons:CIE_LESSONS,ready:true,ano:'2º ano'});

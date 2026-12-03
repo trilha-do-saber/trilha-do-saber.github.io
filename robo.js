@@ -95,23 +95,47 @@ function roboAnalise(){
   const resp=roboRespostas(30),hoje=today(),porSk={};
   resp.forEach(a=>(porSk[a.skill]=porSk[a.skill]||[]).push(a));
   const lim14=Date.now()-14*864e5,lim3=Date.now()-3*864e5,dHoje=a=>new Date(a.ts).toDateString()===new Date().toDateString();
-  let fraca=null,forte=null,melhorou=null;
+  let fraca=null,forte=null,melhorou=null;const fortes=[];
   const com=LS.get('roboComemorou',{});
   for(const [sk,l] of Object.entries(porSk)){
     const rec=l.filter(a=>a.ts>=lim14);if(!rec.length)continue;
     const u8=rec.slice(-8),e8=u8.filter(a=>!a.ok).length,ac8=1-e8/u8.length,u6=rec.slice(-6),ac6=u6.filter(a=>a.ok).length/u6.length;
     const hojeSk=rec.some(dHoje);
     if(rec.length>=4&&e8>=2&&ac8<.75){const sc=e8+(hojeSk?2:0)+(rec[rec.length-1].ts>=lim3?1:0);if(!fraca||sc>fraca.sc)fraca={sk,sc,tipo:modaTipo(u8.filter(a=>!a.ok)),e8,n8:u8.length}}
-    if(u6.length>=5&&ac6>=.83){const sc=(hojeSk?100:0)+rec[rec.length-1].ts/1e12;if(!forte||sc>forte.sc)forte={sk,sc}}
+    if(u6.length>=5&&ac6>=.83)fortes.push({sk,sc:(hojeSk?100:0)+rec[rec.length-1].ts/1e12});
     /* melhorou: antes estava difícil, agora acerta quase tudo */
     const ant=l.slice(0,-6).slice(-8);
     if(u6.length>=6&&u6.filter(a=>a.ok).length>=5&&ant.length>=4&&ant.filter(a=>!a.ok).length>=3&&ant.filter(a=>a.ok).length/ant.length<.6&&(!com[sk]||com[sk]===hoje))
       melhorou={sk,k:u6.filter(a=>a.ok).length};
   }
-  if(forte&&fraca&&forte.sk===fraca.sk)forte=null;
+  /* elogio: varia a cada dia entre as habilidades em que ela vai bem (as de hoje primeiro) */
+  {const fs=fortes.filter(f=>!fraca||f.sk!==fraca.sk).sort((x,y)=>y.sc-x.sc),hj=fs.filter(f=>f.sc>=100),base=hj.length?hj:fs;if(base.length)forte=base[((lumiDia()%base.length)+base.length)%base.length]}
   const nHoje=resp.filter(dHoje).length,okHoje=resp.filter(a=>dHoje(a)&&a.ok).length;
   return {fraca,forte,melhorou,nHoje,okHoje,total:resp.length}}
 
+/* Quando não há nada para melhorar, a Lumi sempre traz algo útil, variando a cada dia:
+   relembrar algo que ela não treina há dias, levar de "quase perfeito" para perfeito, a próxima lição nova, uma dica de estudo ou um desafio fora da tela. */
+function roboSemFraca(a){const op=[],agora=Date.now(),dia=864e5;
+  try{const por={};roboRespostas(120).forEach(r=>(por[r.skill]=por[r.skill]||[]).push(r));
+    /* 1) relembrar: estudou antes, mas não treina há 7 dias ou mais */
+    const velhas=Object.entries(por).filter(([sk,l])=>l.length>=4&&agora-l[l.length-1].ts>=7*dia&&roboKeys(sk).length&&!/^Memória/.test(sk)).sort((x,y)=>x[1][x[1].length-1].ts-y[1][y[1].length-1].ts);
+    if(velhas.length){const [sk,l]=velhas[0],d=Math.round((agora-l[l.length-1].ts)/dia);op.push({k:'relembra|'+sk,treino:sk,txt:comNome(`Faz ${d} dias que você não treina ${roboNome(sk)}@n. Vamos relembrar com umas rapidinhas? O cérebro guarda melhor o que a gente revisa! 🧠`)})}
+    /* 2) quase perfeito: acertou bastante, mas ainda não tudo */
+    const quase=Object.entries(por).map(([sk,l])=>{const u=l.filter(r=>agora-r.ts<14*dia).slice(-8);return {sk,n:u.length,ok:u.filter(r=>r.ok).length}}).filter(x=>x.n>=6&&x.ok<x.n&&x.ok/x.n>=.75&&roboKeys(x.sk).length&&(!a.forte||x.sk!==a.forte.sk)).sort((x,y)=>x.ok/x.n-y.ok/y.n);
+    if(quase.length){const q=quase[0];op.push({k:'quase|'+q.sk,treino:q.sk,txt:comNome(`Em ${roboNome(q.sk)} você acertou ${q.ok} de ${q.n}. Falta pouquinho para acertar tudo! Topa um treino rápido? 🎯`)})}
+    /* 3) próxima lição nova de uma matéria que ela não vê há mais tempo */
+    if(typeof SUBJECTS!=='undefined'){const nomeVisto={};(S.sessions||[]).forEach(z=>{if(z.phaseReached==='done')nomeVisto[z.subject]=Math.max(nomeVisto[z.subject]||0,z.start||0)});
+      const cand=SUBJECTS.filter(x=>x.ready&&x.id!=='mem'&&(x.lessons||[]).some(l=>!((S.progress[l.id]||{}).stars>=1))).sort((x,y)=>(nomeVisto[x.nome]||0)-(nomeVisto[y.nome]||0))[0];
+      if(cand){const l=cand.lessons.find(l=>!((S.progress[l.id]||{}).stars>=1));op.push({k:'nova|'+l.id,txt:comNome(`Sabia que em ${cand.nome} tem uma lição novinha esperando por você@n? É "${l.titulo}". Quando ela aparecer no seu roteiro, você já vai estar curiosa! ✨`)})}}
+  }catch(e){console.warn('robô',e)}
+  /* 4) dica de estudo ou desafio fora da tela (sempre disponível) */
+  const D=typeof LUMI_DICAS_DIA!=='undefined'&&LUMI_DICAS_DIA.length?LUMI_DICAS_DIA:['Quando errar, leia a explicação com calma: é assim que a gente aprende!'];
+  const dIdx=((lumiDia()%D.length)+D.length)%D.length;op.push({k:'dica|'+dIdx,txt:comNome(D[dIdx])});
+  /* um tipo diferente a cada dia (treinar tem prioridade dia sim, dia não) */
+  const tr=op.filter(o=>o.treino),dd=lumiDia();
+  const nt=op.filter(o=>!o.treino);
+  if(tr.length&&dd%2===0)return tr[Math.floor(dd/2)%tr.length];
+  return nt[Math.floor(dd/2)%nt.length]}
 function roboMensagem(){const a=roboAnalise();
   if(!a.total)return {k:'oi',txt:comNome(`Oi@n! Eu sou a ${ROBO_NOME}, a robô da Trilha! 💖 Depois dos exercícios, eu conto o que você está fazendo bem e o que dá para treinar.`)};
   if(a.melhorou){const com=LS.get('roboComemorou',{});if(!com[a.melhorou.sk]){com[a.melhorou.sk]=today();LS.set('roboComemorou',com)}
@@ -119,7 +143,7 @@ function roboMensagem(){const a=roboAnalise();
   const elogio=a.forte?comNome(`Você está mandando muito bem em ${roboNome(a.forte.sk)}@n! 🌟`)
     :a.okHoje>=5?comNome(`Você já acertou ${a.okHoje} perguntas hoje. Que esforço@n! 💪`)
     :comNome('Que bom te ver aqui@n! Cada exercício deixa a sua cabeça mais forte. 💪');
-  if(!a.fraca)return {k:'ok|'+(a.forte?a.forte.sk:''),txt:elogio+' Hoje não tenho nenhuma dica: continue assim!'};
+  if(!a.fraca){const x=roboSemFraca(a);return {k:'ok|'+x.k+'|'+today(),txt:elogio+' '+x.txt,treino:x.treino||null}}
   const f=a.fraca;
   return {k:'f|'+f.sk+'|'+f.tipo,txt:`${elogio} Agora vamos melhorar ${roboNome(f.sk)}? ${roboDica(f.tipo,f.sk)}`,treino:roboKeys(f.sk).length?f.sk:null}}
 
