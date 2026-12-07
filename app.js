@@ -84,7 +84,7 @@ const aiOn=()=>!!(API.url&&API.aiReady);
 /* ATUALIZAÇÃO AUTOMÁTICA: o app confere se há versão nova e se atualiza sozinho quando ela não está no meio de uma lição
    (ao abrir, ao voltar para a tela inicial ou ao sair da área dos pais). Se a atualização não pegar, tenta de novo sozinha a cada 90 segundos.
    Ao publicar, mude APP_VERSAO, versao.json e VERSAO no sw.js para o mesmo valor. */
-const APP_VERSAO='trilha-v64';
+const APP_VERSAO='trilha-v65';
 let novaVersao=null;
 async function checarVersao(){
   try{const r=await fetch('versao.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -644,7 +644,7 @@ function marcarVista(q){
     Object.entries(vistosCache).sort((a,b)=>b[1]-a[1]).forEach(([k,t])=>{if(t>lim&&n<4000){m[k]=t;n++}});vistosCache=m;LS.set('vistos',m)},1500);
 }
 /* ---- Níveis: sobe com 7 acertos em 8 respostas; desce com 3 ou menos em 6 (só primeira tentativa) ---- */
-const HAB_NIVEL=['Antes e depois','Dividir nos potes','Reta numérica','Contar pulando','Somar dezenas e unidades','Subtrair dezenas e unidades','Ler números com blocos','Problemas de somar','Problemas de subtrair','Problemas de comparar','Problemas: quanto falta','Grupos iguais','Dobro e metade','Horas no relógio','Medir com régua','Centenas, dezenas e unidades','Compor e decompor','Comparar até 1000','Contar de 10 e de 100','Somar com centenas','Subtrair com centenas','Problemas com centenas'];
+const HAB_NIVEL=['Antes e depois','Dividir nos potes','Reta numérica','Contar pulando','Somar dezenas e unidades','Subtrair dezenas e unidades','Ler números com blocos','Problemas de somar','Problemas de subtrair','Problemas de comparar','Problemas: quanto falta','Grupos iguais','Dobro e metade','Horas no relógio','Medir com régua','Centenas, dezenas e unidades','Compor e decompor','Comparar até 1000','Contar de 10 e de 100','Somar com centenas','Subtrair com centenas','Problemas com centenas','Ganhar e juntar'];
 /* habilidades com números até 1000: níveis 1 a 3 = até 300, 600 e 1000 */
 const HAB_CENT=['Centenas, dezenas e unidades','Compor e decompor','Comparar até 1000','Contar de 10 e de 100','Somar com centenas','Subtrair com centenas','Problemas com centenas'];
 /* nível 4 (números até 1000) nas habilidades antigas que aceitam números grandes, só depois da lição de centenas */

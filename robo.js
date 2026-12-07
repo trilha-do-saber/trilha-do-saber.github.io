@@ -59,6 +59,14 @@ const ROBO_DICAS=[
   [/mapa/,'Ponha o dedo no mapa e procure as pistas: o mar, os rios e o formato do lugar.'],
   [/preposição/,'Leia a frase com cada palavra no lugar e escute qual soa certo.'],
   [/inglês|ouvindo/,'Toque no 🔊 e repita a palavra em inglês em voz alta. Falando, a gente lembra mais.'],
+  [/de onde vem o material/,'Pense: esse material vem da natureza (árvore, bicho, pedra, areia) ou é feito na fábrica?'],
+  [/propriedades dos materiais|os materiais/,'Imagine o objeto na sua mão: é duro ou mole? Deixa a luz passar? Estica? Quebra fácil?'],
+  [/de onde vem o dinheiro/,'O dinheiro vem do trabalho das pessoas. Cada trabalho ajuda alguém e recebe um pagamento.'],
+  [/tarefas e não o dinheiro|um dos dias|os que saíram|o que já tem/,'Leia a pergunta de novo, bem devagar. Ela quer saber quantos ficaram, quanto falta ou quanto deu ao todo?'],
+  [/gregos e romanos/,'Truque: os nomes romanos são nomes de planetas, como Júpiter, Marte, Vênus, Mercúrio e Netuno. Zeus, Ares e Afrodite são gregos.'],
+  [/povos antigos/,'Lembre de uma pista de cada povo: fenícios são barcos e alfabeto; olmecas são cabeças de pedra no México.'],
+  [/célula/,'Pense na célula como uma cidade: o núcleo manda, a membrana protege, a mitocôndria dá energia e o vacúolo guarda.'],
+  [/características dos animais/,'Pense no corpo do bicho: tem pelos, penas ou escamas? Onde ele vive? O que come?'],
 ];
 const ROBO_DICA_GERAL='Volte na explicação da lição e ouça de novo. Depois tente contar com as suas palavras.';
 function roboDica(tipo,skill){const t=String(tipo||'');

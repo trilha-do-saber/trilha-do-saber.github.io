@@ -2598,6 +2598,279 @@ const LUMI_DICAS_DIA=[
   'Dica de estudo: agradeça a quem te ajuda a estudar. Um obrigado deixa todo mundo feliz@n! 💖',
   'Desafio fora da tela: escolha uma moeda e descubra quantas dela formam 1 real. 🪙',
 ];
+/* ================= LOTE 19 · 06/12/2026 · materiais da natureza e fabricados, de onde vem o dinheiro, reforços (problemas de tirar, repetição, deuses e povos antigos), bancos ampliados ================= */
+/* ---- Ciências: do que são feitos os objetos (EF02CI01) ---- */
+Object.assign(GEN,{
+  matOrigem:bk('De onde vêm os materiais','confundiu de onde vem o material',[
+    ['A madeira vem...','Das árvores',['Das pedras','Do mar'],'🌳','A madeira é tirada do tronco das árvores.'],
+    ['O vidro é feito com...','Areia derretida no fogo',['Folhas secas','Leite'],'🏖️','A areia é aquecida num fogo muito forte, derrete e vira vidro.'],
+    ['A lã do casaco vem...','Do pelo da ovelha',['Das penas da galinha','Do tronco da árvore'],'🐑','A ovelha tem o pelo cortado, sem machucar, e ele vira fio de lã.'],
+    ['O plástico é feito, quase sempre, a partir do...','Petróleo',['Algodão','Mel'],'🛢️','O plástico é fabricado com o petróleo, um óleo que fica bem fundo na terra.'],
+    ['O algodão da camiseta vem...','De uma planta',['De um peixe','De uma pedra'],'👕','O algodão nasce numa planta, como uma bolinha branca e fofa.'],
+    ['O papelão da caixa vem...','Da madeira das árvores',['Do petróleo','Da areia'],'📦','O papelão é feito com a madeira das árvores, bem moída.'],
+    ['Os metais, como o ferro, são tirados...','De pedras do chão, nas minas',['Das folhas das plantas','Do leite da vaca'],'⛏️','Os metais estão misturados em pedras. As pessoas tiram essas pedras das minas.'],
+    ['A borracha natural vem...','Do líquido de uma árvore, a seringueira',['Da areia da praia','Do pelo do gato'],'🌳','A seringueira solta um líquido branco, o látex, que vira borracha.'],
+    ['Qual destes materiais vem direto da natureza, sem fábrica?','Pedra',['Plástico','Vidro'],'🪨','A pedra já está pronta na natureza. Plástico e vidro são fabricados.'],
+    ['Qual destes materiais é fabricado pelas pessoas?','Plástico',['Madeira','Pedra'],'🏭','O plástico não existe na natureza: ele é feito na fábrica.'],
+    ['O fio da seda é feito por...','Uma lagarta, o bicho-da-seda',['Uma aranha do jardim','Um peixe do mar'],'🐛','O bicho-da-seda faz um casulo com um fio fininho, e esse fio vira tecido.'],
+    ['O barro para fazer vasos e tijolos vem...','Da terra molhada',['Das nuvens','Do plástico'],'🏺','O barro é terra misturada com água. Depois de ir ao forno, fica duro.'],
+    ['O couro de um sapato vem...','Da pele de animais',['Da areia','Do vidro'],'👞','O couro é feito com a pele de animais, como o boi.']]),
+  matJeito:bk('Propriedades dos materiais','confundiu as propriedades dos materiais',[
+    ['Transparente é o material que...','Deixa ver o outro lado',['Estica muito','Faz barulho'],'🔍','Pelo material transparente, como o vidro, a luz passa e a gente vê através.'],
+    ['Opaco é o material que...','Não deixa a luz passar',['Deixa ver através','Estica muito'],'🧱','A parede é opaca: a luz não atravessa e não dá para ver o outro lado.'],
+    ['Qual destes é flexível, dobra sem quebrar?','Uma folha de papel',['Um prato de vidro','Um tijolo'],'📄','O papel dobra sem quebrar: é flexível.'],
+    ['Qual destes é frágil, quebra fácil?','Um copo de vidro',['Uma bola de borracha','Uma meia'],'🥛','O vidro é frágil: se cair, pode quebrar.'],
+    ['Qual material é bom para fazer uma janela?','Vidro',['Madeira','Tecido'],'🪟','A janela de vidro deixa a luz entrar e a gente ver lá fora.'],
+    ['Qual material é bom para fazer um travesseiro?','Tecido com espuma',['Metal','Pedra'],'🛏️','O travesseiro precisa ser macio: tecido com espuma ou algodão.'],
+    ['Por que a bola de futebol não é feita de vidro?','Porque precisa quicar sem quebrar',['Porque precisa ser transparente','Porque precisa pesar muito'],'⚽','A bola é chutada e quica. Vidro quebraria!'],
+    ['A bota de chuva é de borracha porque...','Não deixa a água entrar',['Esquenta no fogo','Deixa a luz passar'],'🥾','A borracha é impermeável: o pé fica sequinho.'],
+    ['Qual colher esquenta mais rápido na sopa quente?','A colher de metal',['A colher de madeira','A colher de plástico'],'🥄','O metal passa o calor bem rápido. A madeira e o plástico esquentam devagar.'],
+    ['Qual destes é duro e resistente, bom para construir casas?','Tijolo',['Papel','Algodão'],'🏠','O tijolo é duro e aguenta peso. Por isso serve para construir paredes.'],
+    ['Por que a capa de chuva não é feita de papel?','Porque o papel molha e rasga',['Porque o papel é pesado demais','Porque o papel é de metal'],'☔','O papel chupa a água e rasga. A capa de chuva precisa ser impermeável.'],
+    ['O que acontece com o elástico quando soltamos, depois de esticar?','Volta ao tamanho de antes',['Fica esticado para sempre','Quebra como vidro'],'➰','A borracha do elástico é elástica: estica e depois volta.']]),
+});
+CIE_LESSONS.push(
+  {id:'materiais-origem',titulo:'Do que são feitos os objetos',icone:'🧶',bncc:'EF02CI01',
+   slides:[{t:'Alguns materiais vêm direto da natureza: a madeira vem das árvores, a lã vem da ovelha e a pedra vem do chão.',v:'<div class="emo" style="font-size:56px">🌳 🐑 🪨</div><div class="cap">madeira · lã · pedra</div>'},
+    {t:'Outros materiais são fabricados pelas pessoas. O vidro é feito com areia derretida no fogo, e o plástico é feito com petróleo.',v:'<div class="emo" style="font-size:52px">🏖️🔥 → 🥛</div><div class="cap">areia + fogo = vidro</div>'},
+    {t:'Cada material tem um jeito: transparente ou opaco, duro ou mole, que dobra, que estica ou que quebra. Por isso escolhemos o material certo para cada objeto.',v:'<div class="emo" style="font-size:52px">🪟 📄 ➰ 🧱</div>'}],
+   practice:['matOrigem','matJeito','matObj','matOrigem','matJeito','matOrigem'],quiz:['matJeito','matOrigem','matObj','matJeito','matOrigem']});
+
+/* ---- Dinheiro: de onde vem o dinheiro ---- */
+Object.assign(GEN,{
+  trabDinheiro:bk('Trabalho e dinheiro','confundiu de onde vem o dinheiro',[
+    ['De onde vem o dinheiro que a família usa?','Do trabalho das pessoas',['Nasce nas árvores','Aparece sozinho na carteira'],'👷','Os adultos ganham dinheiro trabalhando.'],
+    ['O que é salário?','O dinheiro que a pessoa recebe pelo trabalho',['Um tipo de salada','Uma moeda de chocolate'],'💵','Salário é o pagamento que a pessoa recebe por trabalhar.'],
+    ['O padeiro ganha dinheiro...','Fazendo e vendendo pães',['Dormindo o dia todo','Jogando videogame'],'🥖','O padeiro trabalha fazendo pães, e as pessoas pagam para comprar.'],
+    ['O caixa eletrônico do banco dá dinheiro de graça?','Não, ele entrega o dinheiro que a pessoa guardou no banco',['Sim, para quem apertar os botões','Sim, toda segunda-feira'],'🏧','O caixa só entrega o dinheiro que a pessoa ganhou e guardou na conta dela.'],
+    ['O cartão do papai tem dinheiro que nunca acaba?','Não, ele usa o dinheiro que o papai ganhou trabalhando',['Sim, nunca acaba','Sim, se for colorido'],'💳','O cartão gasta o dinheiro do trabalho. Quando acaba, acabou.'],
+    ['Por que apagamos a luz quando saímos do quarto?','Para não gastar dinheiro à toa na conta de luz',['Para a lâmpada descansar','Para o quarto crescer'],'💡','A luz acesa sem ninguém gasta energia, e a família paga a conta de luz.'],
+    ['O agricultor ganha dinheiro...','Vendendo o que planta e colhe',['Pintando quadros','Consertando carros'],'🌽','O agricultor planta, colhe e vende os alimentos.'],
+    ['Esforço quer dizer...','Fazer com vontade, mesmo quando é difícil',['Desistir no primeiro erro','Fazer tudo correndo, de qualquer jeito'],'💪','Quem se esforça continua tentando até conseguir.'],
+    ['Uma criança pode ganhar um dinheirinho...','Fazendo uma tarefa extra combinada com os pais',['Pegando da bolsa sem pedir','Chorando na loja'],'🧹','Uma tarefa extra combinada é um jeito honesto de ganhar um dinheirinho.'],
+    ['Todo trabalho honesto é importante?','Sim, cada trabalho ajuda outras pessoas',['Não, só os trabalhos famosos','Não, só quem trabalha em escritório'],'🤝','O gari, a professora, o médico: todos ajudam a cidade a funcionar.'],
+    ['Com o dinheiro do trabalho, a família paga...','A casa, a comida, a luz e a água',['Só brinquedos','Nada, tudo é de graça'],'🏠','Quase tudo o que usamos em casa é pago com o dinheiro do trabalho.'],
+    ['Se a gente quebra um brinquedo por descuido...','Precisa de dinheiro do trabalho para comprar outro',['Ele se conserta sozinho','Chega outro de graça'],'🧸','Cuidar bem das coisas é cuidar do trabalho de quem pagou por elas.'],
+    ['Desperdiçar é...','Usar mais do que precisa e jogar fora',['Guardar no pote','Dividir com o irmão'],'🗑️','Desperdiçar comida, água ou luz é jogar fora o dinheiro do trabalho.']]),
+  trabConta:comoNum(()=>{const l=nv('Ganhar e juntar'),L=l===1?10:l===2?20:30,f=rnd(1,3);
+    if(f===1){const a=rnd(1,L-1),b=rnd(1,L-a),r=a+b,dias=pick([['no sábado','no domingo'],['na segunda','na terça'],['de manhã','de tarde']]);
+      return{skill:'Ganhar e juntar',text:`Você vendeu desenhos para a família. Ganhou R$ ${a} ${dias[0]} e R$ ${b} ${dias[1]}. Quanto ganhou ao todo?`,visual:`<div class="emo" style="font-size:44px">🎨 🪙</div>`,desc:`trab soma ${a}+${b} ${dias[0]}`,
+        options:opts(r,[{v:Math.abs(a-b),type:'subtraiu em vez de somar'},{v:Math.max(a,b),type:'esqueceu um dos dias'},{v:r+1,type:'errou a conta'}]),
+        hint:'Ao todo quer dizer juntar: é conta de mais.',explain:`${a} mais ${b} dá ${r}. Ganhou R$ ${r}.`}}
+    if(f===2){const k=rnd(2,Math.min(5,Math.floor(L/2))),r=2*k;
+      return{skill:'Ganhar e juntar',text:`Você ganha R$ 2 por cada tarefa extra. Fez ${k} tarefas. Quanto ganhou?`,visual:`<div class="emo" style="font-size:40px">${rep('🪙🪙 ',k)}</div>`,desc:`trab tarefas ${k}`,
+        options:opts(r,[{v:k,type:'contou as tarefas e não o dinheiro'},{v:r+2,type:'contou um grupo a mais'},{v:k+2,type:'errou a conta'}]),
+        hint:'Cada tarefa vale 2. Conte de 2 em 2: 2, 4, 6…',explain:`${Array(k).fill(2).join(' + ')} = ${r}. Ganhou R$ ${r}.`}}
+    const M=rnd(4,L),g=rnd(1,M-1),r=M-g,obj=pick(['um livro','uma bola','um jogo','uma boneca','um quebra-cabeça']);
+    return{skill:'Ganhar e juntar',text:`Você quer ${obj} de R$ ${M}. Já ganhou R$ ${g} com tarefas. Quanto falta?`,visual:`<div class="emo" style="font-size:44px">🐷 🎯</div>`,desc:`trab falta ${M}-${g} ${obj}`,
+      options:opts(r,[{v:M+g,type:'somou em vez de subtrair'},{v:g,type:'respondeu o que já tem'},{v:r+1,type:'errou a conta'}]),
+      hint:'Quanto falta é o preço menos o que você já tem.',explain:`${M} menos ${g} dá ${r}. Faltam R$ ${r}.`}}),
+});
+FIN_LESSONS.push(
+  {id:'trabalho-dinheiro',titulo:'De onde vem o dinheiro',icone:'👷',bncc:'Ed. financeira',
+   slides:[{t:'O dinheiro não nasce em árvore! Os adultos ganham dinheiro trabalhando: o padeiro faz pão, a médica cuida das pessoas, o motorista dirige o ônibus.',v:'<div class="emo" style="font-size:52px">🥖 🩺 🚌</div>'},
+    {t:'O pagamento do trabalho se chama salário. Com ele, a família paga a casa, a comida, a luz e a água. Por isso cuidamos das coisas e não desperdiçamos.',v:'<div class="emo" style="font-size:52px">🏠 🍚 💡 💧</div>'},
+    {t:'Criança também pode se esforçar e ganhar um dinheirinho, com uma tarefa extra combinada com os pais. Se cada tarefa vale R$ 2, três tarefas dão 2 + 2 + 2 = R$ 6.',v:'<div class="emo" style="font-size:44px">🧹 🪙🪙 · 🧺 🪙🪙 · 🌱 🪙🪙</div>'}],
+   practice:['trabDinheiro','trabConta','trabDinheiro','trabConta','trabDinheiro','trabConta'],quiz:['trabConta','trabDinheiro','trabConta','trabDinheiro','trabConta']});
+
+/* ---- Reforço de Matemática: problemas de tirar, passo a passo (EF02MA06) ----
+   Ela errou "Problemas de subtrair" (somou em vez de subtrair). Outra abordagem: primeiro decidir a conta pela palavra da história, depois contas pequenas com figuras, depois "quanto falta". */
+const TIRA_VERBOS=[['perdeu','no parque'],['deu','para a prima'],['emprestou','para um colega'],['usou','num trabalho da escola'],['deixou','na casa da vovó']],
+  JUNTA_VERBOS=[['ganhou','da tia'],['comprou mais','na papelaria'],['achou mais','na gaveta'],['recebeu','de presente']],
+  TIRA_VIS=[['🍪','biscoitos',(n,b)=>`${cap1(n)} comeu ${b}`],['🎈','balões',(n,b)=>`${b} voaram`],['🍓','morangos',(n,b)=>`${cap1(n)} comeu ${b}`],['⭐','adesivos',(n,b)=>`${cap1(n)} deu ${b} para a amiga`],['🚗','carrinhos',(n,b)=>`${cap1(n)} emprestou ${b} para o primo`],['🐟','peixinhos de papel',(n,b)=>`${b} rasgaram`]];
+Object.assign(GEN,{
+  subQualConta(){const l=nv('Problemas de subtrair'),L=Math.min(LIM[l],60),n=pick(NOMES),c=pick(COISAS)[0],a=rnd(8,L),b=rnd(2,a-3),tira=Math.random()<.65,[vb,onde]=pick(tira?TIRA_VERBOS:JUNTA_VERBOS);
+    const menos=`${a} − ${b}`,mais=`${a} + ${b}`,certo=tira?menos:mais;
+    return{skill:'Problemas de subtrair',text:`${cap1(n)} tinha ${a} ${c} e ${vb} ${b} ${onde}. Que conta mostra com quantas ficou?`,visual:'',desc:`qual conta ${vb} ${a} ${b}`,optClass:'txt',
+      options:shuffle([{v:menos,label:menos,ok:tira,type:tira?null:'subtraiu em vez de somar'},{v:mais,label:mais,ok:!tira,type:tira?'somou em vez de subtrair':null}]),
+      hint:'A quantidade vai aumentar ou diminuir? Perdeu, deu, emprestou ou usou: diminui. Ganhou, comprou ou achou: aumenta.',
+      explain:tira?`"${cap1(vb)}" quer dizer que saiu: ficou menos. A conta é ${menos} = ${a-b}.`:`"${cap1(vb)}" quer dizer que chegou mais: a conta é ${mais} = ${a+b}.`}},
+  subTiraVer:comoNum(()=>{const l=nv('Problemas de subtrair'),n=pick(NOMES),[e,nome,frase]=pick(TIRA_VIS);let a,b;
+    if(l===1){a=rnd(5,12);b=rnd(1,a-1)}else if(l===2){a=rnd(10,20);b=rnd(2,a-2)}else{const a0=rnd(2,9);a=rnd(2,Math.floor(LIM[3]/10))*10+a0;if(a>LIM[3])a=LIM[3];b=rnd(1,a%10||1)+(Math.random()<.5?10*rnd(1,Math.floor(a/10)-1):0)}
+    const r=a-b;
+    return{skill:'Problemas de subtrair',text:`${cap1(n)} tinha ${a} ${nome}. ${frase(n,b)}. Quantos ficaram?`,visual:a<=20?`<div class="emo">${rep(e,r)}<span class="fly">${rep(e,b)}</span></div>`:cols(a,b,'−'),desc:`tira ${nome} ${a}-${b}`,
+      options:opts(r,[{v:a+b,type:'somou em vez de subtrair'},{v:b,type:'respondeu os que saíram'},{v:r+1,type:'errou a conta'}]),
+      hint:'Comece com todos e tire os que saíram. Os apagadinhos já foram embora.',explain:`Tinha ${a} e saíram ${b}. ${a} menos ${b} dá ${r}. Ficaram ${r}.`}}),
+  subFalta:comoNum(()=>{const l=nv('Problemas de subtrair'),L=l===1?15:l===2?30:60,n=pick(NOMES),c=pick(COISAS)[0],M=rnd(6,L),g=rnd(1,M-2),r=M-g;
+    return{skill:'Problemas de subtrair',text:`${cap1(n)} quer juntar ${M} ${c}. Já tem ${g}. ${/(inhas|balas)$/.test(c)?'Quantas':'Quantos'} faltam?`,visual:M<=20?`<div class="emo">${rep('🟢',g)}${rep('⚪',r)}</div>`:cols(M,g,'−'),desc:`falta ${M}-${g} ${c}`,
+      options:opts(r,[{v:M+g,type:'somou em vez de subtrair'},{v:g,type:'respondeu o que já tem'},{v:r+1,type:'errou a conta'}]),
+      hint:'Quanto falta é o total que quer menos o que já tem. Você também pode contar do que tem até o total.',explain:`De ${g} até ${M} faltam ${r}: ${M} menos ${g} dá ${r}.`}}),
+});
+MAT_LESSONS.push(
+  {id:'sub-problemas-reforco',titulo:'Reforço: problemas de tirar, passo a passo',icone:'🧺',bncc:'EF02MA06',
+   slides:[{t:'Antes de fazer a conta, descubra se a quantidade aumenta ou diminui. Perdeu, deu, comeu, emprestou: diminui! É conta de MENOS.',v:'<div class="emo" style="font-size:44px">🍪🍪🍪<span class="fly">🍪🍪</span></div><div class="big" style="font-size:34px">5 − 2 = 3</div>'},
+    {t:'Ganhou, comprou, achou, juntou: aumenta! É conta de MAIS. A palavra da história conta qual é a conta.',v:'<div class="big" style="font-size:30px">perdeu ➖ &nbsp; ganhou ➕</div>'},
+    {t:'"Quanto falta" também é conta de menos. Quero 9 e tenho 6: conto do 6 até o 9, dá 3. Ou faço 9 − 6 = 3.',v:'<div class="emo" style="font-size:40px">🟢🟢🟢🟢🟢🟢⚪⚪⚪</div>'}],
+   practice:['subQualConta','subTiraVer','subQualConta','subTiraVer','subFalta','subHist'],quiz:['subTiraVer','subQualConta','subFalta','subHist','subTiraVer']});
+
+/* ---- Reforço de Lógica: repetição, passo a passo ----
+   Ela errou "Repetição" (esqueceu de repetir, contou setas a mais ou a menos). Outra abordagem: abrir o bloco 🔁 em setas e andar numa trilha reta, antes da grade. */
+const seqProg=p=>p.map(([s,n])=>rep(s,n)).join('');
+const trilhaHTML=p=>'<div style="display:flex;gap:4px;justify-content:center;flex-wrap:nowrap;margin:6px auto">'+[0,1,2,3,4,5,6,7,8,9].map(i=>`<div style="display:flex;flex-direction:column;align-items:center;min-width:28px"><span style="font-size:28px;height:34px">${i===p?'🤖':''}</span><b style="display:block;width:100%;padding:6px 2px;border-radius:8px;font-size:20px;text-align:center;background:${i===p?'var(--pri)':'rgba(80,100,220,.13)'};color:${i===p?'#fff':'inherit'}">${i}</b></div>`).join('')+'</div>';
+Object.assign(GEN,{
+  repDesenrola(){const ks=Object.keys(SETAS),s=pick(ks),k=rnd(2,5),dois=Math.random()<.35,s2=pick(ks.filter(x=>x!==s)),prog=dois?[[s,k],[s2,rnd(2,3)]]:[[s,k]];
+    const certo=seqProg(prog),uma=seqProg(prog.map(([a])=>[a,1])),ult=prog.length-1,muda=d=>seqProg(prog.map(([a,n],i)=>[a,i===ult?n+d:n]));
+    let off=muda(Math.random()<.5?-1:1);if(off===uma||off===certo)off=muda(1);
+    return{skill:'Repetição',text:'Qual fila de setas o robô faz com este programa?',visual:`<div class="emo" style="font-size:38px">${progTxt(prog)}</div>`,desc:`desenrola ${progTxt(prog)}`,optClass:'txt',
+      options:shuffle([{v:certo,label:certo,ok:true,type:null},{v:off,label:off,ok:false,type:'contou uma seta a mais ou a menos'},{v:uma,label:uma,ok:false,type:'esqueceu de repetir a seta'}]),
+      hint:'Abra o bloco: 🔁3 quer dizer escrever a seta 3 vezes. Conte nos dedos.',explain:`${prog.map(([a,n])=>`🔁${n} ${a} vira ${rep(a,n)}`).join(' e ')}. A fila é ${certo}.`}},
+  repTrilha(){let p,prog,fim;
+    for(;;){p=rnd(0,9);const d=pick(['➡️','⬅️']),o=d==='➡️'?'⬅️':'➡️',k=rnd(2,5);prog=Math.random()<.6?[[d,k]]:[[d,k],[o,rnd(1,k-1)]];
+      fim=prog.reduce((x,[s,n])=>x+(s==='➡️'?n:-n),p);if(fim>=0&&fim<=9&&prog.every((_,i)=>{const y=prog.slice(0,i+1).reduce((x,[s,n])=>x+(s==='➡️'?n:-n),p);return y>=0&&y<=9}))break}
+    const [d,k]=prog[0],sg=d==='➡️'?1:-1,umPasso=prog.reduce((x,[s])=>x+(s==='➡️'?1:-1),p),inv=prog.reduce((x,[s,n])=>x-(s==='➡️'?n:-n),p);
+    const cand=[{v:umPasso,type:'esqueceu de repetir a seta'},{v:inv,type:'trocou a direção da seta'},{v:fim+1,type:'contou uma seta a mais ou a menos'},{v:fim-1,type:'contou uma seta a mais ou a menos'}].filter(c=>c.v>=0&&c.v<=9&&c.v!==fim);
+    const m=new Map([[fim,null]]);for(const c of cand){if(m.size>=3)break;if(!m.has(c.v))m.set(c.v,c.type)}
+    return{skill:'Repetição',text:`O robô 🤖 está no número ${p} da trilha. Onde ele para com este programa?`,visual:trilhaHTML(p)+`<div class="emo" style="font-size:36px">${progTxt(prog)}</div>`,desc:`trilha ${p} ${progTxt(prog)}`,optClass:'txt',
+      options:shuffle([...m].map(([v,type])=>({v,label:String(v),ok:v===fim,type}))),
+      hint:'Ponha o dedo no número do robô. A cada seta, pule uma casa e conte em voz alta.',explain:`Saindo do ${p}: ${prog.map(([s,n])=>`${n} pulo${n>1?'s':''} para ${s==='➡️'?'a direita':'a esquerda'}`).join(' e depois ')}. O robô para no ${fim}.`}},
+});
+LOG_LESSONS.push(
+  {id:'repita-reforco',titulo:'Reforço: repetição, passo a passo',icone:'🤖',bncc:'Computação',
+   slides:[{t:'🔁 quer dizer "repita". 🔁3 ➡️ é o mesmo que ➡️ ➡️ ➡️. Quando ficar difícil, abra o bloco e escreva todas as setas!',v:'<div class="emo" style="font-size:40px">🔁3 ➡️ = ➡️➡️➡️</div>'},
+    {t:'Numa trilha, cada seta é um pulo. O robô está no 2 e faz 🔁3 ➡️: pula para o 3, o 4 e o 5. Ele para no 5!',v:trilhaHTML(2)+'<div class="emo" style="font-size:36px">🔁3 ➡️</div>'},
+    {t:'Termine um bloco antes de começar o outro. 🔁2 ⬇️ e depois ➡️: primeiro desce duas vezes, depois anda uma para a direita.',v:'<div class="emo" style="font-size:40px">🔁2 ⬇️ ➡️ = ⬇️⬇️➡️</div>'}],
+   practice:['repDesenrola','repTrilha','repDesenrola','repTrilha','repPassos','repDesenrola'],quiz:['repTrilha','repDesenrola','repRobo','repTrilha','repPassos']});
+
+/* ---- Reforço do CC (ciclo 1, semana 3): deuses gregos e romanos e povos antigos, passo a passo ----
+   Ela errou "Mitos gregos e romanos" e "Povos do Mediterrâneo". Outra abordagem: o truque dos planetas, duplas grego-romano e pistas de cada povo. Textos originais. */
+const DEUSES7=DEUSES.slice(0,7),PLANETAS=['Júpiter','Marte','Vênus','Mercúrio','Netuno'];
+DEUSES.push(['Deméter','Ceres','plantações e colheitas','🌾'],['Ártemis','Diana','caça e a Lua','🏹'],['Hefesto','Vulcano','fogo e ferreiros','🔨'],['Hades','Plutão','mundo debaixo da terra','🕳️']);
+Object.assign(GEN,{
+  deusPovo(){const d=pick(DEUSES7),rom=Math.random()<.5,nome=rom?d[1]:d[0],certo=rom?'Romano':'Grego';
+    return{skill:'Mitos gregos e romanos',text:`${nome} é um nome grego ou romano?`,visual:`<div class="emo" style="font-size:52px">${d[3]}</div><div class="big" style="font-size:40px">${nome}</div>`,desc:`povo do nome ${nome}`,optClass:'txt',
+      options:['Grego','Romano'].map(v=>({v,label:v==='Grego'?'🏛️ Grego':'🦅 Romano',ok:v===certo,type:v===certo?null:'confundiu os nomes gregos e romanos'})),
+      hint:'Truque: os nomes romanos são nomes de planetas, como Júpiter, Marte, Vênus, Mercúrio e Netuno. Hera e Atena também são gregas.',
+      explain:rom?`${d[1]} é o nome romano${PLANETAS.includes(d[1])?' (é nome de planeta!)':''}. Para os gregos, era ${d[0]}: ${d[2]}.`:`${d[0]} é o nome grego. Os romanos chamavam de ${d[1]}: ${d[2]}.`}},
+  deusPar(){const d=pick(DEUSES7),fixaGr=Math.random()<.5,outros=shuffle(DEUSES7.filter(x=>x!==d)).slice(0,2),par=(g,r)=>`${g} e ${r}`;
+    const ops=[{v:par(d[0],d[1]),ok:true,type:null},...outros.map(o=>({v:fixaGr?par(d[0],o[1]):par(o[0],d[1]),ok:false,type:'confundiu os nomes gregos e romanos'}))];
+    return{skill:'Mitos gregos e romanos',text:'Qual dupla é do mesmo personagem, com o nome grego e o nome romano?',visual:`<div class="emo" style="font-size:52px">${d[3]}</div>`,desc:`dupla ${fixaGr?'gr':'rom'} ${d[0]}`,optClass:'txt',
+      options:shuffle(ops.map(o=>({...o,label:o.v}))),hint:`Pense no símbolo ${d[3]}: de quem ele é?`,explain:`${d[0]} (grego) e ${d[1]} (romano) são o mesmo personagem: ${d[2]}.`}},
+  ccPovoPista:bk('Povos do Mediterrâneo','confundiu os povos antigos',[
+    ['Pista: viajavam de barco pelo Mar Mediterrâneo e vendiam tecidos cor de roxo. Que povo era?','Fenícios',['Olmecas','Egípcios'],'⛵','Os fenícios eram navegadores e comerciantes, famosos pelo tecido roxo.'],
+    ['Pista: esculpiam cabeças gigantes de pedra, lá na América. Que povo era?','Olmecas',['Fenícios','Gregos'],'🗿','Os olmecas, do México antigo, fizeram as cabeças gigantes de pedra.'],
+    ['Pista: contavam mitos de Zeus, Atena e Poseidon. Que povo era?','Gregos',['Olmecas','Fenícios'],'🏛️','Zeus, Atena e Poseidon são nomes dos mitos gregos.'],
+    ['Pista: chamavam o rei dos deuses de Júpiter. Que povo era?','Romanos',['Gregos','Fenícios'],'🦅','Júpiter é o nome romano. Os gregos diziam Zeus.'],
+    ['Pista: criaram um alfabeto com poucas letras, que os gregos aprenderam. Que povo era?','Fenícios',['Olmecas','Romanos'],'🔤','O alfabeto fenício passou para os gregos, depois para os romanos e chegou até nós.'],
+    ['Pista: viviam no México antigo, há mais de 3 mil anos. Que povo era?','Olmecas',['Gregos','Fenícios'],'🌽','Os olmecas são um dos povos mais antigos da América.'],
+    ['Onde ficava a Fenícia?','Na beira do Mar Mediterrâneo',['No meio da Floresta Amazônica','No Polo Norte'],'🌊','A Fenícia ficava na costa, bem pertinho do mar. Por isso eles viviam de barco.'],
+    ['Em que continente viviam os olmecas?','América',['Europa','Ásia'],'🌎','Os olmecas viviam na América, no lugar que hoje é o México.'],
+    ['Os fenícios tinham cidades na beira do mar, como Tiro e...','Sidom',['Londrina','Paris'],'🏙️','Tiro e Sidom eram cidades fenícias à beira do mar.'],
+    ['Os gregos e os romanos contavam as mesmas histórias, mas com...','Nomes diferentes para os deuses',['Os mesmos nomes sempre','Desenhos animados'],'📖','Zeus e Júpiter, Ares e Marte: mesma história, nomes diferentes.'],
+    ['Uma cabeça olmeca de pedra é...','Mais alta que um adulto',['Do tamanho de uma bolinha de gude','Feita de papel'],'🗿','Algumas cabeças olmecas são mais altas que uma pessoa grande!'],
+    ['Por que os fenícios precisavam de bons barcos?','Para levar e vender mercadorias pelo mar',['Para pescar baleias no Polo Sul','Para morar embaixo da água'],'🚢','Eles levavam madeira, tecidos e vidro para vender em outros lugares.']]),
+});
+CC_APROF.push(
+  {id:'cc-c1-s3-mundo-reforco',cc:'1|3',titulo:'Aprofunde: deuses e povos antigos, passo a passo',icone:'🪐',bncc:'CC',
+   slides:[{t:'Truque dos planetas: os nomes ROMANOS dos deuses viraram nomes de planetas: Júpiter, Marte, Vênus, Mercúrio e Netuno. Se é nome de planeta, é romano!',v:'<div class="emo" style="font-size:48px">🪐</div><div class="cap">Júpiter · Marte · Vênus · Mercúrio · Netuno</div>'},
+    {t:'Cada nome grego tem um par romano: Zeus e Júpiter, Hera e Juno, Ares e Marte, Afrodite e Vênus, Hermes e Mercúrio, Atena e Minerva, Poseidon e Netuno.',v:'<div class="big" style="font-size:22px;line-height:1.6">⚡ Zeus = Júpiter<br>🛡️ Ares = Marte<br>🌹 Afrodite = Vênus<br>🔱 Poseidon = Netuno</div>'},
+    {t:'Uma pista para cada povo: os fenícios eram navegadores e criaram um alfabeto. Os olmecas, no México, esculpiam cabeças gigantes de pedra.',v:'<div class="emo" style="font-size:48px">⛵🔤 · 🗿</div>'}],
+   practice:['deusPovo','deusPar','ccPovoPista','deusPovo','deusPar','ccPovoPista'],quiz:['deusPar','ccPovoPista','cc1s3Deuses','cc1s3Fatos','deusPovo']});
+
+/* ---- Bancos ampliados (ela já viu metade ou mais das perguntas) ---- */
+addBanco('animais',[
+ ['Qual destes animais vive no Pantanal e é o maior roedor do mundo?','Capivara',['Elefante','Pinguim'],'🦫','A capivara é o maior roedor do mundo e vive perto de rios e lagoas.'],
+ ['O que o beija-flor come?','O néctar das flores',['Carne','Pedrinhas'],'🌺','O beija-flor bebe o néctar, um líquido docinho das flores.'],
+ ['Qual destes animais vive na água e na terra, um anfíbio?','Sapo',['Cachorro','Galinha'],'🐸','O sapo nasce na água como girino e, adulto, vive na terra e na água.'],
+ ['O filhote do cavalo se chama...','Potro',['Bezerro','Pintinho'],'🐴','O filhote do cavalo é o potro.'],
+ ['O filhote da ovelha se chama...','Cordeiro',['Potro','Leitão'],'🐑','O filhote da ovelha é o cordeiro.'],
+ ['Qual destes animais é um réptil, com escamas?','Jacaré',['Coelho','Galinha'],'🐊','O jacaré é um réptil: tem a pele coberta de escamas duras.'],
+ ['Qual destes animais é um inseto, com 6 patas?','Borboleta',['Aranha','Minhoca'],'🦋','A borboleta tem 6 patas: é inseto. A aranha tem 8 e não é inseto.'],
+ ['Onde vive a onça-pintada?','Nas florestas e matas',['No fundo do mar','No Polo Norte'],'🐆','A onça-pintada vive nas florestas, matas e no Pantanal.'],
+ ['O tatu se protege com...','Uma carapaça dura',['Penas coloridas','Uma tromba comprida'],'🛡️','O tatu tem uma carapaça dura nas costas, como uma armadura.'],
+ ['Qual destes animais respira com pulmões, mesmo vivendo no mar?','Golfinho',['Tubarão','Sardinha'],'🐬','O golfinho é mamífero: sobe para respirar ar. Tubarão e sardinha respiram pelas brânquias.'],
+ ['O que a galinha bota?','Ovos',['Leite','Mel'],'🐔','A galinha bota ovos. Leite vem da vaca e mel vem da abelha.']],'confundiu as características dos animais');
+addBanco('sol',[
+ ['De manhã, o Sol aparece do lado do...','Nascente (leste)',['Poente (oeste)','Fundo do mar'],'🌅','O Sol nasce do lado leste, que também chamamos de nascente.'],
+ ['No fim da tarde, o Sol se põe do lado...','Poente (oeste)',['Nascente (leste)','Do meio do céu'],'🌇','O Sol se põe no oeste, o lado poente.'],
+ ['Um relógio de sol mostra as horas usando...','A sombra de uma vareta',['Pilhas','Música'],'🕰️','A sombra da vareta muda de lugar durante o dia e mostra a hora.'],
+ ['Por que a calçada fica quente num dia de sol?','Porque o Sol esquenta o chão',['Porque choveu','Porque é noite'],'🔥','A luz do Sol esquenta tudo o que ela toca.'],
+ ['O Sol parece andar no céu, mas quem gira é...','A Terra',['O Sol em volta de nós','A Lua'],'🌍','A Terra gira como um pião. Por isso parece que o Sol anda no céu.'],
+ ['De manhã cedinho, a sombra de uma árvore fica...','Comprida',['Bem curtinha','Invisível'],'🌳','Com o Sol baixinho, a sombra fica comprida. Ao meio-dia ela encolhe.'],
+ ['Para brincar no sol com segurança, precisamos de...','Protetor solar, boné e água',['Casaco de lã','Um guarda-chuva fechado'],'🧢','Protetor, boné e água protegem do sol forte.'],
+ ['Qual destes animais gosta de ficar no sol para se esquentar?','O lagarto',['O morcego','A coruja'],'🦎','O lagarto não esquenta o corpo sozinho. Ele toma sol para se aquecer.'],
+ ['O que acontece com o gelo no sol?','Derrete',['Fica mais duro','Vira pedra'],'🧊','O calor do Sol derrete o gelo, e ele vira água.'],
+ ['Quando a noite chega, a temperatura costuma...','Ficar mais fresca',['Ficar mais quente que ao meio-dia','Ficar sempre igual'],'🌙','Sem a luz do Sol, o ar vai esfriando à noite.'],
+ ['Qual é a estrela mais perto da Terra?','O Sol',['A Lua','Marte'],'⭐','O Sol é a estrela mais perto de nós. A Lua e Marte não são estrelas.']],'confundiu dia, noite e sombra');
+addBanco('segCasa',[
+ ['A panela no fogão está com o cabo virado para fora. O que fazer?','Pedir a um adulto para virar o cabo para dentro',['Puxar o cabo','Pendurar-se no cabo'],'🍳','Cabo para fora pode ser esbarrado e a comida quente cair.'],
+ ['Um fio elétrico está descascado. O que você faz?','Não encosta e avisa um adulto',['Pega para brincar','Corta com a tesoura'],'🔌','Fio descascado dá choque. Só um adulto conserta.'],
+ ['Saco plástico serve para colocar na cabeça?','Não, pode sufocar',['Sim, é uma máscara','Sim, se for colorido'],'🛍️','Saco plástico na cabeça impede de respirar. Nunca faça isso.'],
+ ['Por que não devemos correr com um lápis na mão?','Porque podemos cair e nos machucar',['Porque o lápis fica cansado','Porque a ponta cresce'],'✏️','Se cair, a ponta do lápis pode machucar.'],
+ ['Moedas e bolinhas pequenas perto de um bebê são perigosas porque...','Ele pode engolir e se engasgar',['Ele vai ficar rico','Elas viram balas'],'👶','Bebês põem tudo na boca. Coisas pequenas engasgam.'],
+ ['O que fazer se sentir cheiro de gás em casa?','Avisar um adulto e não acender nada',['Acender um fósforo para ver','Ligar o fogão'],'⚠️','Gás vazando com fogo pode explodir. Avise um adulto na hora.'],
+ ['Como devemos descer a escada?','Com calma, segurando no corrimão',['Pulando degraus correndo','Escorregando de cabeça'],'🪜','Na escada, devagar e segurando no corrimão.'],
+ ['Antes de ligar um aparelho na tomada, as mãos devem estar...','Secas',['Molhadas','Com sabão'],'🖐️','Água e eletricidade juntas dão choque. Mãos sempre secas.'],
+ ['Brinquedos espalhados no chão podem...','Fazer alguém tropeçar e cair',['Deixar a casa mais segura','Limpar o chão'],'🧸','Guardar os brinquedos evita tombos.'],
+ ['Onde os remédios devem ficar guardados?','Num lugar alto, longe das crianças',['Na caixa de brinquedos','No chão da sala'],'💊','Remédio guardado no alto evita que uma criança tome sem querer.'],
+ ['Para chamar os bombeiros no Brasil, ligamos para o...','193',['100','500'],'🚒','O número dos bombeiros é 193. O da ambulância (SAMU) é 192.']],'não percebeu o perigo');
+addBanco('famBank',[
+ ['A filha da sua tia é a sua...','Prima',['Irmã','Avó'],'👧','Os filhos dos tios são os primos e as primas.'],
+ ['O outro filho dos seus pais é o seu...','Irmão',['Primo','Tio'],'👦','Quem tem os mesmos pais que você é seu irmão ou sua irmã.'],
+ ['A mãe da sua avó é a sua...','Bisavó',['Tia','Prima'],'👵','A mãe da avó é a bisavó.'],
+ ['O marido da sua tia é o seu...','Tio',['Avô','Irmão'],'👨','O marido da tia também é tio.'],
+ ['Para os seus avós, você é...','Neta ou neto',['Filha ou filho','Tia ou tio'],'👴','Os filhos dos filhos são os netos.'],
+ ['Quem nasceu primeiro: o seu pai ou o seu avô?','O avô',['O pai','Os dois no mesmo dia'],'⏳','O avô é o pai do seu pai: nasceu muito antes.'],
+ ['Uma tradição de família é...','Algo que a família faz junto há muito tempo, como um almoço especial',['Uma briga','Um brinquedo quebrado'],'🍲','Tradições passam dos avós para os pais e para os filhos.'],
+ ['Em casa, as tarefas devem ser...','Divididas: cada um ajuda um pouco',['Feitas só por uma pessoa','Esquecidas'],'🧺','Dividindo as tarefas, ninguém fica cansado demais.'],
+ ['Quando uma família adota uma criança, ela passa a ser...','Filha da família, com todo o amor',['Uma visita','Uma vizinha'],'💗','Filho adotivo é filho de verdade, amado do mesmo jeito.'],
+ ['Os filhos dos seus filhos, um dia, serão os seus...','Netos',['Primos','Tios'],'🌳','Os filhos dos filhos são os netos. É assim que a família cresce.']],'confundiu os papéis na família');
+addBanco('comBank',[
+ ['Quem apaga incêndios e salva pessoas?','O bombeiro',['O padeiro','O carteiro'],'🚒','O bombeiro apaga incêndios e ajuda em acidentes.'],
+ ['Quem faz o pão bem cedinho?','O padeiro',['O dentista','O pedreiro'],'🥖','O padeiro acorda cedo para o pão estar quentinho de manhã.'],
+ ['Quem cuida dos animais quando ficam doentes?','O veterinário',['O motorista','O carteiro'],'🐶','O veterinário é o médico dos animais.'],
+ ['Quem cuida das pessoas no hospital?','Médicos e enfermeiros',['Pedreiros','Carteiros'],'🏥','No hospital, médicos e enfermeiros cuidam da saúde.'],
+ ['Quem ajuda a organizar o trânsito na rua?','O agente de trânsito',['O padeiro','A costureira'],'🚦','O agente de trânsito ajuda carros e pedestres a passarem com segurança.'],
+ ['Quem conserta canos e torneiras que vazam?','O encanador',['O jardineiro','O professor'],'🚰','O encanador conserta canos, pias e torneiras.'],
+ ['Quem conserta roupas e faz vestidos?','A costureira',['O bombeiro','O mecânico'],'🧵','A costureira costura e conserta roupas.'],
+ ['Quem conserta carros?','O mecânico',['A costureira','O dentista'],'🔧','O mecânico conserta motores e carros.'],
+ ['A biblioteca da comunidade serve para...','Ler e pegar livros emprestados',['Comprar comida','Consertar carros'],'📚','Na biblioteca, pegamos livros emprestados e depois devolvemos.'],
+ ['O posto de saúde serve para...','Cuidar da saúde das pessoas do bairro',['Vender brinquedos','Guardar carros'],'🩺','No posto de saúde tomamos vacinas e passamos com o médico.']],'confundiu os trabalhos da comunidade');
+addBanco('cc1s3Celula',[
+ ['Qual destes é feito de células?','Um cachorro',['Uma pedra','Uma colher'],'🐕','Todo ser vivo é feito de células. Pedra e colher não são vivas.'],
+ ['Uma planta também é feita de células?','Sim, todo ser vivo tem células',['Não, só os animais','Só as flores'],'🌱','Plantas, bichos e pessoas: todos são feitos de células.'],
+ ['Se a célula fosse uma fábrica, a mitocôndria seria...','A máquina que dá energia',['O portão de entrada','O depósito'],'⚙️','A mitocôndria produz a energia que a célula usa.'],
+ ['Se a célula fosse uma fábrica, o vacúolo seria...','O depósito que guarda coisas',['O chefe','O motor'],'🗄️','O vacúolo guarda água e outras substâncias.'],
+ ['Se a célula fosse uma fábrica, o Golgi seria...','O setor que embala e entrega',['A parede de fora','O chefe'],'📦','O complexo de Golgi empacota e manda as substâncias.'],
+ ['O que deixa as coisas entrarem e saírem da célula?','A membrana celular',['O núcleo','O vacúolo'],'🚪','A membrana é como uma porta com porteiro: escolhe o que entra e o que sai.'],
+ ['Qual parte guarda as instruções da célula, como um livro de receitas?','O núcleo',['O vacúolo','A membrana'],'📕','O núcleo guarda as instruções e comanda a célula.'],
+ ['A maioria das células é...','Tão pequena que só vemos no microscópio',['Do tamanho de uma bola','Do tamanho de uma casa'],'🔬','As células são pequeninas: precisamos do microscópio para ver.'],
+ ['O citoplasma serve para...','Segurar as partes da célula, que boiam nele',['Comandar a célula','Fazer barulho'],'🟡','As partes da célula ficam boiando no citoplasma, como frutas na gelatina.'],
+ ['Onde fica o núcleo?','Dentro da célula',['Fora da célula','Em cima da mesa'],'🎯','O núcleo fica lá dentro, no meio do citoplasma.']],'confundiu as partes da célula');
+addBanco('cc1s3Fatos',[
+ ['O Mar Morto fica num lugar...','Muito baixo, abaixo do nível do mar',['No alto de uma montanha','No Polo Sul'],'⬇️','O Mar Morto fica no lugar mais baixo de toda a terra firme do mundo.'],
+ ['Quem entra no Mar Morto...','Boia com facilidade',['Afunda como pedra','Vira peixe'],'🏊','A água tem tanto sal que segura o corpo: a pessoa boia.'],
+ ['O Rio Jordão corre em qual direção?','Do norte para o sul',['Do sul para o norte','Em círculo'],'🧭','O Jordão sai do norte, passa pelo Mar da Galileia e desce até o Mar Morto, no sul.'],
+ ['Israel era o reino do...','Norte',['Sul','Oeste'],'🧭','Israel ficava no norte, e Judá no sul.'],
+ ['Qual destes era um povo que vivia na América?','Olmecas',['Fenícios','Gregos'],'🌎','Os olmecas viviam no México. Fenícios e gregos viviam perto do Mar Mediterrâneo.'],
+ ['Os gregos antigos viviam onde hoje fica a...','Grécia',['Índia','China'],'🏛️','Os gregos antigos moravam na Grécia e nas ilhas em volta.'],
+ ['A cidade mais importante dos romanos era...','Roma',['Atenas','Tiro'],'🦅','Os romanos têm esse nome por causa da cidade de Roma.'],
+ ['A tinta roxa famosa dos fenícios era tirada de...','Um caracol do mar',['Uma flor do deserto','Uma pedra mágica'],'🐚','Os fenícios faziam a tinta roxa com um caracol do mar. Era caríssima!'],
+ ['As florestas da Fenícia tinham uma árvore famosa e cheirosa, o...','Cedro',['Ipê','Coqueiro'],'🌲','A madeira de cedro era vendida pelos fenícios para outros povos.'],
+ ['O Mar da Galileia é, na verdade, um grande...','Lago',['Oceano','Deserto'],'🏞️','Apesar do nome, o Mar da Galileia é um lago de água doce.']],'confundiu os povos antigos');
+L_RRR.push(['fe','rr','o','🔩','ferro'],['ga','rr','a','🦅','garra'],['ba','rr','aca','⛺','barraca'],['ca','rr','inho','🛒','carrinho'],['co','rr','ente','⛓️','corrente'],
+  ['ca','r','amujo','🐌','caramujo'],['pa','r','ede','🧱','parede'],['fe','r','ida','🩹','ferida'],['ca','r','eta','😜','careta'],['a','r','ame','🪝','arame']);
+L_SSS.push(['pe','ss','oa','🧍','pessoa'],['a','ss','ento','💺','assento'],['a','ss','ar','🍗','assar'],['pa','ss','arinho','🐤','passarinho'],['a','ss','inatura','✍️','assinatura'],
+  ['ca','s','inha','🏡','casinha'],['pe','s','ado','🏋️','pesado'],['bra','s','a','🔥','brasa'],['cami','s','eta','👕','camiseta'],['va','s','ilha','🥣','vasilha']);
+L_MN.push(['e','m','brulho','🎁','embrulho'],['xa','m','pu','🧴','xampu'],['co','m','putador','💻','computador'],['ca','m','painha','🔔','campainha'],['ca','m','peão','🏆','campeão'],
+  ['ga','n','so','🪿','ganso'],['pi','n','tor','🎨','pintor'],['ba','n','co','🪑','banco'],['ca','n','guru','🦘','canguru'],['li','n','do','😍','lindo']);
+ING_VOC.ola.push(['Good luck','boa sorte','🍀'],['Happy birthday','feliz aniversário','🎂'],['Merry Christmas','feliz Natal','🎄'],['Happy New Year','feliz Ano-Novo','🎆'],
+  ['Have a nice day','tenha um bom dia','🌈'],['Good job','bom trabalho','👏'],['You are welcome','de nada','🫶'],['See you tomorrow','até amanhã','📅']);
+
+MISSOES.push(
+  {icone:'👷',materia:'Dinheiro',texto:'Converse com o papai sobre o trabalho dele: o que ele faz e quem ele ajuda. Depois desenhe uma pessoa trabalhando e escreva o nome da profissão.'},
+  {icone:'🤖',materia:'Lógica',texto:'Brinque de robô: escreva num papel um programa com setas e 🔁 (por exemplo, 🔁3 passos para a frente e 🔁2 para a direita). O papai segue o programa. Depois troquem!'});
+
+LUMI_CURIOSIDADES.push(
+  'Os tubarões já nadavam nos mares antes de existirem os dinossauros!','O coala pode dormir até 20 horas por dia.',
+  'A lula-gigante tem olhos enormes, do tamanho de um prato!','O tatu-bola, que vive no Brasil, se enrola todinho como uma bola para se proteger.',
+  'O boto-cor-de-rosa vive nos rios da Amazônia.','A onça-pintada é o maior felino de toda a América.',
+  'Quando sentimos frio, os pelinhos do braço ficam em pé: é o arrepio!','Mercúrio é o planeta mais perto do Sol e também o menor de todos.',
+  'Netuno é o planeta mais longe do Sol. Lá venta muito, muito forte!','A Lua leva mais ou menos um mês para dar uma volta inteira em torno da Terra.',
+  'O bambu é uma das plantas que crescem mais rápido no mundo.','A vitória-régia, da Amazônia, tem folhas redondas enormes, maiores que uma mesa.',
+  'O Pantanal, no Brasil, é uma das maiores áreas alagadas do mundo.','A araucária, a árvore que dá o pinhão, é um símbolo do Paraná.',
+  'O chocolate é feito com as sementes do cacau, um fruto que cresce grudado no tronco da árvore.',
+);
+LUMI_ADIVINHAS.push(['O que é, o que é? Tem cama, mas não dorme. Tem boca, mas não fala.','O rio!'],['O que é, o que é? Quanto mais quente, mais fresco.','O pão!']);
 MAT_LESSONS.forEach(l=>l.subject='Matemática');POR_LESSONS.forEach(l=>l.subject='Português');CIE_LESSONS.forEach(l=>l.subject='Ciências');FIN_LESSONS.forEach(l=>l.subject='Dinheiro');LOG_LESSONS.forEach(l=>l.subject='Lógica');ING_LESSONS.forEach(l=>l.subject='Inglês');HIS_LESSONS.forEach(l=>l.subject='História');GEO_LESSONS.forEach(l=>l.subject='Geografia');
 SUBJECTS[0].lessons=MAT_LESSONS;Object.assign(SUBJECTS[1],{lessons:POR_LESSONS,ready:true,ano:'2º ano'});
 Object.assign(SUBJECTS[2],{lessons:CIE_LESSONS,ready:true,ano:'2º ano'});

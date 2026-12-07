@@ -22,6 +22,7 @@ Revisão de 30/11/2026: o plano cobre todas as habilidades da BNCC do 2º ano. A
 - [x] Subtrair com reserva, o "pega emprestado" (EF02MA05/06)
 - [x] Contar de 2 em 2, 5 em 5 e 10 em 10 (EF02MA09/10)
 - [x] Problemas do dia a dia: juntar, tirar, comparar e quanto falta (EF02MA06)
+- [x] Reforço: problemas de tirar, passo a passo (EF02MA06) · lote 19
 - [x] Dobro e metade (EF02MA08)
 - [x] Ideia de multiplicação: grupos iguais (EF02MA07)
 - [x] Horas no relógio (EF02MA19)
@@ -121,7 +122,7 @@ Atividades em ESCRITA (conteudo.js): o app orienta, ela escreve no caderno e o p
 - [x] Plantas: partes e o que precisam (EF02CI05/06)
 - [x] Sol, dia e noite, luz e sombra (EF02CI07/08)
 - [x] Materiais e segurança em casa (EF02CI01/03) · lote 14
-- [ ] Do que são feitos os objetos: metal, madeira, vidro, plástico (EF02CI01)
+- [x] Do que são feitos os objetos: da natureza ou fabricados, e o jeito de cada material (EF02CI01) · lote 19
 - [ ] O material certo para cada objeto (EF02CI02)
 - [ ] Acidentes em casa: como prevenir (EF02CI03)
 - [ ] Ciclo de vida de plantas e animais (EF02CI04)
@@ -167,7 +168,7 @@ Atividades em ESCRITA (conteudo.js): o app orienta, ela escreve no caderno e o p
 - [x] Comprar e troco (EF02MA20)
 - [x] Precisar, querer e guardar
 - [x] Os 3 potes: gastar, guardar e investir (o dinheiro que cresce) · lote 14
-- [ ] De onde vem o dinheiro: trabalho e esforço
+- [x] De onde vem o dinheiro: trabalho e esforço · lote 19
 - [ ] Comparar preços e escolher
 - [ ] Planejar uma compra (meta e semanas)
 
@@ -176,6 +177,7 @@ Atividades em ESCRITA (conteudo.js): o app orienta, ela escreve no caderno e o p
 - [x] Programe o robô (comandos com setas)
 - [x] Passo a passo (algoritmos do dia a dia)
 - [x] Repetição: o robô com "repita 3 vezes" · lote 14
+- [x] Reforço: repetição, passo a passo (abrir o bloco e a trilha) · lote 19
 - [ ] Classificar por cor, forma e tamanho
 - [ ] Se... então... (condições simples)
 
@@ -201,6 +203,7 @@ Atividades em ESCRITA (conteudo.js): o app orienta, ela escreve no caderno e o p
 ### Memória CC
 Montada a partir da aba privada `MemoriaCC` da planilha (veja o CLAUDE.md). Não entra conteúdo do CC no repositório.
 - [x] Reforço: tabuada do 3 e do 4, passo a passo (Aprofunde do ciclo 1, semana 2) · lote 14
+- [x] Reforço: deuses gregos e romanos e povos antigos, passo a passo (Aprofunde do ciclo 1, semana 3) · lote 19
 
 ### Memória (estilo CC, letras originais)
 - [ ] Contar de 2, 5 e 10 em ritmo
