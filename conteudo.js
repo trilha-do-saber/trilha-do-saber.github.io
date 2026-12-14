@@ -2871,6 +2871,326 @@ LUMI_CURIOSIDADES.push(
   'O chocolate é feito com as sementes do cacau, um fruto que cresce grudado no tronco da árvore.',
 );
 LUMI_ADIVINHAS.push(['O que é, o que é? Tem cama, mas não dorme. Tem boca, mas não fala.','O rio!'],['O que é, o que é? Quanto mais quente, mais fresco.','O pão!']);
+/* ================= LOTE 20 · 13/12/2026 · tirar, trocar e virar sílabas, o material certo, reforços do CC (duplas de deuses, mapa dos hititas, célula), bancos ampliados ================= */
+/* ---- Português: trocar e tirar sílabas para criar palavras (EF02LP02) ---- */
+Object.assign(GEN,{
+  silTirar:bk('Tirar sílabas','tirou a sílaba errada',[
+    ['Tire a sílaba SA de SAPATO. Que palavra fica?','PATO',['SATO','SAPA'],'👞','SA-PA-TO sem o SA fica PA-TO: PATO.'],
+    ['Tire a sílaba MA de MACACO. Que palavra fica?','CACO',['MACO','MACA'],'🐒','MA-CA-CO sem o MA fica CA-CO: CACO.'],
+    ['Tire a sílaba CO de MACACO. Que palavra fica?','MACA',['CACO','MACO'],'🐒','MA-CA-CO sem o CO fica MA-CA: MACA.'],
+    ['Tire a sílaba GA de GALINHA. Que palavra fica?','LINHA',['GANHA','GALI'],'🐔','GA-LI-NHA sem o GA fica LI-NHA: LINHA.'],
+    ['Tire a sílaba SOL de SOLDADO. Que palavra fica?','DADO',['SOLDO','SOLDA'],'💂','SOL-DA-DO sem o SOL fica DA-DO: DADO.'],
+    ['Tire a sílaba BA de BARATA. Que palavra fica?','RATA',['BATA','BARA'],'🪳','BA-RA-TA sem o BA fica RA-TA: RATA.'],
+    ['Tire a sílaba SA de SACOLA. Que palavra fica?','COLA',['SALA','SACO'],'🛍️','SA-CO-LA sem o SA fica CO-LA: COLA.'],
+    ['Tire a sílaba ES de ESCOLA. Que palavra fica?','COLA',['ESLA','ESCO'],'🏫','ES-CO-LA sem o ES fica CO-LA: COLA.'],
+    ['Tire a sílaba CA de CANETA. Que palavra fica?','NETA',['CATA','CANE'],'🖊️','CA-NE-TA sem o CA fica NE-TA: NETA.'],
+    ['Tire a sílaba CA de CABELO. Que palavra fica?','BELO',['CALO','CABE'],'💇','CA-BE-LO sem o CA fica BE-LO: BELO.'],
+    ['Tire a sílaba CA de CASACO. Que palavra fica?','SACO',['CACO','CASA'],'🧥','CA-SA-CO sem o CA fica SA-CO: SACO.'],
+    ['Tire a sílaba CO de CASACO. Que palavra fica?','CASA',['SACO','CACO'],'🧥','CA-SA-CO sem o CO fica CA-SA: CASA.'],
+    ['Tire a sílaba PI de PIRATA. Que palavra fica?','RATA',['PITA','PIRA'],'🏴‍☠️','PI-RA-TA sem o PI fica RA-TA: RATA.'],
+    ['Tire as sílabas GI e RA de GIRASSOL. Que palavra fica?','SOL',['GISSOL','RASSOL'],'🌻','GI-RAS-SOL sem o GI e o RA fica SOL.'],
+    ['Tire a sílaba NE de BONECA. Que palavra fica?','BOCA',['NECA','BONÉ'],'🪆','BO-NE-CA sem o NE fica BO-CA: BOCA.'],
+    ['Tire a sílaba CA de BONECA. Que palavra fica?','BONÉ',['BOCA','NECA'],'🪆','BO-NE-CA sem o CA fica BO-NÉ: BONÉ.']]),
+  silTrocar:bk('Trocar sílabas','trocou a sílaba errada',[
+    ['Troque GA por PA em GATO. Que palavra forma?','PATO',['GAPA','MATO'],'🐱','GA-TO com PA no lugar do GA vira PA-TO: PATO.'],
+    ['Troque GA por RA em GATO. Que palavra forma?','RATO',['GARA','PATO'],'🐱','GA-TO com RA no lugar do GA vira RA-TO: RATO.'],
+    ['Troque MA por BA em MALA. Que palavra forma?','BALA',['MABA','SALA'],'🧳','MA-LA com BA no lugar do MA vira BA-LA: BALA.'],
+    ['Troque BO por CO em BOLA. Que palavra forma?','COLA',['BOCO','MOLA'],'⚽','BO-LA com CO no lugar do BO vira CO-LA: COLA.'],
+    ['Troque FA por VA em FACA. Que palavra forma?','VACA',['FAVA','MACA'],'🔪','FA-CA com VA no lugar do FA vira VA-CA: VACA.'],
+    ['Troque JA por PA em JANELA. Que palavra forma?','PANELA',['JAPELA','CANELA'],'🪟','JA-NE-LA com PA no lugar do JA vira PA-NE-LA: PANELA.'],
+    ['Troque DEN por PEN em DENTE. Que palavra forma?','PENTE',['DENPE','LENTE'],'🦷','DEN-TE com PEN no lugar do DEN vira PEN-TE: PENTE.'],
+    ['Troque SA por MA em CASA. Que palavra forma?','CAMA',['MASA','CAPA'],'🏠','CA-SA com MA no lugar do SA vira CA-MA: CAMA.'],
+    ['Troque LO por CA em BOLO. Que palavra forma?','BOCA',['CALO','BOTA'],'🎂','BO-LO com CA no lugar do LO vira BO-CA: BOCA.'],
+    ['Troque CA por GO em FOCA. Que palavra forma?','FOGO',['GOCA','FOFO'],'🦭','FO-CA com GO no lugar do CA vira FO-GO: FOGO.'],
+    ['Troque SE por GE em SELO. Que palavra forma?','GELO',['SEGE','BELO'],'✉️','SE-LO com GE no lugar do SE vira GE-LO: GELO.'],
+    ['Troque VE por TE em VELA. Que palavra forma?','TELA',['VETE','SELA'],'🕯️','VE-LA com TE no lugar do VE vira TE-LA: TELA.'],
+    ['Troque MA por CA em MAPA. Que palavra forma?','CAPA',['MACA','TAPA'],'🗺️','MA-PA com CA no lugar do MA vira CA-PA: CAPA.'],
+    ['Troque SO por CO em SOPA. Que palavra forma?','COPA',['SOCO','LOPA'],'🍲','SO-PA com CO no lugar do SO vira CO-PA: COPA.'],
+    ['Troque RU por LU em RUA. Que palavra forma?','LUA',['RULU','SUA'],'🛣️','RU-A com LU no lugar do RU vira LU-A: LUA.']]),
+  silVirar:bk('Virar as sílabas','trocou a ordem das sílabas',[
+    ['Vire as sílabas de BOLO (BO-LO). Que palavra forma?','LOBO',['OLOB','LOLO'],'🎂','BO-LO de trás para a frente: LO-BO. Viramos as sílabas, não as letras.'],
+    ['Vire as sílabas de LOBO (LO-BO). Que palavra forma?','BOLO',['OBOL','BOLA'],'🐺','LO-BO de trás para a frente: BO-LO.'],
+    ['Vire as sílabas de LAMA (LA-MA). Que palavra forma?','MALA',['AMAL','MALO'],'🟤','LA-MA de trás para a frente: MA-LA.'],
+    ['Vire as sílabas de MALA (MA-LA). Que palavra forma?','LAMA',['ALAM','LAMO'],'🧳','MA-LA de trás para a frente: LA-MA.'],
+    ['Vire as sílabas de CAMA (CA-MA). Que palavra forma?','MACA',['AMAC','MACO'],'🛏️','CA-MA de trás para a frente: MA-CA.'],
+    ['Vire as sílabas de MACA (MA-CA). Que palavra forma?','CAMA',['ACAM','CAMO'],'🚑','MA-CA de trás para a frente: CA-MA.'],
+    ['Vire as sílabas de TAPA (TA-PA). Que palavra forma?','PATA',['APAT','PATO'],'✋','TA-PA de trás para a frente: PA-TA.'],
+    ['Vire as sílabas de PATA (PA-TA). Que palavra forma?','TAPA',['ATAP','TAPO'],'🐾','PA-TA de trás para a frente: TA-PA.'],
+    ['Vire as sílabas de GOLA (GO-LA). Que palavra forma?','LAGO',['ALOG','LAGA'],'👔','GO-LA de trás para a frente: LA-GO.'],
+    ['Vire as sílabas de LAGO (LA-GO). Que palavra forma?','GOLA',['OGAL','GOLO'],'🏞️','LA-GO de trás para a frente: GO-LA.'],
+    ['Vire as sílabas de BOCA (BO-CA). Que palavra forma?','CABO',['ACOB','CABA'],'👄','BO-CA de trás para a frente: CA-BO.'],
+    ['Vire as sílabas de CABO (CA-BO). Que palavra forma?','BOCA',['OBAC','BOCO'],'🔌','CA-BO de trás para a frente: BO-CA.']]),
+});
+POR_LESSONS.push(
+  {id:'silabas-mudar',titulo:'Tirar, trocar e virar sílabas',icone:'🧩',bncc:'EF02LP02',
+   slides:[{t:'As palavras são feitas de sílabas, como peças de montar. Se tiramos uma peça, pode nascer outra palavra: SA-PA-TO sem o SA vira PA-TO!',v:'<div class="big" style="font-size:32px"><s style="color:#C62828">SA</s>·PA·TO → PATO</div><div class="emo" style="font-size:44px">👞 → 🦆</div>'},
+    {t:'Também dá para trocar uma peça: em GA-TO, trocando o GA pelo RA, nasce RA-TO.',v:'<div class="big" style="font-size:32px"><b style="color:var(--pri)">GA</b>·TO → <b style="color:var(--pri)">RA</b>·TO</div><div class="emo" style="font-size:44px">🐱 → 🐭</div>'},
+    {t:'E dá para virar as peças: BO-LO, lido de trás para a frente, sílaba por sílaba, vira LO-BO. Dica: bata palmas em cada sílaba antes de mexer.',v:'<div class="big" style="font-size:32px">BO·LO ⇄ LO·BO</div><div class="emo" style="font-size:44px">🎂 ⇄ 🐺</div>'}],
+   practice:['silTirar','silTrocar','silVirar','silTirar','silTrocar','silVirar'],quiz:['silTrocar','silTirar','silVirar','silTrocar','silTirar']});
+
+/* ---- Ciências: o material certo para cada objeto (EF02CI02) ---- */
+Object.assign(GEN,{
+  matCerto:bk('Material certo','escolheu o material errado',[
+    ['Qual material é melhor para fazer uma mesa firme?','Madeira',['Papel','Gelo'],'🪑','A madeira é dura e aguenta peso: a mesa fica firme.'],
+    ['Qual material é melhor para o pneu da bicicleta?','Borracha',['Vidro','Papelão'],'🚲','A borracha amortece os buracos e não quebra.'],
+    ['Qual material é melhor para uma toalha de enxugar?','Tecido de algodão',['Plástico','Metal'],'🛁','O algodão chupa a água do corpo.'],
+    ['Qual material é melhor para uma garrafa em que dá para ver o suco?','Vidro transparente',['Madeira','Ferro'],'🍾','O vidro transparente deixa ver o que tem dentro.'],
+    ['Qual material é melhor para a luva de pegar a forma quente?','Tecido grosso',['Papel fino','Metal'],'🧤','O tecido grosso não deixa o calor chegar na mão.'],
+    ['Qual material é melhor para fazer um prego?','Metal',['Borracha','Papel'],'🔨','O prego precisa ser duro para entrar na madeira: metal.'],
+    ['Qual material é melhor para o baldinho de areia da praia?','Plástico',['Vidro','Papel'],'🏖️','O plástico é leve, não quebra e não estraga com a água.'],
+    ['Qual material é melhor para as folhas de um caderno?','Papel',['Ferro','Vidro'],'📓','No papel dá para escrever e virar as páginas.'],
+    ['Qual material é melhor para um cobertor quentinho?','Lã',['Vidro','Metal'],'🛌','A lã segura o calor do corpo.'],
+    ['Qual material é melhor para a sola do tênis, que não pode escorregar?','Borracha',['Papel','Vidro'],'👟','A borracha gruda no chão e não escorrega.'],
+    ['Qual material é melhor para uma ponte onde passam carros?','Concreto e aço',['Papelão','Tecido'],'🌉','Concreto e aço são muito fortes e aguentam o peso dos carros.'],
+    ['Qual material é melhor para um guarda-chuva?','Tecido que não deixa a água passar',['Papel','Algodão comum'],'☂️','O tecido impermeável segura a chuva. Papel rasgaria!'],
+    ['Qual material é melhor para um vaso de planta que fica no sol e na chuva?','Barro cozido (cerâmica)',['Papelão','Tecido'],'🪴','O barro cozido é duro e aguenta água e sol.'],
+    ['Qual material é melhor para uma corda de pular?','Fios trançados bem fortes',['Vidro','Pedra'],'🪢','A corda precisa dobrar e aguentar puxões: fios trançados.']]),
+  matPorque:bk('Por que esse material','escolheu o motivo errado',[
+    ['Por que o pneu é de borracha?','Porque é resistente e amortece os pulos',['Porque é transparente','Porque é doce'],'🛞','A borracha aguenta o peso e amortece os buracos.'],
+    ['Por que a toalha é de algodão?','Porque chupa a água',['Porque é dura','Porque brilha no escuro'],'🛁','O algodão absorve a água: enxuga o corpo.'],
+    ['Por que a latinha de suco é de metal?','Porque é leve, forte e fecha bem',['Porque é macia como pano','Porque é transparente'],'🥫','O alumínio é leve e forte, e guarda bem a bebida.'],
+    ['Por que a casa é de tijolo e cimento, e não de papelão?','Porque aguentam chuva, vento e peso',['Porque são mais macios','Porque são transparentes'],'🏠','Tijolo e cimento são fortes e não estragam com a chuva.'],
+    ['Por que o cobertor é de lã?','Porque guarda o calor do corpo',['Porque deixa a luz passar','Porque estica muito'],'🐑','A lã segura o calor e deixa a gente quentinho.'],
+    ['Por que a sola do tênis é de borracha?','Para não escorregar',['Para brilhar no escuro','Para ficar mais pesada'],'👟','A borracha agarra no chão.'],
+    ['Por que o prato de criança pequena muitas vezes é de plástico?','Porque não quebra se cair',['Porque é mais quente','Porque é transparente'],'🍽️','O plástico não quebra no chão: é mais seguro para os pequenos.'],
+    ['Por que o miolo do lápis é de grafite?','Porque deixa marca no papel',['Porque é de chocolate','Porque é molhado'],'✏️','O grafite solta um pó escuro que fica no papel.'],
+    ['Por que a colher de pau é boa para mexer a panela quente?','Porque não esquenta muito na mão',['Porque derrete','Porque é transparente'],'🥄','A madeira passa pouco calor: a mão não queima.'],
+    ['Por que o aquário é de vidro?','Para ver os peixes e a água não vazar',['Para os peixes não verem nada','Porque é macio'],'🐠','O vidro é transparente e não deixa a água sair.'],
+    ['Por que a capinha do celular é de borracha ou silicone?','Para amortecer se cair',['Para ficar mais quente','Para deixar a luz passar'],'📱','A borracha amortece a queda e protege o aparelho.'],
+    ['Por que a colher de pedreiro é de metal?','Porque é dura e não entorta fácil',['Porque é macia','Porque é leve como papel'],'🧱','O metal é duro: aguenta mexer o cimento.']]),
+});
+CIE_LESSONS.push(
+  {id:'material-certo',titulo:'O material certo para cada objeto',icone:'🛠️',bncc:'EF02CI02',
+   slides:[{t:'Cada objeto precisa de um material com o jeito certo. A mesa precisa ser firme: madeira. O pneu precisa amortecer: borracha.',v:'<div class="emo" style="font-size:52px">🪑 🪵 · 🚲 🛞</div>'},
+    {t:'Antes de escolher, pergunte: o objeto vai molhar? Vai esquentar? Pode cair? Precisa ser macio ou duro?',v:'<div class="emo" style="font-size:48px">💧 🔥 ⬇️ 🧸</div>'},
+    {t:'O material errado estraga o objeto: um guarda-chuva de papel rasgaria na primeira chuva, e um copo de papel não vai ao fogo!',v:'<div class="emo" style="font-size:52px">☂️📄 = 😬</div>'}],
+   practice:['matCerto','matPorque','matCerto','matPorque','matJeito','matCerto'],quiz:['matPorque','matCerto','matJeito','matPorque','matCerto']});
+
+/* ---- Reforços do CC. Ela errou "Mitos gregos e romanos" (48%), "Mapa do Império Hitita" (64%) e "Célula animal" (67%).
+   Outra abordagem: uma dupla de cada vez com 2 opções, ganchos de memória (planetas, apelidos) e o mapa com um lugar só. Textos originais. ---- */
+const HITITA_PTS=[['a Ásia Menor',95,72,'A Ásia Menor é a grande península entre o Mar Negro e o Mar Mediterrâneo, onde hoje fica a Turquia.'],['Hattusa',140,58,'Hattusa era a capital dos hititas, no meio da Ásia Menor.'],['Chipre',110,137,'Chipre é uma ilha no Mar Mediterrâneo.'],['o Deserto da Arábia',245,168,'O Deserto da Arábia fica embaixo, à direita, com muita areia.'],['o Mar Mediterrâneo',45,155,'O Mar Mediterrâneo fica embaixo e à esquerda do mapa.'],['o Mar Negro',140,14,'O Mar Negro fica em cima, no norte.']];
+const HITITA_LUGAR=['no meio, à esquerda','no meio, um pouco acima','embaixo, no meio do mar','embaixo, à direita','embaixo, à esquerda','em cima, no topo'];
+const mapaUm=(fundo,x,y)=>`<svg viewBox="0 0 300 200" style="width:min(360px,90vw);border-radius:16px;border:3px solid #D5DDEE;background:#F3E9C9">${fundo}<circle cx="${x}" cy="${y}" r="13" fill="#E53935" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">?</text></svg>`;
+const CEL_PARTES=[['o núcleo','comanda a célula','🧠','o chefe'],['a membrana','envolve e protege a célula','🚪','a porta com porteiro'],['a mitocôndria','produz energia','🔋','a pilha'],['o vacúolo','guarda água','💧','a caixa-d’água'],['o complexo de Golgi','empacota e envia substâncias','📦','o correio'],['o citoplasma','segura as partes, como gelatina','🟡','a gelatina']];
+Object.assign(GEN,{
+  deusDupla2(){const d=pick(DEUSES7),gr=Math.random()<.5,o=pick(DEUSES7.filter(x=>x!==d)),nome=gr?d[0]:d[1],cert=gr?d[1]:d[0],err=gr?o[1]:o[0];
+    return{skill:'Mitos gregos e romanos',text:gr?`${d[0]} é grego. Qual é o nome romano dele?`:`${d[1]} é romano. Qual é o nome grego?`,visual:`<div class="emo" style="font-size:56px">${d[3]}</div><div class="big" style="font-size:36px">${nome}</div>`,
+      desc:`dupla2 ${gr?'gr':'rom'} ${d[0]} x ${o[0]}`,optClass:'txt',
+      options:shuffle([{v:cert,label:cert,ok:true,type:null},{v:err,label:err,ok:false,type:'confundiu os nomes gregos e romanos'}]),
+      hint:`Olhe o símbolo ${d[3]} e lembre: ${d[2]}.`,explain:`${d[0]} e ${d[1]} são a mesma dupla ${d[3]}: ${d[2]}.`+(PLANETAS.includes(d[1])?` ${d[1]} também é nome de planeta.`:'')}},
+  deusPista:bk('Mitos gregos e romanos','confundiu os nomes gregos e romanos',[
+    ['Júpiter é o MAIOR planeta, e o rei dos deuses também se chama Júpiter. Qual é o nome grego dele?','Zeus',['Ares','Hermes'],'⚡','O maior planeta para o rei dos deuses: Júpiter, que os gregos chamavam de Zeus.'],
+    ['Marte é o planeta VERMELHO, cor de briga. O deus da guerra, Marte, em grego se chama...','Ares',['Zeus','Poseidon'],'🛡️','Marte, o planeta vermelho, é o deus da guerra: Ares para os gregos.'],
+    ['Vênus é o planeta que mais BRILHA no céu. A deusa da beleza, Vênus, em grego se chama...','Afrodite',['Atena','Hera'],'🌹','O planeta mais brilhante para a deusa da beleza: Vênus, ou Afrodite em grego.'],
+    ['Mercúrio é o planeta mais RÁPIDO. O mensageiro veloz, Mercúrio, em grego se chama...','Hermes',['Ares','Zeus'],'🪽','O planeta mais rápido para o mensageiro com sandálias de asas: Mercúrio, ou Hermes.'],
+    ['Netuno é um planeta AZUL, cor do mar. O deus do mar, Netuno, em grego se chama...','Poseidon',['Hermes','Zeus'],'🔱','O planeta azul para o deus do mar: Netuno, ou Poseidon.'],
+    ['Zeus é o rei e tem os raios. Qual planeta, o maior de todos, tem o nome romano dele?','Júpiter',['Marte','Vênus'],'⚡','O rei dos deuses ganhou o maior planeta: Júpiter.'],
+    ['Ares é o deus da guerra. Qual planeta vermelho tem o nome romano dele?','Marte',['Netuno','Mercúrio'],'🛡️','Ares é Marte, o planeta vermelho.'],
+    ['Afrodite é a deusa da beleza. Qual planeta brilhante tem o nome romano dela?','Vênus',['Júpiter','Marte'],'🌹','Afrodite é Vênus, o planeta que mais brilha.'],
+    ['Hermes tem sandálias de asas. Qual planeta rápido tem o nome romano dele?','Mercúrio',['Netuno','Vênus'],'🪽','Hermes é Mercúrio, o planeta mais rápido.'],
+    ['Poseidon carrega um tridente. Qual planeta azul tem o nome romano dele?','Netuno',['Júpiter','Mercúrio'],'🔱','Poseidon é Netuno, o planeta azul.'],
+    ['Atena tem uma coruja e é a deusa da sabedoria. Para os romanos, ela era...','Minerva',['Juno','Vênus'],'🦉','Atena é Minerva. Essa dupla não virou planeta: lembre da coruja sabida.'],
+    ['Hera usa coroa: é a rainha dos deuses. Para os romanos, ela era...','Juno',['Minerva','Vênus'],'👑','Hera é Juno, a rainha, esposa de Zeus (Júpiter).']]),
+  hititaUm(){const i=rnd(0,HITITA_PTS.length-1),j=pick(HITITA_PTS.map((_,k)=>k).filter(k=>k!==i)),[nome,x,y,exp]=HITITA_PTS[i];
+    return{skill:'Mapa do Império Hitita',text:'O que está marcado com ? no mapa?',visual:mapaUm(FUNDO_C1S4,x,y),desc:`hitita um ${nome} x ${HITITA_PTS[j][0]}`,optClass:'sent',
+      options:shuffle([{v:i,label:cap1(nome),ok:true,type:null},{v:j,label:cap1(HITITA_PTS[j][0]),ok:false,type:'confundiu os lugares do mapa'}]),
+      hint:`O ponto está ${HITITA_LUGAR[i]}. Em cima é o norte; mares são manchas azuis.`,explain:`O ponto é ${nome}, ${HITITA_LUGAR[i]}. ${exp}`}},
+  hititaPista:bk('Mapa do Império Hitita','confundiu os lugares do mapa',[
+    ['Qual era a capital dos hititas?','Hattusa',['Chipre','Nínive'],'🏰','Hattusa era a capital do Império Hitita, no meio da Ásia Menor.'],
+    ['Chipre é...','Uma ilha no Mar Mediterrâneo',['Um deserto de areia','Uma montanha de gelo'],'🏝️','Chipre tem água por todos os lados: é uma ilha.'],
+    ['O Mar Negro fica em qual parte do mapa?','Em cima, no norte',['Embaixo, no sul','No meio do deserto'],'🧭','No mapa dos hititas, o Mar Negro fica lá em cima.'],
+    ['O Deserto da Arábia fica no mapa...','Embaixo, à direita',['Em cima, no norte','Dentro do mar'],'🏜️','O deserto fica no canto de baixo, à direita (sudeste).'],
+    ['A Ásia Menor é uma península. Península é...','Terra cercada de água por quase todos os lados',['Uma ilha no meio do mar','Um rio comprido'],'🗺️','Península é terra com água em volta, menos de um lado.'],
+    ['Hoje, a Ásia Menor fica no país chamado...','Turquia',['Brasil','Japão'],'🌍','Onde ficava a Ásia Menor, hoje fica a Turquia.'],
+    ['Hattusa ficava...','No meio da Ásia Menor',['Numa ilha','No Deserto da Arábia'],'📍','A capital ficava em terra, no meio da Ásia Menor.'],
+    ['Entre quais mares fica a Ásia Menor?','O Mar Negro e o Mar Mediterrâneo',['O Mar Morto e o Mar Vermelho','Dois rios do Brasil'],'🌊','O Mar Negro fica em cima e o Mediterrâneo embaixo da Ásia Menor.'],
+    ['No mapa, o que é pintado de azul?','A água: mares e rios',['Os desertos','As cidades'],'💧','Nos mapas, azul é água.'],
+    ['No mapa, para cima é o...','Norte',['Sul','Oeste'],'⬆️','Nos mapas, o norte fica em cima e o sul embaixo.'],
+    ['Uma terra com água por todos os lados se chama...','Ilha',['Deserto','Capital'],'🏝️','Ilha é terra cercada de água por todos os lados, como Chipre.'],
+    ['O Mar Mediterrâneo fica, no mapa,...','Embaixo e à esquerda',['Em cima, no norte','À direita, no deserto'],'🌊','O Mediterrâneo fica no sul e no oeste do mapa.']]),
+  celulaDupla(){const i=rnd(0,CEL_PARTES.length-1),o=pick(CEL_PARTES.filter((_,k)=>k!==i)),p=CEL_PARTES[i],faz=Math.random()<.5;
+    return{skill:'Célula animal',text:faz?`O que faz ${p[0]}?`:`Quem ${p[1]}?`,visual:`<div class="emo" style="font-size:60px">${p[2]}</div>`,desc:`cel2 ${faz?'faz':'quem'} ${p[0]} x ${o[0]}`,optClass:'sent',
+      options:shuffle(faz?[{v:p[1],label:cap1(p[1]),ok:true,type:null},{v:o[1],label:cap1(o[1]),ok:false,type:'confundiu as partes da célula'}]:[{v:p[0],label:cap1(p[0]),ok:true,type:null},{v:o[0],label:cap1(o[0]),ok:false,type:'confundiu as partes da célula'}]),
+      hint:`Lembre do apelido: ${p[0]} é ${p[3]}.`,explain:`${cap1(p[0])} é ${p[3]} da célula: ${p[1]}.`}},
+  celulaApelido:bk('Célula animal','confundiu as partes da célula',[
+    ['A mitocôndria é a pilha da célula. O que ela dá?','Energia',['Água','Ordens'],'🔋','Como uma pilha, a mitocôndria dá energia para a célula.'],
+    ['O núcleo é o chefe da célula. O que ele faz?','Dá as ordens',['Faz energia','Guarda água'],'🧠','O chefe manda: o núcleo comanda a célula.'],
+    ['A membrana é a porta com porteiro. O que ela faz?','Escolhe o que entra e o que sai',['Faz energia','Dá as ordens'],'🚪','A membrana envolve a célula e controla a entrada e a saída.'],
+    ['O vacúolo é a caixa-d’água da célula. O que ele faz?','Guarda água',['Dá as ordens','Faz energia'],'💧','Como uma caixa-d’água, o vacúolo guarda água e outras coisas.'],
+    ['O complexo de Golgi é o correio da célula. O que ele faz?','Empacota e envia',['Guarda água','Dá as ordens'],'📦','Como o correio, o Golgi faz pacotes e manda para onde precisa.'],
+    ['Você correu muito e cansou. Que parte das células trabalhou para fazer energia?','A mitocôndria',['O vacúolo','A membrana'],'🏃','Para correr, a mitocôndria faz muita energia.'],
+    ['Qual parte é a pilha da célula?','A mitocôndria',['O núcleo','O vacúolo'],'🔋','A pilha dá energia: é a mitocôndria.'],
+    ['Qual parte é o chefe da célula?','O núcleo',['A mitocôndria','O Golgi'],'🧠','O chefe que comanda é o núcleo.'],
+    ['Qual parte é a porta da célula?','A membrana',['O vacúolo','A mitocôndria'],'🚪','A porta com porteiro é a membrana.'],
+    ['Qual parte é a caixa-d’água da célula?','O vacúolo',['O núcleo','O Golgi'],'💧','A caixa-d’água é o vacúolo.'],
+    ['Qual parte é o correio da célula?','O complexo de Golgi',['A membrana','O núcleo'],'📦','O correio que empacota e envia é o Golgi.'],
+    ['Em que as partes da célula ficam boiando?','No citoplasma',['No núcleo','Na mitocôndria'],'🟡','Todas as partes boiam no citoplasma, como frutas na gelatina.']]),
+});
+CC_APROF.push(
+  {id:'cc-c1-s3-deuses-duplas',cc:'1|3',titulo:'Aprofunde: duplas de deuses com o truque dos planetas',icone:'🪐',bncc:'CC',
+   slides:[{t:'Vamos aprender as duplas uma de cada vez. Cada planeta combina com o seu deus: ⚡ Zeus é Júpiter, o MAIOR planeta, para o rei. 🛡️ Ares é Marte, o planeta VERMELHO, para a guerra.',v:'<div class="big" style="font-size:24px;line-height:1.7">⚡ Zeus → Júpiter (o maior)<br>🛡️ Ares → Marte (o vermelho)</div>'},
+    {t:'🌹 Afrodite é Vênus, o planeta que mais BRILHA. 🪽 Hermes é Mercúrio, o planeta mais RÁPIDO. 🔱 Poseidon é Netuno, o planeta AZUL como o mar.',v:'<div class="big" style="font-size:24px;line-height:1.7">🌹 Afrodite → Vênus (brilha)<br>🪽 Hermes → Mercúrio (rápido)<br>🔱 Poseidon → Netuno (azul)</div>'},
+    {t:'Duas não viraram planeta: 👑 Hera, a rainha, é Juno, e 🦉 Atena, com a coruja sabida, é Minerva.',v:'<div class="big" style="font-size:24px;line-height:1.7">👑 Hera → Juno<br>🦉 Atena → Minerva</div>'}],
+   practice:['deusPista','deusDupla2','deusPovo','deusPista','deusDupla2','deusPista'],quiz:['deusDupla2','deusPista','deusDupla2','deusPista','deusPar']},
+  {id:'cc-c1-s3-celula-reforco',cc:'1|3',titulo:'Aprofunde: a célula, uma parte de cada vez',icone:'🔬',bncc:'CC',
+   slides:[{t:'Cada parte da célula tem um apelido: o núcleo é o chefe 🧠, a membrana é a porta com porteiro 🚪 e a mitocôndria é a pilha 🔋 que dá energia.',v:'<div class="big" style="font-size:24px;line-height:1.7">🧠 núcleo = chefe<br>🚪 membrana = porta<br>🔋 mitocôndria = pilha</div>'},
+    {t:'O vacúolo é a caixa-d’água 💧, o Golgi é o correio 📦, e tudo boia no citoplasma, que é como uma gelatina 🟡.',v:'<div class="big" style="font-size:24px;line-height:1.7">💧 vacúolo = caixa-d’água<br>📦 Golgi = correio<br>🟡 citoplasma = gelatina</div>'}],
+   practice:['celulaApelido','celulaDupla','celulaApelido','celulaDupla','celulaApelido','celulaDupla'],quiz:['celulaDupla','celulaApelido','cc1s3Celula','celulaDupla','celulaApelido']},
+  {id:'cc-c1-s4-mapa-reforco',cc:'1|4',titulo:'Aprofunde: o mapa dos hititas, passo a passo',icone:'🧭',bncc:'CC',
+   slides:[{t:'Para ler o mapa: em cima é o norte, embaixo é o sul. As manchas azuis são mares. Lá em cima fica o Mar Negro; embaixo, à esquerda, o Mar Mediterrâneo.',v:mapaSVG(FUNDO_C1S4,[HITITA_PTS[5],HITITA_PTS[4]])+'<div class="cap">1 Mar Negro · 2 Mar Mediterrâneo</div>'},
+    {t:'Entre os dois mares fica a Ásia Menor, e no meio dela, Hattusa, a capital dos hititas. Chipre é a ilha no mar, e o Deserto da Arábia fica embaixo, à direita.',v:mapaSVG(FUNDO_C1S4,[HITITA_PTS[0],HITITA_PTS[1],HITITA_PTS[2],HITITA_PTS[3]])+'<div class="cap">1 Ásia Menor · 2 Hattusa · 3 Chipre · 4 Deserto da Arábia</div>'}],
+   practice:['hititaUm','hititaPista','hititaUm','hititaPista','hititaUm','cc1s4Mapa'],quiz:['hititaUm','hititaPista','cc1s4Mapa','hititaUm','hititaPista']});
+
+/* ---- Bancos ampliados (ela já viu metade ou mais das perguntas) ---- */
+addBanco('animais',[
+ ['Qual destes animais é um mamífero que bota ovos?','Ornitorrinco',['Galinha','Tartaruga'],'🦆','O ornitorrinco é diferente: bota ovos, e depois os filhotes mamam.'],
+ ['O que o coelho gosta de comer?','Capim, folhas e verduras',['Carne','Peixe'],'🐇','O coelho só come plantas: é herbívoro.'],
+ ['O filhote do porco se chama...','Leitão',['Potro','Bezerro'],'🐷','O filhote do porco é o leitão.'],
+ ['Quantas patas tem uma centopeia?','Muitas, bem mais que 10',['Só 2','Só 4'],'🐛','A centopeia tem um par de patas em cada pedacinho do corpo: são muitas!'],
+ ['Como nasce a tartaruga-marinha?','De um ovo enterrado na areia da praia',['Da barriga da mãe, no mar','De uma semente'],'🐢','A mamãe tartaruga cava um buraco na areia e bota os ovos lá.'],
+ ['O que o pássaro joão-de-barro usa para fazer a casa?','Barro',['Vidro','Plástico'],'🐦','O joão-de-barro faz um ninho de barro que parece um forninho.'],
+ ['Qual destes animais é noturno, sai para comer à noite?','Morcego',['Galinha','Borboleta'],'🦇','O morcego dorme de dia e sai à noite.'],
+ ['Por que o pato não fica encharcado na água?','As penas dele têm uma camada de óleo',['Ele nunca entra na água','Ele é feito de plástico'],'🦆','O pato espalha um óleo do corpo nas penas, e a água escorre.'],
+ ['A preguiça passa a maior parte do tempo...','Pendurada nas árvores',['Nadando no mar','Correndo no campo'],'🦥','A preguiça vive nas árvores e se mexe bem devagar.'],
+ ['Qual destes animais carrega o filhote numa bolsa na barriga?','Canguru',['Leão','Galinha'],'🦘','A mamãe canguru carrega o filhote numa bolsa.'],
+ ['O que o elefante faz para se refrescar?','Joga água no corpo com a tromba',['Bate as asas','Entra numa geladeira'],'🐘','O elefante joga água e até lama no corpo com a tromba.']],'confundiu as características dos animais');
+addBanco('cc1s3Celula',[
+ ['O sangue também tem células?','Sim, as células do sangue',['Não, o sangue é só água','Só quando a gente se machuca'],'🩸','O sangue tem células, como as vermelhas, que levam o ar pelo corpo.'],
+ ['Como uma célula faz uma célula nova?','Ela se divide em duas',['Ela compra outra','Ela derrete'],'➗','A célula cresce e se divide em duas. É assim que a gente cresce!'],
+ ['Quando a gente cresce, o número de células do corpo...','Aumenta',['Diminui','Fica igual ao de um bebê'],'📏','Crescer é ganhar mais células.'],
+ ['A pele que descasca depois de muito sol é feita de...','Células velhas da pele',['Plástico','Areia'],'🧴','A pele troca células o tempo todo: as velhas saem e as novas aparecem.'],
+ ['O que a mitocôndria usa para fazer energia?','O alimento e o ar que respiramos',['Só a luz de uma lanterna','Brinquedos'],'🍎','A mitocôndria usa o alimento e o oxigênio do ar para fazer energia.'],
+ ['A célula animal tem uma parede dura em volta?','Não, só a membrana',['Sim, bem dura','Sim, de madeira'],'🫧','A célula animal tem só a membrana. A parede dura é das células das plantas.'],
+ ['As células dos músculos ajudam a...','Mexer o corpo',['Enxergar as cores','Sentir cheiro'],'💪','As células dos músculos encolhem e esticam para a gente se mexer.'],
+ ['As células dos nervos levam...','Mensagens pelo corpo',['Água para as plantas','Comida para o estômago'],'📨','As células dos nervos levam recados do cérebro para o corpo, bem rápido.'],
+ ['Muitas bactérias são seres vivos feitos de...','Uma célula só',['Milhões de células','Nenhuma célula'],'🦠','Muitas bactérias têm uma única célula.'],
+ ['O elefante é grande porque tem...','Muito mais células',['Células do tamanho de uma bola','Nenhuma célula'],'🐘','As células do elefante são pequenas como as nossas. Ele só tem muito mais delas!']],'confundiu as partes da célula');
+addBanco('cc1s3Fatos',[
+ ['Os fenícios olhavam as estrelas para...','Achar o caminho no mar à noite',['Acender fogueiras','Fazer bolos'],'⭐','Sem mapa de celular, os navegadores se guiavam pelas estrelas.'],
+ ['Os gregos antigos criaram uma festa de esportes que existe até hoje:','Os Jogos Olímpicos',['A Copa do Mundo','O Carnaval'],'🏅','Os primeiros Jogos Olímpicos aconteceram na Grécia, há muito tempo.'],
+ ['Os romanos construíram estradas compridas de...','Pedra',['Chocolate','Algodão'],'🛣️','As estradas romanas eram de pedra, e algumas existem até hoje.'],
+ ['Os romanos levavam água para as cidades por pontes chamadas...','Aquedutos',['Telhados','Tobogãs'],'🌉','O aqueduto era um canal alto, como uma ponte, que levava água.'],
+ ['Um alimento muito plantado pelos povos antigos do México era o...','Milho',['Trigo da Europa','Café'],'🌽','O milho era muito importante para os povos antigos do México.'],
+ ['Os templos dos gregos antigos tinham muitas...','Colunas de pedra',['Janelas de vidro','Escadas rolantes'],'🏛️','Os templos gregos tinham fileiras de colunas.'],
+ ['A língua dos romanos antigos se chamava...','Latim',['Inglês','Japonês'],'📜','O latim era a língua dos romanos. O português veio do latim!'],
+ ['Atenas era uma cidade importante dos...','Gregos',['Olmecas','Fenícios'],'🏛️','Atenas fica na Grécia e era uma das cidades mais importantes.'],
+ ['Os fenícios eram famosos por fazer e vender objetos de...','Vidro',['Plástico','Borracha'],'🫙','Os fenícios faziam objetos de vidro e vendiam pelo mar.'],
+ ['Os gregos aprenderam o alfabeto com os fenícios e depois...','Escreveram muitas histórias e poemas',['Esqueceram tudo para sempre','Inventaram o computador'],'✍️','Com o alfabeto, os gregos escreveram muitas histórias.']],'confundiu os povos antigos');
+addBanco('cc1s3Biblia',[
+ ['Quem era o irmão de Moisés, que ajudava a falar com o faraó?','Arão',['Josué','Davi'],'🗣️','Arão, irmão de Moisés, falava junto com ele diante do faraó.'],
+ ['Quem era a irmã de Moisés que vigiou o cesto no rio?','Miriã',['Raquel','Débora'],'👧','Miriã ficou de longe, cuidando do cesto do irmãozinho.'],
+ ['No deserto, de onde Deus fez sair água para o povo beber?','De uma rocha',['De uma árvore','De uma nuvem de areia'],'🪨','Moisés bateu na rocha, como Deus mandou, e saiu água.'],
+ ['Que caixa especial guardava as tábuas dos Mandamentos?','A arca da aliança',['A arca de Noé','Um baú de brinquedos'],'📦','A arca da aliança era uma caixa sagrada que guardava as tábuas da lei.'],
+ ['Davi venceu Golias usando...','Uma funda e uma pedrinha',['Uma espada enorme','Um canhão'],'🎯','Davi confiou em Deus e usou só uma funda e uma pedra.'],
+ ['Davi tocava qual instrumento para o rei Saul?','Harpa',['Bateria','Piano'],'🎵','Davi tocava harpa, e a música acalmava o rei Saul.'],
+ ['Quem era o grande amigo de Davi, filho do rei Saul?','Jônatas',['Golias','Arão'],'🤝','Jônatas e Davi eram amigos leais.'],
+ ['Quantos espiões Josué mandou para ver a cidade de Jericó?','Dois',['Dez','Cem'],'🕵️','Josué mandou dois espiões, e Raabe os escondeu.'],
+ ['Gideão, um juiz de Israel, venceu a batalha com...','Só 300 homens, com a ajuda de Deus',['Mil carros de guerra','Um exército de gigantes'],'🎺','Deus mostrou que a vitória vinha d’Ele: Gideão venceu com só 300 homens.'],
+ ['Sansão era um juiz famoso por ser...','Muito forte',['Muito pequeno','Um ótimo cozinheiro'],'💪','Sansão tinha uma força enorme, dada por Deus.']],'confundiu as histórias da Bíblia');
+addBanco('cc1s4Biblia',[
+ ['Quem foi o primeiro rei do reino do norte, Israel, depois da divisão?','Jeroboão',['Davi','Saul'],'👑','Depois de Salomão, Jeroboão virou rei das tribos do norte.'],
+ ['Qual filho de Salomão era rei de Judá quando o reino se dividiu?','Roboão',['Golias','Jonas'],'👑','Roboão, filho de Salomão, ficou como rei de Judá, no sul.'],
+ ['No monte Carmelo, Elias orou e pediu fogo do céu. O que aconteceu?','Deus mandou fogo, e o povo viu que Ele é o Deus verdadeiro',['Começou a nevar','Nada aconteceu'],'🔥','Deus respondeu à oração de Elias com fogo do céu.'],
+ ['Quem levava comida para Elias quando ele estava escondido perto de um riacho?','Corvos',['Leões','Peixes'],'🐦','Deus mandou corvos levarem pão e carne para Elias.'],
+ ['Quem foi o ajudante de Elias que continuou o trabalho dele?','Eliseu',['Jonas','Arão'],'🧥','Eliseu ficou com o manto de Elias e continuou como profeta.'],
+ ['Quanto tempo Jonas ficou dentro do grande peixe?','Três dias e três noites',['Um minuto','Um ano'],'🐋','Jonas orou a Deus dentro do peixe durante três dias e três noites.'],
+ ['Quando o povo de Nínive ouviu a mensagem de Jonas, ele...','Se arrependeu, e Deus perdoou',['Riu e fugiu','Construiu um barco'],'🙏','O povo de Nínive mudou de atitude, e Deus teve misericórdia.'],
+ ['Para fugir de Deus, Jonas entrou num...','Navio',['Avião','Camelo'],'⛵','Jonas entrou num navio, mas veio uma grande tempestade.'],
+ ['Isaías foi um...','Profeta de Judá',['Rei do Egito','Pescador da Grécia'],'📜','Isaías levou a mensagem de Deus ao povo de Judá.'],
+ ['Que rei de Judá, ainda menino, mandou consertar o templo?','Josias',['Faraó','Golias'],'👦','Josias virou rei com 8 anos e ajudou o povo a voltar para Deus.']],'confundiu as histórias da Bíblia');
+addBanco('cc1s3Exper',[
+ ['Se colocarmos areia na água e mexermos, a areia...','Não se dissolve e vai para o fundo',['Some todinha','Vira sal'],'🏖️','A areia não se dissolve: ela afunda e fica lá embaixo.'],
+ ['O que acontece com uma poça de água depois de um dia de sol?','Ela seca, porque a água evapora',['Fica maior','Vira gelo'],'☀️','O calor do Sol faz a água da poça evaporar.'],
+ ['Como as salinas fazem sal com a água do mar?','Deixam a água do mar evaporar no sol',['Cozinham peixe','Pintam a areia de branco'],'🧂','Nas salinas, a água do mar evapora no sol e o sal fica.'],
+ ['O açúcar se dissolve mais rápido no chá...','Quente',['Gelado','Que está na geladeira'],'🍵','No líquido quente, o açúcar se dissolve mais depressa.'],
+ ['Depois que o sal se dissolve, a água fica...','Transparente, mas salgada',['Branca como leite','Dura como pedra'],'💧','Não vemos mais o sal, mas ele continua lá: a água fica salgada.'],
+ ['De onde sobe o vapor de água na cozinha?','Da panela com água fervendo',['Do gelo no congelador','Da água gelada'],'♨️','A água bem quente vira vapor, que sobe.'],
+ ['Um sorvete derrete mais rápido...','No sol',['Na sombra','No congelador'],'🍦','O sol esquenta mais que a sombra, então o sorvete derrete mais rápido.'],
+ ['Para comparar a terra do sol e a da sombra, o mais justo é...','Usar o mesmo tipo de terra nos dois lugares',['Usar uma terra diferente em cada lugar','Olhar um lugar só'],'⚖️','Num experimento justo, só uma coisa muda: o lugar.'],
+ ['As nuvens são feitas de...','Gotinhas de água',['Algodão','Fumaça de fogueira'],'☁️','A água evapora, sobe e forma as nuvens de gotinhas.'],
+ ['Uma camiseta molhada seca mais rápido...','No sol e com vento',['Dentro de um saco fechado','Na geladeira'],'👕','Sol e vento ajudam a água da roupa a evaporar.']],'confundiu o que aconteceu no experimento');
+addBanco('cc1s4Exper',[
+ ['O que fazer com uma garrafa plástica vazia?','Colocar no lixo reciclável',['Jogar no rio','Enterrar na praia'],'♻️','A garrafa no lixo reciclável pode virar uma coisa nova.'],
+ ['Por que fechamos a torneira ao escovar os dentes?','Para não desperdiçar água limpa',['Para a pia não ficar triste','Para a escova secar'],'🚰','Água limpa é preciosa: não deixe correr à toa.'],
+ ['Antes de chegar na torneira de casa, a água passa por...','Uma estação de tratamento',['Um vulcão','Uma fábrica de doces'],'🏭','Na estação de tratamento, a água é limpa antes de chegar em casa.'],
+ ['Para deixar a água boa para beber em casa, usamos...','Um filtro de água',['Um saco de lixo','Um pano sujo'],'🫗','O filtro de casa segura sujeirinhas que não vemos.'],
+ ['Num filtro, camadas de areia e pedrinhas servem para...','Segurar a sujeira',['Deixar a água doce','Esquentar a água'],'🪨','A areia e as pedrinhas seguram pedacinhos de sujeira.'],
+ ['Pilhas usadas devem ir para...','Um ponto de coleta especial',['O lixo da cozinha','O rio'],'🔋','Pilhas têm coisas que poluem a terra. Vão para coleta especial.'],
+ ['Barulho alto demais também é um tipo de...','Poluição',['Comida','Plantação'],'🔊','O barulho exagerado é a poluição sonora: incomoda e faz mal.'],
+ ['Andar de bicicleta em vez de carro ajuda o ar porque...','A bicicleta não solta fumaça',['Faz mais barulho','Gasta mais gasolina'],'🚲','A bicicleta não solta fumaça: o ar fica mais limpo.'],
+ ['Cascas de frutas e restos de verduras podem virar...','Adubo para as plantas',['Plástico novo','Vidro'],'🍌','O lixo orgânico pode virar adubo e ajudar a terra.'],
+ ['Por que não jogamos lixo na rua?','O lixo entope os bueiros e pode causar enchente',['O lixo some sozinho','O lixo vira flor'],'🌧️','O lixo da rua vai para os bueiros e rios, entope e polui.']],'confundiu o que aconteceu no experimento');
+addBanco('cc1s4Celula',[
+ ['O cloroplasto precisa de quê para fazer o alimento da planta?','Luz do Sol',['Escuridão','Barulho'],'☀️','O cloroplasto usa a luz do Sol para fazer o alimento.'],
+ ['De que cor é o cloroplasto?','Verde',['Azul','Roxo'],'🟢','O cloroplasto é verde, e por isso as folhas são verdes.'],
+ ['A raiz da cenoura tem muitos cloroplastos?','Não, porque cresce no escuro da terra',['Sim, é cheia deles','Sim, e por isso é verde'],'🥕','Embaixo da terra não tem luz, então a raiz quase não tem cloroplastos.'],
+ ['A parede celular ajuda a árvore a...','Ficar em pé, firme',['Voar','Andar'],'🌳','As paredes das células deixam a planta firme.'],
+ ['Qual célula NÃO tem parede celular?','A célula animal',['A célula da folha','A célula do caule'],'🐾','Só as células das plantas têm parede. A animal tem só membrana.'],
+ ['Quando regamos uma planta murcha, ela fica em pé de novo porque...','Os vacúolos enchem de água outra vez',['A planta toma sorvete','As folhas viram pedra'],'💧','Com água, os vacúolos enchem e a planta fica firme.'],
+ ['O alimento que a planta faz com a luz é um tipo de...','Açúcar',['Sal','Areia'],'🍬','A planta faz um açúcar com a luz, a água e o ar.'],
+ ['Além de fazer o próprio alimento, as plantas soltam no ar o...','Oxigênio que respiramos',['Fumaça preta','Gás de cozinha'],'🌬️','As plantas soltam oxigênio, o ar que precisamos para respirar.'],
+ ['Para ver as células de uma folha, usamos...','Um microscópio',['Um termômetro','Uma balança'],'🔬','As células são pequeninas: só o microscópio mostra.'],
+ ['Qual parte da célula vegetal é como um muro forte por fora?','A parede celular',['O vacúolo','O citoplasma'],'🧱','A parede celular é o muro firme da célula da planta.']],'confundiu as partes da célula vegetal');
+addBanco('famBank',[
+ ['O irmão do seu pai é o seu...','Tio',['Avô','Primo'],'👨','Os irmãos do pai e da mãe são os tios.'],
+ ['A esposa do seu tio é a sua...','Tia',['Prima','Avó'],'👩','A esposa do tio também é tia.'],
+ ['O pai do seu avô é o seu...','Bisavô',['Tio','Primo'],'👴','O pai do avô é o bisavô.'],
+ ['Os filhos dos seus irmãos, um dia, serão os seus...','Sobrinhos',['Avós','Pais'],'👶','Os filhos dos irmãos são os sobrinhos.'],
+ ['Irmãos que nasceram no mesmo dia, da mesma mãe, são...','Gêmeos',['Primos','Vizinhos'],'👯','Gêmeos nascem juntinhos, no mesmo parto.'],
+ ['Uma receita de bolo que passou da bisavó para a avó e para a mãe é uma...','Tradição da família',['Briga de família','Regra da escola'],'🎂','Tradição é algo que passa de uma geração para outra.'],
+ ['Quando a família se reúne no Natal, é um momento de...','Estar junto e agradecer',['Ficar cada um no seu canto','Brigar pelos presentes'],'🎄','Os encontros da família são para conviver, agradecer e celebrar.'],
+ ['Quem é mais velho: o seu bisavô ou o seu avô?','O bisavô',['O avô','Os dois têm a mesma idade'],'⏳','O bisavô é o pai do avô: nasceu antes.'],
+ ['Uma família pode ter...','Poucas ou muitas pessoas',['Só duas pessoas, sempre','Exatamente dez pessoas'],'🏠','Cada família tem o seu tamanho.'],
+ ['O filho da sua irmã é o seu...','Sobrinho',['Primo','Avô'],'👦','O filho do irmão ou da irmã é o sobrinho.']],'confundiu os papéis na família');
+addBanco('comBank',[
+ ['Quem cuida das plantas e flores dos jardins?','O jardineiro',['O mecânico','O padeiro'],'🌷','O jardineiro planta, rega e poda os jardins.'],
+ ['Quem pilota o avião?','O piloto',['O carteiro','O dentista'],'✈️','O piloto conduz o avião.'],
+ ['Quem vende frutas e verduras na feira?','O feirante',['O bombeiro','O pedreiro'],'🍎','O feirante monta a barraca e vende na feira.'],
+ ['Quem corta o cabelo das pessoas?','O cabeleireiro',['O encanador','O piloto'],'💇','O cabeleireiro corta e arruma o cabelo.'],
+ ['Quem ajuda a cuidar da segurança das pessoas na cidade?','O policial',['A costureira','O jardineiro'],'👮','O policial ajuda a manter a cidade segura.'],
+ ['Quem faz e conserta móveis de madeira?','O marceneiro',['O dentista','O piloto'],'🪚','O marceneiro trabalha com madeira: faz mesas, cadeiras e armários.'],
+ ['Quem prepara a comida num restaurante?','O cozinheiro',['O carteiro','O policial'],'🧑‍🍳','O cozinheiro prepara os pratos do restaurante.'],
+ ['Quem conserta os fios e as tomadas de uma casa?','O eletricista',['O padeiro','O jardineiro'],'💡','O eletricista cuida da eletricidade com segurança.'],
+ ['A escola, a igreja e a praça são lugares da...','Comunidade',['Floresta','Lua'],'🏘️','São lugares onde as pessoas da comunidade se encontram.'],
+ ['Quando os vizinhos se juntam para limpar a praça, isso se chama...','Mutirão',['Briga','Férias'],'🧹','Mutirão é quando muita gente se junta para ajudar num trabalho.']],'confundiu os trabalhos da comunidade');
+addBanco('poteQual',[
+ ['Você quer um sorvete hoje no parque. Usa o dinheiro de qual pote?','Gastar',['Investir','Guardar'],'🍦','Coisas para hoje saem do pote Gastar.'],
+ ['Você está juntando para um jogo que custa R$ 30. Que pote é esse?','Guardar',['Gastar','Investir'],'🎮','Juntar para comprar algo depois é o pote Guardar.'],
+ ['Por que não mexemos no pote Investir toda hora?','Porque o dinheiro precisa de tempo para crescer',['Porque o pote morde','Porque o pote é de vidro'],'⏳','O dinheiro investido cresce devagar, com o tempo.'],
+ ['Quando a mesada chega, o primeiro passo é...','Dividir o dinheiro entre os três potes',['Gastar tudo na hora','Esconder no sofá'],'🫙','Primeiro dividimos; depois usamos cada pote para o seu objetivo.'],
+ ['Um passeio no cinema no sábado sai de qual pote?','Gastar',['Investir','Guardar'],'🎬','Um passeio de agora sai do pote Gastar.'],
+ ['Juntar dinheiro durante muitas semanas para uma viagem é...','Guardar',['Gastar','Investir'],'🧳','Juntar para um objetivo é o pote Guardar.'],
+ ['O pote Investir ganhou R$ 1 a mais este mês. Esse dinheiro a mais se chama...','Rendimento',['Troco','Preço'],'📈','O dinheirinho que o investimento ganha é o rendimento.'],
+ ['O pote Gastar ficou vazio antes do fim do mês. O melhor é...','Esperar a próxima mesada',['Pegar do pote Investir','Pegar do pote Guardar sem pensar'],'🗓️','Cada pote tem o seu objetivo. Esperar também é aprender!'],
+ ['Você tem R$ 10 no Guardar e a meta é R$ 15. Quanto falta?','R$ 5',['R$ 25','R$ 10'],'🎯','15 − 10 = 5. Faltam R$ 5 para a meta.'],
+ ['Juntar para o presente de aniversário da mamãe, daqui a um mês, é qual pote?','Guardar',['Investir','Gastar hoje mesmo'],'🎁','Para comprar mais adiante, usamos o pote Guardar.']],'confundiu os potes');
+addBanco('matOrigem',[
+ ['O mel vem...','Das abelhas',['Das vacas','Das pedras'],'🍯','As abelhas fazem o mel com o néctar das flores.'],
+ ['O leite que tomamos vem, quase sempre,...','Da vaca',['Das árvores','Da areia'],'🥛','O leite vem da vaca e de outros animais, como a cabra.'],
+ ['O sal de cozinha pode vir...','Da água do mar',['Do algodão','Das penas'],'🧂','Nas salinas, a água do mar evapora e sobra o sal.'],
+ ['A rolha de cortiça vem...','Da casca de uma árvore',['Do petróleo','Do vidro'],'🍾','A cortiça é a casca grossa de uma árvore, o sobreiro.'],
+ ['O alumínio da latinha é...','Um metal tirado de pedras do chão',['Uma planta','A pele de um animal'],'🥫','O alumínio vem de uma pedra chamada bauxita, tirada das minas.'],
+ ['O carvão pode vir...','Da madeira queimada ou de dentro da terra',['Do mar','Das nuvens'],'⚫','O carvão vegetal vem da madeira; o carvão mineral fica embaixo da terra.'],
+ ['Os tijolos são fabricados com...','Barro cozido no forno',['Algodão','Mel'],'🧱','O barro é moldado e vai ao forno até ficar duro.'],
+ ['O papel reciclado é feito com...','Papel usado',['Areia nova','Leite'],'♻️','O papel usado é molhado, moído e vira papel de novo.'],
+ ['O ouro e a prata são...','Metais tirados de minas',['Plantas da floresta','Tecidos'],'💍','Ouro e prata são metais que ficam escondidos nas pedras.'],
+ ['A gasolina dos carros é feita do...','Petróleo',['Algodão','Mel'],'⛽','A gasolina é fabricada com o petróleo, como o plástico.']],'confundiu de onde vem o material');
+
+MISSOES.push(
+  {icone:'🧩',materia:'Português',texto:'Brincadeira das sílabas: escreva SA-PA-TO, CA-SA-CO e BO-NE-CA em papeizinhos, uma sílaba em cada. Tire ou troque um papelzinho e descubra a palavra nova!'},
+  {icone:'🛠️',materia:'Ciências',texto:'Caça aos materiais: ache em casa 5 objetos e conte ao papai de que material cada um é feito e por que esse material foi escolhido.'});
+
+LUMI_CURIOSIDADES.push(
+  'O hipopótamo não sabe nadar: ele anda pelo fundo do rio e dá pulinhos!','O pica-pau bate o bico na árvore muitas vezes por segundo, e não fica com dor de cabeça.',
+  'O peixe-boi, que vive no Brasil, come plantas da água e passa muitas horas por dia comendo.','O lobo-guará, o lobo de pernas compridas do Brasil, adora comer uma fruta chamada lobeira.',
+  'A língua tem milhares de pontinhos que sentem o gosto da comida.','Quando a gente fica com vergonha, o rosto fica vermelho porque chega mais sangue nele.',
+  'O maior osso do nosso corpo é o fêmur, o osso da coxa.','Saturno é tão leve para o seu tamanho que, numa banheira gigante, ele boiaria!',
+  'Em Vênus, um dia dura mais que um ano inteiro de lá!','Plutão já foi chamado de planeta. Hoje ele é chamado de planeta anão.',
+  'O Monte Everest é a montanha mais alta do mundo.','O cacto guarda água dentro do caule para aguentar o calor do deserto.',
+  'Brasília, a capital do Brasil, ficou pronta em 1960.','O Rio São Francisco atravessa cinco estados do Brasil.',
+  'O tucano usa o bico enorme para pegar frutas e também para se refrescar no calor.',
+);
+LUMI_ADIVINHAS.push(['O que é, o que é? Tem muitas cabeças, mas não sabe pensar.','A caixa de fósforos!'],['O que é, o que é? É surdo e mudo, mas conta tudo.','O livro!']);
 MAT_LESSONS.forEach(l=>l.subject='Matemática');POR_LESSONS.forEach(l=>l.subject='Português');CIE_LESSONS.forEach(l=>l.subject='Ciências');FIN_LESSONS.forEach(l=>l.subject='Dinheiro');LOG_LESSONS.forEach(l=>l.subject='Lógica');ING_LESSONS.forEach(l=>l.subject='Inglês');HIS_LESSONS.forEach(l=>l.subject='História');GEO_LESSONS.forEach(l=>l.subject='Geografia');
 SUBJECTS[0].lessons=MAT_LESSONS;Object.assign(SUBJECTS[1],{lessons:POR_LESSONS,ready:true,ano:'2º ano'});
 Object.assign(SUBJECTS[2],{lessons:CIE_LESSONS,ready:true,ano:'2º ano'});

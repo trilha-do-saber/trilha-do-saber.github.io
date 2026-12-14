@@ -74,7 +74,7 @@ Revisão de 30/11/2026: o plano cobre todas as habilidades da BNCC do 2º ano. A
 - [x] Sinônimos e antônimos (EF02LP10)
 - [x] Aumentativo e diminutivo (EF02LP11)
 - [x] Masculino e feminino, singular e plural
-- [ ] Trocar e tirar sílabas para criar palavras (EF02LP02)
+- [x] Trocar e tirar sílabas para criar palavras (EF02LP02) · lote 20
 - [ ] Sílabas mais difíceis: prato, porta, blusa (EF02LP04)
 - [ ] Sons nasais: til, M e N (EF02LP05)
 - [ ] C e QU, G e GU (EF02LP03)
@@ -123,7 +123,7 @@ Atividades em ESCRITA (conteudo.js): o app orienta, ela escreve no caderno e o p
 - [x] Sol, dia e noite, luz e sombra (EF02CI07/08)
 - [x] Materiais e segurança em casa (EF02CI01/03) · lote 14
 - [x] Do que são feitos os objetos: da natureza ou fabricados, e o jeito de cada material (EF02CI01) · lote 19
-- [ ] O material certo para cada objeto (EF02CI02)
+- [x] O material certo para cada objeto (EF02CI02) · lote 20
 - [ ] Acidentes em casa: como prevenir (EF02CI03)
 - [ ] Ciclo de vida de plantas e animais (EF02CI04)
 - [ ] Animais do Brasil e seus ambientes (EF02CI04)
@@ -204,6 +204,9 @@ Atividades em ESCRITA (conteudo.js): o app orienta, ela escreve no caderno e o p
 Montada a partir da aba privada `MemoriaCC` da planilha (veja o CLAUDE.md). Não entra conteúdo do CC no repositório.
 - [x] Reforço: tabuada do 3 e do 4, passo a passo (Aprofunde do ciclo 1, semana 2) · lote 14
 - [x] Reforço: deuses gregos e romanos e povos antigos, passo a passo (Aprofunde do ciclo 1, semana 3) · lote 19
+- [x] Reforço: duplas de deuses com o truque dos planetas (Aprofunde do ciclo 1, semana 3) · lote 20
+- [x] Reforço: a célula, uma parte de cada vez (Aprofunde do ciclo 1, semana 3) · lote 20
+- [x] Reforço: o mapa dos hititas, passo a passo (Aprofunde do ciclo 1, semana 4) · lote 20
 
 ### Memória (estilo CC, letras originais)
 - [ ] Contar de 2, 5 e 10 em ritmo

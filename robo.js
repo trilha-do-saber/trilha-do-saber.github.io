@@ -66,6 +66,8 @@ const ROBO_DICAS=[
   [/gregos e romanos/,'Truque: os nomes romanos são nomes de planetas, como Júpiter, Marte, Vênus, Mercúrio e Netuno. Zeus, Ares e Afrodite são gregos.'],
   [/povos antigos/,'Lembre de uma pista de cada povo: fenícios são barcos e alfabeto; olmecas são cabeças de pedra no México.'],
   [/célula/,'Pense na célula como uma cidade: o núcleo manda, a membrana protege, a mitocôndria dá energia e o vacúolo guarda.'],
+  [/sílaba errada/,'Bata palmas em cada sílaba. Tampe com o dedo a sílaba que sai (ou que troca) e leia o que sobrou.'],
+  [/material errado|motivo errado/,'Pense no que o objeto precisa: vai molhar, esquentar ou cair? Precisa ser duro ou macio? Escolha o material que aguenta isso.'],
   [/características dos animais/,'Pense no corpo do bicho: tem pelos, penas ou escamas? Onde ele vive? O que come?'],
 ];
 const ROBO_DICA_GERAL='Volte na explicação da lição e ouça de novo. Depois tente contar com as suas palavras.';
