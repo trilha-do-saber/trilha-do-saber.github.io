@@ -10,7 +10,18 @@ const fotosTodasBruto=async()=>(await fotosTx('readonly',st=>st.getAll()))||[];
 const fotoSalvar=f=>fotosTx('readwrite',st=>st.put(f));
 const fotoApagar=id=>fotosTx('readwrite',st=>st.delete(id));
 let FOTOS_CACHE=[],FOTO_ATUAL=null,FOTO_APAGAR=null;
-async function fotosCarregar(){try{FOTOS_CACHE=(await fotosTodasBruto()).filter(f=>!f.apagar).sort((a,b)=>b.ts-a.ts)}catch(e){FOTOS_CACHE=[]}return FOTOS_CACHE}
+/* a imagem das férias usa o mesmo caminho privado do mural (Drive do Pedro), com autor 'ferias'; não aparece no mural */
+let FERIAS_FOTO=null;
+const feriasImg=()=>FERIAS_FOTO&&FERIAS_FOTO.img||null;
+async function fotosCarregar(){try{const t=(await fotosTodasBruto()).filter(f=>!f.apagar).sort((a,b)=>b.ts-a.ts);
+  FOTOS_CACHE=t.filter(f=>f.autor!=='ferias');FERIAS_FOTO=t.find(f=>f.autor==='ferias')||null}catch(e){FOTOS_CACHE=[]}return FOTOS_CACHE}
+fotosCarregar();
+document.addEventListener('change',async e=>{if(!e.target||e.target.id!=='cf-fimg'||!e.target.files||!e.target.files[0])return;
+  try{const img=await fotoReduzir(e.target.files[0]),ts=Date.now();
+    for(const f of (await fotosTodasBruto()).filter(f=>f.autor==='ferias'))await fotoSalvar({...f,apagar:true});
+    await fotoSalvar({id:'ferias-'+ts,ts,autor:'ferias',texto:'Imagem das férias',editado:ts,img,sync:'novo'});
+    await fotosCarregar();toast('Imagem das férias salva. 🏖️');const y=window.scrollY;renderParent();window.scrollTo(0,y);muralSync(true)}
+  catch(er){toast('Não consegui usar essa imagem. Tente outra.')}});
 const muralAutor=()=>LS.get('muralAutor','ela');
 const AUTORES={ela:'👧 Eu',papai:'👨 Papai'};
 /* diminui a imagem (até 1024 px) para caber bem no aparelho e no Drive */
@@ -45,6 +56,7 @@ async function muralSync(forcar){
   finally{muralSincronizando=false}
   if(mudou){await fotosCarregar();
     if(S.view==='fotos'&&!FOTO_ATUAL)renderFotos(true);
+    else if(S.view==='map'&&document.querySelector('.roteiro')&&typeof roteiro==='function'&&roteiro().ferias)renderMap();
     else{const c=document.getElementById('fotos-card');if(c&&S.view==='map')c.innerHTML=fotosCardHTML()}}
 }
 

@@ -147,7 +147,7 @@ function roboSemFraca(a){const op=[],agora=Date.now(),dia=864e5;
   if(tr.length&&dd%2===0)return tr[Math.floor(dd/2)%tr.length];
   return nt[Math.floor(dd/2)%nt.length]}
 function roboMensagem(){const a=roboAnalise();
-  if(typeof emFerias==='function'&&emFerias())return {k:'ferias',txt:comNome('Boas férias@n! 🏖️ Descanse, brinque e leia bastante. Se der vontade, pode estudar o que quiser.')};
+  if(typeof emFerias==='function'&&emFerias()&&(()=>{try{return roteiro().livre}catch(e){return true}})())return {k:'ferias',txt:comNome('Boas férias@n! 🏖️ Descanse, brinque e leia bastante. Se der vontade, pode estudar o que quiser.')};
   if(!a.total)return {k:'oi',txt:comNome(`Oi@n! Eu sou a ${ROBO_NOME}, a robô da Trilha! 💖 Depois dos exercícios, eu conto o que você está fazendo bem e o que dá para treinar.`)};
   if(a.melhorou){const com=LS.get('roboComemorou',{});if(!com[a.melhorou.sk]){com[a.melhorou.sk]=today();LS.set('roboComemorou',com)}
     return {k:'mel|'+a.melhorou.sk,festa:true,txt:comNome(`Lembra@n que ${roboNome(a.melhorou.sk)} estava difícil? Agora você acertou ${a.melhorou.k} das últimas 6! Você treinou e melhorou! 🎉`)}}
