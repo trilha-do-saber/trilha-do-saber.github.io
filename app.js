@@ -84,7 +84,7 @@ const aiOn=()=>!!(API.url&&API.aiReady);
 /* ATUALIZAÇÃO AUTOMÁTICA: o app confere se há versão nova e se atualiza sozinho quando ela não está no meio de uma lição
    (ao abrir, ao voltar para a tela inicial ou ao sair da área dos pais). Se a atualização não pegar, tenta de novo sozinha a cada 90 segundos.
    Ao publicar, mude APP_VERSAO, versao.json e VERSAO no sw.js para o mesmo valor. */
-const APP_VERSAO='trilha-v69';
+const APP_VERSAO='trilha-v70';
 let novaVersao=null;
 async function checarVersao(){
   try{const r=await fetch('versao.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -547,7 +547,7 @@ function roteiroHTML(r){
   if(r.fds){
     if(r.ferias){const dm=s=>s.slice(8,10)+'/'+s.slice(5,7);
       if(r.pend.length)return `<div class="card col roteiro"><div class="row"><h2 style="font-size:26px">🏖️ Quase de férias!</h2></div><p style="margin:0">Termine o que ficou de antes das férias e elas começam. 💪</p>${pendHTML()}</div>`;
-      const img=typeof feriasImg==='function'?feriasImg():null;
+      const img=(typeof feriasImg==='function'&&feriasImg())||'img/ferias.webp';
       if(img)return `<div class="card col roteiro" style="padding:10px;gap:8px"><img src="${img}" alt="De férias!" style="width:100%;border-radius:18px;display:block"><p class="muted" style="margin:0;text-align:center;font-size:15px">Férias até ${dm(r.ferias.fim)}. Se quiser, pode estudar qualquer matéria.</p></div>`;
       return `<div class="card col roteiro"><div class="row"><h2 style="font-size:26px">🏖️ Férias!</h2><span class="spacer"></span><span class="pill ok">até ${dm(r.ferias.fim)}</span></div><div class="note" style="background:var(--ok-soft);color:#11603B;text-align:center;font-size:18px">Sem tarefas nas férias: aproveite o tempo livre! Se quiser, pode estudar qualquer matéria.</div></div>`}
     let h=`<div class="card col roteiro"><div class="row"><h2 style="font-size:26px">🌞 Fim de semana!</h2></div>`;
@@ -911,7 +911,7 @@ function feriasHTML(){const f=feriasCfg(),dm=s=>s.slice(8,10)+'/'+s.slice(5,7)+'
   return `<fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px"><legend style="font-size:15px;color:var(--muted);margin-bottom:6px">🏖️ Férias: sem roteiro, sem pendências e com a Memória CC pausada. Vale nos dois aparelhos.</legend>
     ${st?`<span style="font-size:15px">${st}</span>`:''}
     <div class="row" style="gap:10px;flex-wrap:wrap"><label for="cf-fini" style="font-size:15px">Primeiro dia<input id="cf-fini" type="date" value="${f&&f.fim>=hj?f.ini:''}"></label><label for="cf-ffim" style="font-size:15px">Último dia<input id="cf-ffim" type="date" value="${f&&f.fim>=hj?f.fim:''}"></label></div>
-    <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap">${typeof feriasImg==='function'&&feriasImg()?`<img src="${feriasImg()}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:12px">`:''}<label class="btn small ghost" for="cf-fimg" style="cursor:pointer">🖼️ ${typeof feriasImg==='function'&&feriasImg()?'Trocar':'Escolher'} a imagem das férias<input id="cf-fimg" type="file" accept="image/*" style="display:none"></label><span class="muted" style="font-size:13px;flex:1">Aparece no lugar do roteiro quando não houver mais nada para fazer. Fica só no seu Drive (pasta do mural), nunca no site.</span></div>
+    <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap"><img src="${(typeof feriasImg==='function'&&feriasImg())||'img/ferias.webp'}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:12px"><label class="btn small ghost" for="cf-fimg" style="cursor:pointer">🖼️ ${typeof feriasImg==='function'&&feriasImg()?'Trocar':'Escolher'} a imagem das férias<input id="cf-fimg" type="file" accept="image/*" style="display:none"></label><span class="muted" style="font-size:13px;flex:1">Aparece no lugar do roteiro quando não houver mais nada para fazer. Já vem com a imagem da praia com a Lumi; se escolher outra, ela fica só no seu Drive (pasta do mural).</span></div>
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn small" data-act="feriassalvar">Salvar férias</button>${st?`<button class="btn small ghost" data-act="feriasfim">${f.ini<=hj?'Encerrar férias agora':'Cancelar férias'}</button>`:''}</div></fieldset>`}
 /* a análise fica guardada (LS aiAnalise), para não sumir quando a área dos pais se atualiza sozinha a cada 45 s */
 function aiAnaliseHTML(){const a=LS.get('aiAnalise',null);if(!a||!a.html)return '';
