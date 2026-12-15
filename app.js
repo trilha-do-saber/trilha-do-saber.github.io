@@ -84,7 +84,7 @@ const aiOn=()=>!!(API.url&&API.aiReady);
 /* ATUALIZAÇÃO AUTOMÁTICA: o app confere se há versão nova e se atualiza sozinho quando ela não está no meio de uma lição
    (ao abrir, ao voltar para a tela inicial ou ao sair da área dos pais). Se a atualização não pegar, tenta de novo sozinha a cada 90 segundos.
    Ao publicar, mude APP_VERSAO, versao.json e VERSAO no sw.js para o mesmo valor. */
-const APP_VERSAO='trilha-v67';
+const APP_VERSAO='trilha-v68';
 let novaVersao=null;
 async function checarVersao(){
   try{const r=await fetch('versao.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -468,7 +468,12 @@ const ehUtil=d=>{const g=d.getDay();return g>=1&&g<=5};
 const dataDe=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
 function mainFor(ds){const dias=Math.round((dataDe(ds)-new Date(1970,0,5))/864e5),w=Math.floor(dias/7)*5+Math.min(((dias%7)+7)%7,5);return w%2===0?'mat':'por'}
 function mainSubj(){const st=LS.get('rot:'+today(),null);return SUBJECTS.find(x=>x.id===((st&&st.main)||mainFor(today())))}
-const PEND_INICIO='2026-11-19';   // as pendências começam a contar a partir deste dia
+const PEND_INICIO='2026-11-19';
+/* FÉRIAS (config.ferias = {ini,fim}, salvo na planilha, vale nos dois aparelhos): sem roteiro, sem pendências e sem liberar semana nova do CC.
+   No dia seguinte ao fim, o roteiro recomeça limpo (nada de antes das férias vira pendência). */
+function feriasCfg(){const f=S.config&&S.config.ferias;return f&&/^\d{4}-\d\d-\d\d$/.test(f.ini||'')&&/^\d{4}-\d\d-\d\d$/.test(f.fim||'')&&f.ini<=f.fim?f:null}
+function emFerias(d){const f=feriasCfg();d=d||today();return !!f&&d>=f.ini&&d<=f.fim}
+function diaDepois(s){const d=dataDe(s);d.setDate(d.getDate()+1);return today(d)}   // as pendências começam a contar a partir deste dia
 /* ROTEIRO IGUAL NOS DOIS APARELHOS: a escolha do dia fica salva no Diario (id rot-AAAA-MM-DD, tipo roteiro),
    gravada pelo aparelho em que ela começa o roteiro. Sem esse registro, as matérias que ela concluiu no dia ocupam as vagas. */
 const ROT_POOL=['cie','his','geo','fin','log','ing','mem'];
@@ -492,7 +497,7 @@ function resolverItens(itens){
   itens.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0).forEach(x=>x.ok=false);
   for(const z of ss){const it=itens.find(x=>!x.ok&&x.id===nomeId[z.subject]&&x.d<=z.date);if(it)it.ok=true}
   return itens}
-function diasPendentes(){const zero=[PEND_INICIO,LS.get('pendZero','')].sort().pop(),out=[];
+function diasPendentes(){const f=feriasCfg(),zero=[PEND_INICIO,LS.get('pendZero',''),f&&f.fim<today()?diaDepois(f.fim):''].sort().pop(),out=[];
   for(let i=7;i>=1;i--){const dt=new Date();dt.setDate(dt.getDate()-i);const d=today(dt);if(ehUtil(dt)&&d>=zero)out.push(d)}return out}
 const doneToday=f=>S.sessions.some(x=>x.date===today()&&x.phaseReached==='done'&&f(x));
 /* conta só lição concluída: abrir e sair no meio não tira a matéria da fila */
@@ -507,6 +512,7 @@ function rotOpcoes(excluir){
   return ops;
 }
 function roteiro(){
+  if(emFerias()){const f=feriasCfg();return {fds:true,ferias:f,pend:[],cc:[],done:true,livre:true,total:0,feitos:0}}
   const dPend=diasPendentes(),passado=resolverItens(dPend.flatMap(itensDoDia)),pendIds=[...new Set(passado.filter(x=>!x.ok).map(x=>x.id))];
   if(!ehUtil(new Date())){const pend=passado.filter(x=>!x.ok).map(x=>({...x,s:SUBJECTS.find(y=>y.id===x.id)})).filter(x=>x.s);
     /* no fim de semana, as lições do CC já liberadas (memorização e Aprofunde) também precisam estar feitas (pelo menos 1 estrela) */
@@ -536,6 +542,7 @@ function roteiroHTML(r){
   const DS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
   const pendHTML=()=>!r.pend.length?'':`<div class="col" style="gap:8px;margin-top:4px"><b>📌 Ficou de outros dias (${r.pend.length})</b>${r.pend.map(x=>{const nx=nextLessonOf(x.s);return passo('rotpend',x.id,x.s.ic,`${esc(x.s.nome)} <small class="muted">· de ${DS[dataDe(x.d).getDay()]}</small>`,nx&&nx.l?(nx.rev?'Revisão: ':'')+esc(nx.l.titulo):'',false,true)}).join('')}</div>`;
   if(r.fds){
+    if(r.ferias){const dm=s=>s.slice(8,10)+'/'+s.slice(5,7);return `<div class="card col roteiro"><div class="row"><h2 style="font-size:26px">🏖️ Férias!</h2><span class="spacer"></span><span class="pill ok">até ${dm(r.ferias.fim)}</span></div><div class="note" style="background:var(--ok-soft);color:#11603B;text-align:center;font-size:18px">Sem tarefas nas férias: aproveite o tempo livre! Se quiser, pode estudar qualquer matéria.</div></div>`}
     let h=`<div class="card col roteiro"><div class="row"><h2 style="font-size:26px">🌞 Fim de semana!</h2></div>`;
     const ccHTML=()=>!(r.cc||[]).length?'':`<div class="col" style="gap:8px;margin-top:4px"><b>🧠 Memória CC da semana (${r.cc.length})</b>${r.cc.map(l=>passo('ccabrir',l.id,l.icone||'🧠',esc(l.titulo),'Falta fazer',false,true)).join('')}</div>`;
     h+=(r.pend.length||(r.cc||[]).length)?`<p style="margin:0">Hoje não tem roteiro novo. Termine o que ficou da semana e o tempo livre abre. 💪</p>${pendHTML()}${ccHTML()}`:`<div class="note" style="background:var(--ok-soft);color:#11603B;text-align:center;font-size:18px">🎉 Sem tarefas hoje: aproveite o tempo livre! Se quiser, pode estudar qualquer matéria.</div>`;
@@ -879,6 +886,7 @@ function renderParent(){
     <label class="check" for="cf-rot"><input id="cf-rot" type="checkbox" ${S.config.roteiro!==false?'checked':''}> Roteiro do dia (Matemática e Português alternados + matéria do dia)</label>
     <label>Tamanho das lições<select id="cf-tam">${[['curta','Curta: 6 para praticar + 5 no desafio'],['media','Média: 9 + 7, com 2 exemplos resolvidos'],['longa','Longa: 12 + 9, com 2 exemplos resolvidos']].map(([v,t])=>`<option value="${v}" ${(S.config.tamanho||'media')===v?'selected':''}>${t}</option>`).join('')}</select></label>
     <div class="row" style="gap:8px;flex-wrap:wrap"><span class="muted" style="font-size:15px;flex:1">Pendências de outros dias: ${(()=>{try{return (roteiro().pend||[]).length}catch(e){return 0}})()}. Use se ela ficou doente ou viajou.</span><button class="btn small ghost" data-act="pendzero">Zerar pendências</button></div>
+    ${feriasHTML()}
     <label class="check" for="cf-livre"><input id="cf-livre" type="checkbox" ${S.config.livreDepois!==false?'checked':''}> Tempo livre só depois do roteiro</label>
     <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px"><legend style="font-size:15px;color:var(--muted);margin-bottom:6px">Dias da Memória CC no roteiro</legend>
       <div class="row" style="gap:10px">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map((d,i)=>`<label class="check" for="cf-md${i}" style="font-size:15px!important"><input id="cf-md${i}" type="checkbox" ${(S.config.memDias||[1,3,5]).includes(i)?'checked':''}> ${d}</label>`).join('')}</div></fieldset>
@@ -891,6 +899,12 @@ function renderParent(){
     <div class="row"><button class="btn small" data-act="savecon">Salvar e testar conexão</button><span class="muted" style="font-size:14px" id="constat">${API.url?(store.synced?'Conectado'+(API.aiReady?' · IA ativa':' · IA não configurada'):'Configurado, mas sem resposta ainda'):'Não configurado'}</span></div>
     <p class="muted" style="font-size:14px;margin:0">A conexão fica salva só neste aparelho. No tablet dela, use o link de configuração do guia para não precisar digitar.</p></div></div>`;
 }
+function feriasHTML(){const f=feriasCfg(),dm=s=>s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4),hj=today();
+  const st=!f||f.fim<hj?'':f.ini<=hj?`<b>🏖️ Ela está de férias até ${dm(f.fim)}.</b>`:`<b>🏖️ Férias marcadas de ${dm(f.ini)} a ${dm(f.fim)}.</b>`;
+  return `<fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px"><legend style="font-size:15px;color:var(--muted);margin-bottom:6px">🏖️ Férias: sem roteiro, sem pendências e com a Memória CC pausada. Vale nos dois aparelhos.</legend>
+    ${st?`<span style="font-size:15px">${st}</span>`:''}
+    <div class="row" style="gap:10px;flex-wrap:wrap"><label for="cf-fini" style="font-size:15px">Primeiro dia<input id="cf-fini" type="date" value="${f&&f.fim>=hj?f.ini:''}"></label><label for="cf-ffim" style="font-size:15px">Último dia<input id="cf-ffim" type="date" value="${f&&f.fim>=hj?f.fim:''}"></label></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn small" data-act="feriassalvar">Salvar férias</button>${st?`<button class="btn small ghost" data-act="feriasfim">${f.ini<=hj?'Encerrar férias agora':'Cancelar férias'}</button>`:''}</div></fieldset>`}
 /* a análise fica guardada (LS aiAnalise), para não sumir quando a área dos pais se atualiza sozinha a cada 45 s */
 function aiAnaliseHTML(){const a=LS.get('aiAnalise',null);if(!a||!a.html)return '';
   return a.html+(a.ts?`<p class="muted" style="font-size:13px;margin:6px 0 0">Gerada em ${new Date(a.ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</p>`:'')}
@@ -978,6 +992,11 @@ const ACT={
   rot2(){rotGravar();startSubjNext(mainSubj().id)},
   rotpend(id){rotGravar();startSubjNext(id)},
   ccabrir(id){const sb=SUBJECTS.find(x=>x.id==='mem'),L=(sb&&sb.lessons)||[],i=L.findIndex(l=>l.id===id);if(i<0)return;S.subject='mem';startLessonObj(L[i],i,sb.nome)},
+  feriassalvar(){const ini=(document.getElementById('cf-fini')||{}).value,fim=(document.getElementById('cf-ffim')||{}).value;
+    if(!ini||!fim||fim<ini){toast('Escolha o primeiro e o último dia das férias.');return}
+    S.config={...S.config,ferias:{ini,fim}};saveConfig();toast('Férias salvas. 🏖️');const y=window.scrollY;renderParent();window.scrollTo(0,y)},
+  feriasfim(){const f=feriasCfg();if(!f)return;const ont=new Date();ont.setDate(ont.getDate()-1);const o=today(ont);
+    S.config={...S.config,ferias:o>=f.ini?{ini:f.ini,fim:o}:null};saveConfig();toast(o>=f.ini?'Férias encerradas. O roteiro volta hoje.':'Férias canceladas.');const y=window.scrollY;renderParent();window.scrollTo(0,y)},
   pendzero(){LS.set('pendZero',today());toast('Pendências zeradas. A contagem recomeça hoje.');const y=window.scrollY;renderParent();window.scrollTo(0,y)},
   rot3(id){rotGravar();const k='rot:'+today(),st=LS.get(k,{});st.escolha=id;LS.set(k,st);startSubjNext(id)},
   saymissao(){speak('Missão da semana: '+missaoAtual().texto)},
@@ -1061,7 +1080,9 @@ async function loadState(){
 /* LIBERAÇÃO SEMANAL DA MEMÓRIA CC: o Pedro pode cadastrar várias semanas de uma vez.
    A 1ª fica aberta; cada semana seguinte abre na segunda-feira depois que ela concluir (1 estrela) a anterior.
    Semanas que ela já começou continuam abertas, e o Pedro pode liberar a próxima na hora pela área dos pais. */
-function proxSegunda(ts){const d=new Date(ts);d.setHours(0,0,0,0);d.setDate(d.getDate()+(((8-d.getDay())%7)||7));return d.getTime()}
+function proxSegunda(ts){const d=new Date(ts);d.setHours(0,0,0,0);d.setDate(d.getDate()+(((8-d.getDay())%7)||7));
+  /* nas férias a Memória CC pausa: se a liberação cairia nas férias, passa para a segunda-feira depois do fim */
+  const t=d.getTime(),ds=today(d),f=feriasCfg();if(f&&ds>=f.ini&&ds<=f.fim)return proxSegunda(dataDe(f.fim).getTime());return t}
 const memChave=r=>(String(r.ciclo||'').trim()||'1')+'|'+(Number(r.semana)||0);
 const memIdDe=k=>{const[c,s]=k.split('|');return `mem-c${c}-s${s}`};
 const memConcluida=k=>{const p=S.progress[memIdDe(k)]||{};return (p.stars||0)>=1?(p.passouEm||p.lastAt||1):null};

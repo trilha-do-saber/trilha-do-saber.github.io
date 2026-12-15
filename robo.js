@@ -147,6 +147,7 @@ function roboSemFraca(a){const op=[],agora=Date.now(),dia=864e5;
   if(tr.length&&dd%2===0)return tr[Math.floor(dd/2)%tr.length];
   return nt[Math.floor(dd/2)%nt.length]}
 function roboMensagem(){const a=roboAnalise();
+  if(typeof emFerias==='function'&&emFerias())return {k:'ferias',txt:comNome('Boas férias@n! 🏖️ Descanse, brinque e leia bastante. Se der vontade, pode estudar o que quiser.')};
   if(!a.total)return {k:'oi',txt:comNome(`Oi@n! Eu sou a ${ROBO_NOME}, a robô da Trilha! 💖 Depois dos exercícios, eu conto o que você está fazendo bem e o que dá para treinar.`)};
   if(a.melhorou){const com=LS.get('roboComemorou',{});if(!com[a.melhorou.sk]){com[a.melhorou.sk]=today();LS.set('roboComemorou',com)}
     return {k:'mel|'+a.melhorou.sk,festa:true,txt:comNome(`Lembra@n que ${roboNome(a.melhorou.sk)} estava difícil? Agora você acertou ${a.melhorou.k} das últimas 6! Você treinou e melhorou! 🎉`)}}
@@ -191,11 +192,11 @@ function lumiCurioDia(){if(typeof LUMI_CURIOSIDADES==='undefined'||!LUMI_CURIOSI
   for(let i=b-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
   for(let i=b;i<n;i++)ord.push(i);
   return L[ord[(((lumiDia()-LUMI_CURIO_DIA0)%n)+n)%n]]}
-/* dias seguidos estudando (sábado e domingo sem estudo não quebram a sequência) */
+/* dias seguidos estudando (sábado, domingo e férias sem estudo não quebram a sequência) */
 function lumiSequencia(){const dias=new Set((S.sessions||[]).filter(x=>x.phaseReached==='done').map(x=>x.date));
   const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const d=new Date();if(!dias.has(ds(d)))d.setDate(d.getDate()-1);let n=0;
-  for(let k=0;k<400;k++){const s=ds(d),fds=d.getDay()===0||d.getDay()===6;if(dias.has(s))n++;else if(!fds)break;d.setDate(d.getDate()-1)}
+  for(let k=0;k<400;k++){const s=ds(d),fds=d.getDay()===0||d.getDay()===6||(typeof emFerias==='function'&&emFerias(s));if(dias.has(s))n++;else if(!fds)break;d.setDate(d.getDate()-1)}
   return n}
 function lumiConteudo(){const m=ROBO_ATUAL,b=(a,arg,t,cls)=>`<button class="btn small ${cls||'ghost'}" data-act="${a}" ${arg?`data-arg="${arg}"`:''}>${t}</button>`;
   const humor=LS.get('lumiHumor:'+today(),null);
