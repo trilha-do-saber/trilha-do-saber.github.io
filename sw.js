@@ -1,8 +1,8 @@
 /* Trilha do Saber · funciona sem internet.
    Ao publicar uma versão nova, troque o número abaixo para o tablet baixar tudo de novo. */
-const VERSAO = 'trilha-v70';
+const VERSAO = 'trilha-v71';
 const FIGURAS = 'trilha-figuras-1';   // troque o número só se as figuras mudarem
-const ARQUIVOS = ['./', 'index.html', 'conteudo.js', 'app.js', 'jogos.js', 'fotos.js', 'robo.js', 'trava.js', 'anos.js', 'escrita.js', 'figuras.js', 'anima.js', 'continuar.js', 'PLANO.md', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'img/fundo.webp', 'img/robo.webp', 'img/ferias.webp', 'versao.json'];
+const ARQUIVOS = ['./', 'index.html', 'conteudo.js', 'app.js', 'jogos.js', 'jogos2.js', 'fotos.js', 'robo.js', 'trava.js', 'anos.js', 'escrita.js', 'figuras.js', 'anima.js', 'continuar.js', 'PLANO.md', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'img/fundo.webp', 'img/robo.webp', 'img/ferias.webp', 'versao.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
