@@ -24,6 +24,7 @@ function escMiniHTML(){const L=escLista();if(!L.length)return '';const a=escAtua
   return `<div class="mini" id="esc-mini"><span class="ic">✍️</span><span style="flex:1"><b>Escrita no caderno</b><small>${sub}</small><small class="muted">${feitas} de ${L.length} aprovadas pelo papai</small></span>${bt}</div>`}
 const _renderMapEsc=renderMap;
 renderMap=function(){_renderMapEsc.apply(this,arguments);if(S.view!=='map')return;
+  if(typeof emFerias==='function'&&emFerias())return;
   const c=app.querySelector('.cards2'),h=escMiniHTML();if(!c||!h)return;c.insertAdjacentHTML('afterbegin',h)};
 
 /* ---- tela da atividade ---- */

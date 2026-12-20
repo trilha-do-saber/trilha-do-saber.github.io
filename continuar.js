@@ -41,6 +41,7 @@ let contNovo=false;
 const _cWarm=startWarmup;startWarmup=function(){const f=contLer();if(f&&f.lessonId==='aquecimento'&&!contNovo){contRestaurar(f);return}contNovo=false;return _cWarm.apply(this,arguments)};
 /* aviso na tela inicial */
 const _cMap=renderMap;renderMap=function(){_cMap.apply(this,arguments);if(S.view!=='map')return;const f=contLer();if(!f)return;
+  if(typeof emFerias==='function'&&emFerias()&&f.lesson&&(f.lesson.subject==='Memória'||f.lesson.cc))return;
   const h=`<div class="card" id="cont-card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px;background:linear-gradient(135deg,#FFF4D6,#FFE9F2)">
     <span style="font-size:40px">⏸️</span><span style="flex:1;min-width:180px"><b style="font-size:19px">Continuar de onde parou</b><br><span>${esc(f.icone)} ${esc(f.titulo)}</span><br><small class="muted">${esc(contOnde(f))}</small></span>
     <span class="row" style="gap:8px;flex-wrap:wrap"><button class="btn okb" data-act="contsegue">▶ Continuar</button><button class="btn small ghost" data-act="contnovo">Começar de novo</button></span></div>`;

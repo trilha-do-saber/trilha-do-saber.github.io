@@ -84,7 +84,7 @@ const aiOn=()=>!!(API.url&&API.aiReady);
 /* ATUALIZAÇÃO AUTOMÁTICA: o app confere se há versão nova e se atualiza sozinho quando ela não está no meio de uma lição
    (ao abrir, ao voltar para a tela inicial ou ao sair da área dos pais). Se a atualização não pegar, tenta de novo sozinha a cada 90 segundos.
    Ao publicar, mude APP_VERSAO, versao.json e VERSAO no sw.js para o mesmo valor. */
-const APP_VERSAO='trilha-v71';
+const APP_VERSAO='trilha-v72';
 let novaVersao=null;
 async function checarVersao(){
   try{const r=await fetch('versao.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
@@ -573,22 +573,24 @@ function renderMap(){
   if(rot&&!rot.fds&&rot.livre&&!LS.get('rotCel:'+today(),false)){LS.set('rotCel:'+today(),true);setTimeout(()=>{confetti();speak('Roteiro completo! Agora é tempo livre.')},300)}
   const goalMs=S.config.goal*60000,tm=todayMs(),pct=Math.min(100,Math.round(tm/goalMs*100));
   const name=S.config.childName?`, ${esc(S.config.childName)}`:'';
+  /* férias: Memória CC, missão, experimentos, Mãos na massa e pendências do CC ficam pausados (só o roteiro de antes conta) */
+  const fer=emFerias();if(fer&&S.subject==='mem')S.subject='mat';
   app.innerHTML=`
   <div class="top"><h1 class="hello">Olá${name}! 👋</h1><div class="spacer"></div>
     <div class="goal card" style="padding:12px 16px"><div class="row" style="justify-content:space-between"><span>Meta de hoje</span><span>${mins(tm)} de ${S.config.goal} min</span></div><div class="bar"><i style="width:${pct}%"></i></div></div></div>
   ${!API.url?'<div class="note" style="margin-bottom:12px">Os dados estão salvos só neste aparelho até a planilha ser conectada na área dos pais.</div>':''}
   ${rotOn?roteiroHTML(rot):''}
-  ${ccAvisoHTML()}
+  ${fer?'':ccAvisoHTML()}
   ${(()=>{const wk=warmupKeys().length,m=missaoAtual(),f=missaoFeita(),lv=livrosLidos();return `<div class="cards2">
     ${wk&&!rotOn?`<button class="mini" data-act="warmup"><span class="ic">🔥</span><span><b>Aquecimento do dia</b><small>${warmupDone()?'✅ Feito hoje! Pode fazer de novo.':'5 questões rápidas de revisão'}</small></span></button>`:''}
-    <div class="mini"><span class="ic">${m.icone}</span><span><b>Missão da semana ${f?'✅':''}</b><small>${esc(m.texto)}</small></span><button class="speak" data-act="saymissao" aria-label="Ouvir a missão">🔊</button></div>
-    ${experAtuais().map(e=>`<div class="mini" style="align-items:flex-start"><span class="ic">🧪</span><span><b>Experimento: ${esc(e.titulo)} ${experFeito(e.id)?'✅':((ccSemanaNova()||{}).k===e.cc?'<span class="badge-novo" style="position:static">NOVO</span>':'')}</b><small><i>${esc(e.pergunta)}</i></small>${e.passos.map((x,i)=>`<small>${i+1}. ${esc(x)}</small>`).join('')}<small>🧺 ${esc(e.materiais.join(', '))}</small><details><summary style="font-weight:800;color:var(--pri);cursor:pointer">Por que acontece?</summary><small>${esc(e.explica)}</small></details></span><button class="speak" data-act="sayexper" data-arg="${e.id}" aria-label="Ouvir o experimento">🔊</button></div>`).join('')}
-    ${(()=>{const p=praticaAtual();if(!p)return '';return `<div class="mini" style="align-items:flex-start"><span class="ic">🖐️</span><span><b>Mãos na massa ${p.feita?'✅':((ccSemanaNova()||{}).k===`${p.ciclo}|${p.semana}`?'<span class="badge-novo" style="position:static">NOVO</span>':'')}</b><small><b>${esc(p.titulo)}</b></small>${p.passos.map((x,i)=>`<small>${i+1}. ${esc(x)}</small>`).join('')}${p.materiais&&p.materiais.length?`<small>🧺 ${esc(p.materiais.join(', '))}</small>`:''}</span><button class="speak" data-act="saymaos" aria-label="Ouvir a atividade">🔊</button></div>`})()}
-    ${ccAtrasadosHTML()}
+    ${fer?'':`<div class="mini"><span class="ic">${m.icone}</span><span><b>Missão da semana ${f?'✅':''}</b><small>${esc(m.texto)}</small></span><button class="speak" data-act="saymissao" aria-label="Ouvir a missão">🔊</button></div>`}
+    ${(fer?[]:experAtuais()).map(e=>`<div class="mini" style="align-items:flex-start"><span class="ic">🧪</span><span><b>Experimento: ${esc(e.titulo)} ${experFeito(e.id)?'✅':((ccSemanaNova()||{}).k===e.cc?'<span class="badge-novo" style="position:static">NOVO</span>':'')}</b><small><i>${esc(e.pergunta)}</i></small>${e.passos.map((x,i)=>`<small>${i+1}. ${esc(x)}</small>`).join('')}<small>🧺 ${esc(e.materiais.join(', '))}</small><details><summary style="font-weight:800;color:var(--pri);cursor:pointer">Por que acontece?</summary><small>${esc(e.explica)}</small></details></span><button class="speak" data-act="sayexper" data-arg="${e.id}" aria-label="Ouvir o experimento">🔊</button></div>`).join('')}
+    ${(()=>{const p=fer?null:praticaAtual();if(!p)return '';return `<div class="mini" style="align-items:flex-start"><span class="ic">🖐️</span><span><b>Mãos na massa ${p.feita?'✅':((ccSemanaNova()||{}).k===`${p.ciclo}|${p.semana}`?'<span class="badge-novo" style="position:static">NOVO</span>':'')}</b><small><b>${esc(p.titulo)}</b></small>${p.passos.map((x,i)=>`<small>${i+1}. ${esc(x)}</small>`).join('')}${p.materiais&&p.materiais.length?`<small>🧺 ${esc(p.materiais.join(', '))}</small>`:''}</span><button class="speak" data-act="saymaos" aria-label="Ouvir a atividade">🔊</button></div>`})()}
+    ${fer?'':ccAtrasadosHTML()}
     ${(()=>{const c=potesCfg();if(!c.ativo)return '';const sd=saldos(),mi=metaInfo();return `<button class="mini" data-act="subj" data-arg="fin"><span class="ic">🐷</span><span><b>Meus potes</b><small>🛍️ ${brl(sd.gastar)} · 🐷 ${brl(sd.guardar)} · 📈 ${brl(sd.investir)}</small>${mi?`<small>🎯 ${esc(c.metaNome)}: ${mi.pct}%</small><span class="bar" style="height:8px"><i style="width:${mi.pct}%"></i></span>`:''}</span></button>`})()}
     <button class="mini" data-act="estante"><span class="ic">📚</span><span><b>Minha estante</b><small>${lv.length} livro${lv.length===1?'':'s'} lido${lv.length===1?'':'s'}${lv.length?' · último: '+esc(leituras()[0].livro):''}</small></span></button></div>`})()}
   ${livre&&typeof jogosHTML==='function'?jogosHTML():''}
-  ${livre?`<div class="subjects">${SUBJECTS.map(s=>`<button class="subj ${s.ready?(s.id===S.subject?'on':''):'soon'} ${s.id==='mem'&&memNovas().length?'novo':''}" data-act="subj" data-arg="${s.id}">${s.id==='mem'&&memNovas().length?'<span class="badge-novo">NOVO!</span>':''}<span class="ic">${s.ic}</span><span>${s.nome}</span><small>${s.ano}</small></button>`).join('')}</div>
+  ${livre?`<div class="subjects">${SUBJECTS.map(s=>`${fer&&s.id==='mem'?`<button class="subj soon" data-act="subj" data-arg="mem"><span class="ic">🏖️</span><span>${s.nome}</span><small>pausada nas férias</small></button>`:`<button class="subj ${s.ready?(s.id===S.subject?'on':''):'soon'} ${s.id==='mem'&&memNovas().length?'novo':''}" data-act="subj" data-arg="${s.id}">${s.id==='mem'&&memNovas().length?'<span class="badge-novo">NOVO!</span>':''}<span class="ic">${s.ic}</span><span>${s.nome}</span><small>${s.ano}</small></button>`}`).join('')}</div>
   <h2 style="font-size:26px;margin-bottom:12px">Trilha de ${curSubj().nome}</h2>
   ${S.subject==='fin'?potesHTML():''}
   <div class="path">${curLessons().map((l,i)=>{const p=S.progress[l.id]||{},ok=unlocked(i);
@@ -973,7 +975,7 @@ async function exportData(){
    AÇÕES
    ========================================================= */
 const ACT={
-  subj(id){const s=SUBJECTS.find(x=>x.id===id);if(s&&s.ready){S.subject=id;try{localStorage.setItem('ts:subject',id)}catch(e){}renderMap()}else if(s&&s.id==='mem'){toast('Peça para o papai colocar as frases da semana na planilha.')}else{toast(s.nome+' chega em breve!');speak(s.nome+' chega em breve!')}},
+  subj(id){const s=SUBJECTS.find(x=>x.id===id);if(id==='mem'&&emFerias()){toast('A Memória CC está de férias também! Ela volta depois das férias. 🏖️');return}if(s&&s.ready){S.subject=id;try{localStorage.setItem('ts:subject',id)}catch(e){}renderMap()}else if(s&&s.id==='mem'){toast('Peça para o papai colocar as frases da semana na planilha.')}else{toast(s.nome+' chega em breve!');speak(s.nome+' chega em breve!')}},
   locked(){toast('Ganhe pelo menos 1 estrela na lição anterior para abrir esta.');speak('Termine a lição anterior para abrir esta.')},
   open(i){startLesson(+i)},
   home(){if(S.view==='lesson'||R)leaveLesson();else renderMap()},
