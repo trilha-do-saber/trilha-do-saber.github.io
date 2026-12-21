@@ -68,6 +68,11 @@ const ROBO_DICAS=[
   [/célula/,'Pense na célula como uma cidade: o núcleo manda, a membrana protege, a mitocôndria dá energia e o vacúolo guarda.'],
   [/sílaba errada/,'Bata palmas em cada sílaba. Tampe com o dedo a sílaba que sai (ou que troca) e leia o que sobrou.'],
   [/material errado|motivo errado/,'Pense no que o objeto precisa: vai molhar, esquentar ou cair? Precisa ser duro ou macio? Escolha o material que aguenta isso.'],
+  [/segunda consoante|consoante do fim|letras da sílaba/,'Fale a palavra bem devagar, esticando os sons: PRRRA-TO, POORR-TA. Escreva todas as letras que você escuta, na ordem.'],
+  [/percebeu o perigo|lugar perigoso/,'Pergunte: isso pode cortar, queimar, dar choque, fazer cair ou engasgar? Se pode, é perigo: fica guardado e longe das crianças.'],
+  [/errada no acidente/,'Num acidente, o primeiro passo é sempre chamar um adulto. Água corrente para queimadura; 192 ambulância, 193 bombeiros, 190 polícia.'],
+  [/preço maior|preço do meio|sem comparar/,'Mais barato é o menor preço. Olhe os números um por um e ache o menor.'],
+  [/regra do grupo/,'Olhe uma coisa de cada vez: primeiro só a cor, depois só a forma, depois só o tamanho.'],
   [/características dos animais/,'Pense no corpo do bicho: tem pelos, penas ou escamas? Onde ele vive? O que come?'],
 ];
 const ROBO_DICA_GERAL='Volte na explicação da lição e ouça de novo. Depois tente contar com as suas palavras.';

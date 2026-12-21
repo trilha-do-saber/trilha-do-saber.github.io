@@ -365,11 +365,11 @@ Object.assign(GEN,{
     hint:`Conte de ${g} em ${g} até chegar em ${m}. Quantos pulos?`,explain:`Contando de ${g} em ${g}: ${Array.from({length:k},(_,i)=>g*(i+1)).join(', ')}. São ${k} semanas.`}},
   precisarQuerer:(()=>{const P=[['🍞','Comida para o almoço'],['💊','Remédio quando está doente'],['🪥','Escova de dentes'],['🧥','Casaco no frio'],['✏️','Lápis para a escola'],['👟','Sapato que serve no pé'],['💧','Água para beber']],
       Q=[['🧸','Um brinquedo novo'],['🍬','Bala na saída da escola'],['🎮','Videogame'],['🃏','Mais figurinhas'],['🍦','Sorvete'],['✨','Tênis que acende luz'],['🎀','Mais um laço de cabelo']];
-    return()=>{const pr=Math.random()<.5,it=pick(pr?P:Q),c=pr?'Precisar':'Querer';
+    const f=()=>{const pr=Math.random()<.5,it=pick(pr?P:Q),c=pr?'Precisar':'Querer';
       return{skill:'Precisar ou querer',text:`${it[1]}: é precisar ou querer?`,visual:`<div class="emo" style="font-size:72px">${it[0]}</div>`,desc:it[1],optClass:'txt',
       options:['Precisar','Querer'].map(v=>({v,label:v==='Precisar'?'✅ Precisar':'💭 Querer',ok:v===c,type:v===c?null:'confundiu precisar com querer'})),
       hint:'Precisar é o que faz falta para viver bem e com saúde. Querer é o que seria legal ter, mas dá para esperar.',
-      explain:pr?`${it[1]} é precisar: faz falta para a saúde e o dia a dia.`:`${it[1]} é querer: é legal, mas dá para viver sem e esperar.`}}})(),
+      explain:pr?`${it[1]} é precisar: faz falta para a saúde e o dia a dia.`:`${it[1]} é querer: é legal, mas dá para viver sem e esperar.`}};f.P=P;f.Q=Q;return f})(),   /* f.P e f.Q: listas ampliáveis nos lotes */
 });
 const FIN_LESSONS=[
   {id:'dinheiro',titulo:'Moedas e cédulas',icone:'🪙',bncc:'EF02MA20',
@@ -3191,6 +3191,229 @@ LUMI_CURIOSIDADES.push(
   'O tucano usa o bico enorme para pegar frutas e também para se refrescar no calor.',
 );
 LUMI_ADIVINHAS.push(['O que é, o que é? Tem muitas cabeças, mas não sabe pensar.','A caixa de fósforos!'],['O que é, o que é? É surdo e mudo, mas conta tudo.','O livro!']);
+/* ================= LOTE 21 · 20/12/2026 · sílabas mais difíceis, acidentes em casa, comparar preços, classificar por cor/forma/tamanho, bancos ampliados ================= */
+/* ---- Português: sílabas mais difíceis, como PRA-TO, POR-TA e BLU-SA (EF02LP04) ---- */
+/* [figura, começo, sílaba certa, fim, sem a 2ª consoante, letras invertidas] */
+const SIL_CCV=[['🍽️','','PRA','TO','PA','PAR'],['💪','','BRA','ÇO','BA','BAR'],['🌱','','GRA','MA','GA','GAR'],['🌾','','TRI','GO','TI','TIR'],['🏹','','FLE','CHA','FE','FEL'],
+  ['👚','','BLU','SA','BU','BUL'],['🪧','','PLA','CA','PA','PAL'],['📎','','CLI','PE','CI','CIL'],['🌍','','GLO','BO','GO','GOL'],['🍓','','FRU','TA','FU','FUR'],
+  ['🐉','','DRA','GÃO','DA','DAR'],['⚫','','PRE','TO','PE','PER'],['📖','LI','VRO','','VO','VOR'],['🦓','ZE','BRA','','BA','BAR'],['🐍','CO','BRA','','BA','BAR'],['🧒','','CRI','ANÇA','CI','CIR']];
+/* [figura, sílaba certa, fim, sem a consoante do fim, letras invertidas] */
+const SIL_CVC=[['🚪','POR','TA','PO','PRO'],['✉️','CAR','TA','CA','CRA'],['🦵','PER','NA','PE','PRE'],['🍴','GAR','FO','GA','GRA'],['🎪','CIR','CO','CI','CRI'],
+  ['⛵','BAR','CO','BA','BRA'],['🐢','TAR','TARUGA','TA','TRA'],['💂','SOL','DADO','SO','SLO'],['👖','CAL','ÇA','CA','CLA'],['🐜','FOR','MIGA','FO','FRO'],
+  ['🪢','COR','DA','CO','CRO'],['🥧','TOR','TA','TO','TRO'],['🐷','POR','CO','PO','PRO'],['🦋','BOR','BOLETA','BO','BRO']];
+/* [figura, certa, sem uma consoante, letras invertidas, sílaba difícil] */
+const SIL_ESCR=[['🚲','BICICLETA','BICILETA','BICICELTA','CLE'],['🪐','PLANETA','PANETA','PALNETA','PLA'],['⭐','ESTRELA','ESTELA','ESTERLA','TRE'],['🎁','PRESENTE','PESENTE','PERSENTE','PRE'],
+  ['🐐','CABRA','CABA','CABAR','BRA'],['🐯','TIGRE','TIGE','TIGER','GRE'],['🪨','PEDRA','PEDA','PEDAR','DRA'],['🦗','GRILO','GILO','GIRLO','GRI'],['🏆','TROFÉU','TOFÉU','TORFÉU','TRO'],
+  ['🌸','FLOR','FOR','FOLR','FLOR'],['🪴','PLANTA','PANTA','PALNTA','PLAN'],['🍦','SORVETE','SOVETE','SROVETE','SOR'],['🦇','MORCEGO','MOCEGO','MROCEGO','MOR'],['🤸','BRINCAR','BINCAR','BIRNCAR','BRIN']];
+const silVisual=(e,pre,pos)=>`<div class="emo" style="font-size:64px">${e}</div><div class="big" style="font-size:42px;letter-spacing:3px">${pre}<span style="color:var(--pri);border-bottom:4px solid var(--pri);padding:0 8px">?</span>${pos}</div>`;
+Object.assign(GEN,{
+  silCCV(){const [e,pre,t,pos,w1,w2]=pick(SIL_CCV),pal=pre+t+pos;
+    return{skill:'Sílabas com duas consoantes',text:'Qual sílaba completa a palavra?',speak:`Qual sílaba completa a palavra ${pal.toLowerCase()}?`,visual:silVisual(e,pre,pos),desc:'ccv '+pal,optClass:'txt',
+      options:shuffle([{v:t,label:t,ok:true,type:null},{v:w1,label:w1,ok:false,type:'esqueceu a segunda consoante'},{v:w2,label:w2,ok:false,type:'inverteu as letras da sílaba'}]),
+      hint:'Fale a palavra bem devagar, esticando cada som. Quantos sons você escuta antes da vogal?',
+      explain:`Escreve-se ${pal}. Na sílaba ${t} tem duas consoantes juntinhas, ${t[0]} e ${t[1]}, e depois a vogal.`,respFala:pal.toLowerCase()}},
+  silCVC(){const [e,t,pos,w1,w2]=pick(SIL_CVC),pal=t+pos;
+    return{skill:'Sílabas com consoante no fim',text:'Qual sílaba completa a palavra?',speak:`Qual sílaba completa a palavra ${pal.toLowerCase()}?`,visual:silVisual(e,'',pos),desc:'cvc '+pal,optClass:'txt',
+      options:shuffle([{v:t,label:t,ok:true,type:null},{v:w1,label:w1,ok:false,type:'esqueceu a consoante do fim da sílaba'},{v:w2,label:w2,ok:false,type:'inverteu as letras da sílaba'}]),
+      hint:'Fale devagar a primeira sílaba. Ela termina com a vogal ou tem mais um som depois?',
+      explain:`Escreve-se ${pal}. A sílaba ${t} termina com ${t[t.length-1]}: primeiro vem ${t.slice(0,2)}, depois o ${t[t.length-1]}.`,respFala:pal.toLowerCase()}},
+  silEscrita(){const [e,c,w1,w2,s]=pick(SIL_ESCR);
+    return{skill:'Escrever sílabas difíceis',text:'Qual palavra está escrita certa?',speak:`Qual palavra está escrita certa? ${c.toLowerCase()}.`,visual:`<div class="emo" style="font-size:72px">${e}</div>`,desc:'escrita '+c,optClass:'txt',
+      options:shuffle([{v:c,label:c,ok:true,type:null},{v:w1,label:w1,ok:false,type:'esqueceu a segunda consoante'},{v:w2,label:w2,ok:false,type:'inverteu as letras da sílaba'}]),
+      hint:'Leia cada opção em voz alta, bem devagar. Qual soa igual à palavra?',
+      explain:`O certo é ${c}. Repare na parte ${s}: todas as letras aparecem, na ordem em que a gente fala.`,respFala:c.toLowerCase()}},
+});
+POR_LESSONS.push(
+  {id:'silabas-dificeis',titulo:'Sílabas mais difíceis: prato, porta, blusa',icone:'🔠',bncc:'EF02LP04',
+   slides:[{t:'Muitas sílabas têm uma consoante e uma vogal, como PA e TO. Mas algumas têm duas consoantes juntinhas antes da vogal: PRA de PRATO, BLU de BLUSA.',v:'<div class="big" style="font-size:34px"><b style="color:var(--pri)">PRA</b>·TO &nbsp; <b style="color:var(--pri)">BLU</b>·SA</div><div class="emo" style="font-size:44px">🍽️ 👚</div>'},
+    {t:'Outras sílabas têm uma consoante no fim, depois da vogal: POR de PORTA, SOL de SOLDADO.',v:'<div class="big" style="font-size:34px"><b style="color:var(--pri)">POR</b>·TA &nbsp; <b style="color:var(--pri)">SOL</b>·DADO</div><div class="emo" style="font-size:44px">🚪 💂</div>'},
+    {t:'O truque: fale bem devagar, esticando os sons. PRRRA tem o R logo depois do P. POORR tem o R no fim. Escreva as letras na ordem em que você escuta!',v:'<div class="big" style="font-size:30px">P + R + A = PRA<br>P + O + R = POR</div>'}],
+   practice:['silCCV','silCVC','silEscrita','silCCV','silCVC','silEscrita'],quiz:['silCVC','silCCV','silEscrita','silCCV','silCVC']});
+
+/* ---- Ciências: acidentes em casa, como prevenir (EF02CI03) ---- */
+Object.assign(GEN,{
+  acidPrevenir:bk('Prevenir acidentes','não percebeu o perigo',[
+    ['O cabo da panela no fogão deve ficar...','Virado para dentro do fogão',['Virado para fora, onde alguém pode bater','Pendurado para a criança alcançar'],'🍳','Com o cabo para dentro, ninguém esbarra e a panela quente não cai.'],
+    ['Seus brinquedos ficaram espalhados no meio da escada. O que fazer?','Guardar, para ninguém tropeçar',['Deixar lá, que alguém guarda','Colocar mais brinquedos'],'🧸','Brinquedo no chão ou na escada faz a gente tropeçar e cair.'],
+    ['Por que não corremos dentro de casa de meia, no chão liso?','Porque a meia escorrega e podemos cair',['Porque a meia fica triste','Porque o chão fica mais quente'],'🧦','Meia no chão liso escorrega muito. Ande devagar ou use chinelo.'],
+    ['Um saco plástico grande é perigoso para brincar porque...','Pode tampar o nariz e a boca e sufocar',['É muito pesado','Faz cócegas'],'🛍️','Nunca coloque saco plástico na cabeça: ele impede de respirar.'],
+    ['Por que a criança não deve colocar moedinhas e botões na boca?','Porque pode engasgar',['Porque são gostosos','Porque crescem na barriga'],'🪙','Objetos pequenos podem entalar na garganta. Boca é só para comida.'],
+    ['A tomada sem uso perto do chão fica mais segura com...','Um protetor de tomada',['Um garfo enfiado','Um pedaço de papel molhado'],'🔌','O protetor tampa os buracos da tomada e evita choque.'],
+    ['Os remédios e produtos de limpeza devem ficar...','Guardados no alto ou trancados',['No chão, junto dos brinquedos','Dentro da geladeira com o suco'],'🧴','Longe do alcance das crianças, ninguém toma ou bebe por engano.'],
+    ['Para pegar um livro na prateleira alta, o certo é...','Pedir ajuda a um adulto',['Subir numa pilha de cadeiras','Escalar a prateleira'],'📚','Subir em coisas que balançam pode fazer a gente cair. Peça ajuda!'],
+    ['Ao andar de bicicleta ou patinete, usamos...','Capacete',['Chapéu de festa','Óculos de natação'],'🚲','O capacete protege a cabeça se a gente cair.'],
+    ['Por que a criança não fica sozinha perto de balde ou piscina com água?','Porque pode cair e se afogar',['Porque a água fica brava','Porque a água esfria'],'🪣','Mesmo pouca água é perigosa para crianças pequenas. Sempre com um adulto olhando.'],
+    ['O fio do carregador ficou atravessado no caminho. O que pode acontecer?','Alguém pode tropeçar',['O fio vira cobra','Nada, fio não faz mal'],'🔋','Fios no caminho fazem tropeçar. Deixe-os encostados na parede.'],
+    ['Por que não brincamos com bola dentro da cozinha?','Porque tem coisas quentes e que quebram',['Porque a bola não gosta de cozinha','Porque a bola some'],'⚽','Na cozinha tem fogão, panelas e copos. Bola é lá fora!'],
+    ['Antes de atravessar a garagem de casa, a criança deve...','Ver se não tem carro manobrando',['Sair correndo sem olhar','Fechar os olhos'],'🚗','O motorista pode não ver uma criança pequena atrás do carro.'],
+    ['Por que fechamos o portão e o portãozinho da escada para o irmão bebê?','Para ele não cair nem sair para a rua',['Para ele ficar bravo','Para o portão não enferrujar'],'👶','Bebês ainda não percebem o perigo. Os adultos protegem com portõezinhos.']]),
+  acidSocorro:bk('Se acontecer um acidente','fez a coisa errada no acidente',[
+    ['Você queimou um pouquinho o dedo. O que fazer primeiro?','Colocar o dedo na água corrente e avisar um adulto',['Passar manteiga','Passar pasta de dente'],'💧','Água corrente fresca alivia a queimadura. Manteiga e pasta de dente não ajudam.'],
+    ['Você cortou o dedo de leve. O que fazer?','Avisar um adulto, lavar e colocar um curativo',['Esconder e não contar','Colocar terra em cima'],'🩹','Lavar tira a sujeira, e o curativo protege enquanto sara.'],
+    ['Qual é o número para chamar a ambulância, o SAMU?','192',['190','193'],'🚑','O SAMU atende no 192. Os bombeiros, no 193, e a polícia, no 190.'],
+    ['Qual é o número dos bombeiros?','193',['192','190'],'🚒','Os bombeiros atendem no 193.'],
+    ['Qual é o número da polícia?','190',['192','193'],'🚓','A polícia atende no 190.'],
+    ['Alguém levou um choque e ainda está encostado no fio. O que a criança faz?','Não encosta na pessoa e chama um adulto correndo',['Puxa a pessoa com a mão','Joga água no fio'],'⚡','Quem encosta pode levar choque também. Chame um adulto, que desliga a energia.'],
+    ['Você viu fumaça saindo do quarto. O que fazer?','Sair de perto e avisar um adulto',['Ir lá ver de perto','Se esconder debaixo da cama'],'💨','Fumaça pode ser fogo. Saia e avise um adulto para chamar os bombeiros.'],
+    ['Você bateu a cabeça com força. O que fazer?','Contar para um adulto',['Não contar para ninguém','Voltar a pular na hora'],'🤕','Batida forte na cabeça precisa que um adulto veja.'],
+    ['Seu irmãozinho colocou um produto de limpeza na boca. O que fazer?','Chamar um adulto na hora',['Dar mais um pouco para ele','Esperar para ver'],'☎️','O adulto sabe a quem ligar e o que fazer. Avise rápido!'],
+    ['Para ligar pedindo ajuda, é importante saber...','O endereço de casa',['O nome do desenho preferido','A cor do sofá'],'🏠','Com o endereço, a ajuda sabe onde chegar.'],
+    ['O joelho ralou e saiu um pouco de sangue. Primeiro...','Lavar com água e sabão',['Passar areia','Lamber o machucado'],'🦵','Água e sabão tiram a sujeira e ajudam a não infeccionar.'],
+    ['Por que não ligamos para o 192 de brincadeira?','Porque alguém de verdade pode precisar da ambulância',['Porque a ligação é muito cara','Porque o telefone quebra'],'📞','Os números de emergência são para ajudar quem está em perigo.']]),
+  acidOnde:bk('Lugar seguro','guardou no lugar perigoso',[
+    ['Onde é mais seguro deixar a faca depois de usar?','Na gaveta, com a ponta para baixo ou guardada',['Na beira da mesa','No sofá'],'🔪','Guardada, ninguém se corta sem querer.'],
+    ['Onde guardar a água sanitária?','Num armário alto ou trancado',['Numa garrafa de refrigerante','No chão do quarto'],'🧴','Nunca coloque produto de limpeza em garrafa de bebida: alguém pode beber.'],
+    ['Onde deve ficar o copo de vidro com suco?','No meio da mesa',['Na beiradinha da mesa','No chão do corredor'],'🥛','No meio da mesa, o copo não cai tão fácil.'],
+    ['Onde é melhor colocar a panela quente que saiu do fogo?','Em cima de um descanso de panela, longe das crianças',['No chão da sala','Na cadeira'],'🍲','A panela quente queima. Ela fica num lugar alto e firme.'],
+    ['Onde guardar os fósforos?','Num lugar alto, longe das crianças',['Na caixa de brinquedos','Na mochila da escola'],'🔥','Fósforo é coisa de adulto e fica longe das crianças.'],
+    ['Os remédios ficam mais seguros...','Na caixa de remédios, no alto',['Na mesinha de cabeceira da criança','No meio dos doces'],'💊','No alto, a criança não pega por engano.'],
+    ['Onde estender o fio do ferro de passar?','Longe do caminho, sem ficar pendurado',['Atravessado na porta','Pendurado onde a criança puxa'],'👕','Se alguém puxa o fio, o ferro quente pode cair.'],
+    ['Onde deixar a tesoura de ponta depois de cortar?','No estojo ou na gaveta',['No chão da sala','Na cama'],'✂️','Guardada, a tesoura não machuca ninguém.'],
+    ['Onde é seguro brincar de pular?','No chão, num lugar livre',['Na beirada da janela','Em cima da mesa de vidro'],'🤸','Longe de janelas e vidros, a brincadeira fica segura.'],
+    ['Os sacos plásticos devem ficar...','Guardados, longe dos bebês',['No berço do bebê','Na cabeça, como chapéu'],'🛍️','Saco plástico pode sufocar. Fica longe dos pequenos.'],
+    ['A escada de pintar paredes, depois de usada, fica...','Fechada e guardada',['Aberta para as crianças subirem','No meio do corredor'],'🪜','Escada aberta convida a subir e pode cair.'],
+    ['Onde ficam as pilhas pequenas, redondinhas, do controle?','Guardadas longe das crianças',['Soltas no tapete','Na boca, para não perder'],'🔋','Pilhas pequenas são perigosas se forem engolidas.']]),
+});
+CIE_LESSONS.push(
+  {id:'acidentes-casa',titulo:'Acidentes em casa: como prevenir',icone:'🦺',bncc:'EF02CI03',
+   slides:[{t:'A maioria dos acidentes em casa pode ser evitada! Brinquedo guardado não faz tropeçar, e o cabo da panela virado para dentro não deixa ninguém esbarrar.',v:'<div class="emo" style="font-size:52px">🧸📦 · 🍳↩️</div>'},
+    {t:'Coisas perigosas ficam guardadas no alto ou trancadas: remédios, produtos de limpeza, fósforos, facas e sacos plásticos.',v:'<div class="emo" style="font-size:48px">💊 🧴 🔥 🔪 🛍️ ⬆️🔒</div>'},
+    {t:'Se acontecer um acidente, chame um adulto. Números de ajuda: 192 é a ambulância, 193 os bombeiros e 190 a polícia. Nunca ligue de brincadeira!',v:'<div class="big" style="font-size:28px;line-height:1.7">🚑 192 · 🚒 193 · 🚓 190</div>'}],
+   practice:['acidPrevenir','acidOnde','acidSocorro','acidPrevenir','acidOnde','acidSocorro'],quiz:['acidSocorro','acidPrevenir','acidOnde','segCasa','acidSocorro']});
+
+/* ---- Dinheiro: comparar preços e escolher ---- */
+const LOJAS3=[['🔴','Loja Vermelha'],['🔵','Loja Azul'],['🟢','Loja Verde']];
+Object.assign(GEN,{
+  precoBarato(){const L=LIM[nv('Mais barato')],it=pick(ITENS_LOJA);let p;do{p=[rnd(2,L),rnd(2,L),rnd(2,L)]}while(new Set(p).size<3);
+    const ord=[...p].sort((a,b)=>a-b),i=p.indexOf(ord[0]);
+    return{skill:'Mais barato',text:`${cap1(it[1])}: o mesmo produto em três lojas. Onde está mais barato?`,speak:`${cap1(it[1])} em três lojas. Onde está mais barato?`,
+      visual:`<div class="emo" style="font-size:52px">${it[0]}</div><div class="big" style="font-size:24px;line-height:1.7">${LOJAS3.map((l,k)=>`${l[0]} R$ ${p[k]}`).join('<br>')}</div>`,
+      desc:`barato ${it[1]} ${p.join('-')}`,optClass:'sent',
+      options:LOJAS3.map((l,k)=>({v:k,label:`${l[0]} ${l[1]}`,ok:k===i,type:k===i?null:(p[k]===ord[2]?'escolheu o preço maior':'escolheu o preço do meio')})),
+      hint:'Mais barato é o menor preço. Compare os números um por um.',explain:`Os preços são ${p.join(', ')} reais. O menor é ${ord[0]}: na ${LOJAS3[i][1]} está mais barato.`}},
+  precoEconomia:comoNum(()=>{const L=LIM[nv('Economizar')],a=rnd(4,L),b=rnd(2,a-1),r=a-b,it=pick(ITENS_LOJA);
+    return{skill:'Economizar',text:`${cap1(it[1])} custa R$ ${a} numa loja e R$ ${b} em outra. Quanto você economiza comprando na mais barata?`,speak:`${it[1]} custa ${a} reais numa loja e ${b} reais em outra. Quanto você economiza comprando na mais barata?`,
+      visual:`<div class="emo" style="font-size:52px">${it[0]}</div><div class="big" style="font-size:26px">R$ ${a} &nbsp;×&nbsp; R$ ${b}</div>`,desc:`economia ${a} − ${b}`,
+      options:opts(r,[{v:a+b,type:'somou em vez de subtrair'},{v:b,type:'respondeu o preço'},{v:r+1,type:'errou a conta'}]),
+      hint:'Economizar é a diferença: o preço maior menos o preço menor.',explain:`${a} menos ${b} dá ${r}. Comprando na loja mais barata, sobram R$ ${r} no bolso.`}}),
+  precoEscolher:bk('Escolher bem','escolheu sem comparar',[
+    ['Antes de comprar um brinquedo, o que é bom fazer?','Ver o preço em mais de uma loja',['Comprar no primeiro lugar sem olhar','Pagar o dobro'],'🔍','Pesquisar preço ajuda a pagar menos pela mesma coisa.'],
+    ['Dois sucos iguais: um custa R$ 5 e o outro R$ 3. Qual é a melhor escolha?','O de R$ 3',['O de R$ 5','Os dois juntos'],'🧃','Se são iguais, o mais barato deixa mais dinheiro para depois.'],
+    ['Para comparar preços de verdade, os produtos precisam ser...','Iguais ou do mesmo tamanho',['De cores diferentes','De tamanhos bem diferentes'],'⚖️','Só dá para comparar direito coisas iguais, ou do mesmo tamanho.'],
+    ['Uma caixa com 6 lápis custa R$ 6. Uma com 12 lápis iguais custa R$ 6 também. Qual vale mais a pena?','A de 12 lápis',['A de 6 lápis','Tanto faz'],'✏️','Pelo mesmo preço, a caixa de 12 lápis traz o dobro.'],
+    ['O que quer dizer "promoção"?','Um preço mais baixo por um tempo',['Um preço mais alto','Uma loja fechada'],'🏷️','Na promoção, a loja abaixa o preço por alguns dias.'],
+    ['Um brinquedo está em promoção, mas você não precisa nem quer ele. O melhor é...','Não comprar',['Comprar só porque está barato','Comprar dois'],'🤔','Barato não quer dizer necessário. Guarde o dinheiro para o que importa.'],
+    ['Onde ver o preço de um produto no mercado?','Na etiqueta ou na prateleira',['No céu','Na sola do sapato'],'🏪','O preço fica na etiqueta do produto ou na plaquinha da prateleira.'],
+    ['Um tênis barato que estraga em uma semana é uma boa compra?','Não, porque vai precisar comprar outro logo',['Sim, porque é barato','Sim, porque é colorido'],'👟','Às vezes o mais barato sai caro: vale olhar se a coisa é boa e dura.'],
+    ['Na feira, no fim do dia, as frutas muitas vezes ficam...','Mais baratas',['Mais caras','De graça para sempre'],'🍎','No fim da feira, os feirantes costumam baixar o preço para vender tudo.'],
+    ['Você tem R$ 10. A bola custa R$ 8 numa loja e R$ 12 na outra. Onde você consegue comprar?','Na loja de R$ 8',['Na loja de R$ 12','Em nenhuma'],'⚽','Com R$ 10, só dá para comprar na loja em que a bola custa R$ 8.'],
+    ['Comparar preços serve para...','Pagar menos e sobrar dinheiro',['Gastar mais rápido','Perder tempo à toa'],'💰','O que sobra pode ir para o pote Guardar!'],
+    ['Um caderno custa R$ 7 na papelaria e R$ 9 no mercado. Onde ele é mais caro?','No mercado',['Na papelaria','Custa igual'],'📒','9 é maior que 7: no mercado o caderno é mais caro.']]),
+});
+FIN_LESSONS.push(
+  {id:'comparar-precos',titulo:'Comparar preços e escolher',icone:'🏷️',bncc:'EF02MA20',
+   slides:[{t:'A mesma coisa pode ter preços diferentes em lojas diferentes. Comparar é olhar os preços antes de comprar.',v:'<div class="emo" style="font-size:52px">🧸</div><div class="big" style="font-size:26px;line-height:1.6">🔴 R$ 15 · 🔵 R$ 12 · 🟢 R$ 18</div>'},
+    {t:'O mais barato é o menor preço. Aqui, R$ 12. E quanto economizamos em vez de pagar R$ 15? 15 menos 12: R$ 3!',v:'<div class="big" style="font-size:30px">15 − 12 = 3</div><div class="emo" style="font-size:44px">🐷 +3</div>'},
+    {t:'Mas atenção: compare coisas iguais, veja se é boa e dura, e pense se você precisa mesmo. Barato não é motivo para comprar!',v:'<div class="emo" style="font-size:48px">⚖️ 👀 🤔</div>'}],
+   practice:['precoBarato','precoEconomia','precoEscolher','precoBarato','precoEconomia','precoEscolher'],quiz:['precoEconomia','precoBarato','precoEscolher','precoEconomia','precoBarato']});
+
+/* ---- Lógica: classificar por cor, forma e tamanho ---- */
+const CL_CORES=[['vermelho','🔴','🟥','❤️'],['laranja','🟠','🟧','🧡'],['amarelo','🟡','🟨','💛'],['verde','🟢','🟩','💚'],['azul','🔵','🟦','💙'],['roxo','🟣','🟪','💜']];
+const CL_FORMAS=['círculo','quadrado','coração'];
+const clFig=(c,f,g)=>`<span style="font-size:${g?64:34}px;display:inline-block;vertical-align:middle;margin:0 6px">${CL_CORES[c][f+1]}</span>`;
+const clLinha=(its,num)=>`<div style="display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:6px">${its.map((x,k)=>`<div style="text-align:center">${clFig(...x)}${num?`<div style="font-weight:800;font-size:18px">${k+1}</div>`:''}</div>`).join('')}</div>`;
+const outro=(n,ex)=>{let v;do{v=rnd(0,n-1)}while(v===ex);return v};
+Object.assign(GEN,{
+  classDiferente(){const at=pick(['cor','forma','tamanho']),pos=rnd(0,3),its=[];
+    const bc=rnd(0,5),bf=rnd(0,2),bg=Math.random()<.5;
+    for(let k=0;k<4;k++){const odd=k===pos;
+      if(at==='cor')its.push([odd?outro(6,bc):bc,rnd(0,2),Math.random()<.5]);
+      else if(at==='forma')its.push([rnd(0,5),odd?outro(3,bf):bf,Math.random()<.5]);
+      else its.push([rnd(0,5),rnd(0,2),odd?!bg:bg])}
+    const nome={cor:'a COR',forma:'a FORMA',tamanho:'o TAMANHO'}[at],o=its[pos];
+    const exp=at==='cor'?`Três são de cor ${CL_CORES[bc][0]}. O número ${pos+1} é ${CL_CORES[o[0]][0]}.`:at==='forma'?`Três têm a forma de ${CL_FORMAS[bf]}. O número ${pos+1} é um ${CL_FORMAS[o[1]]}.`:`Três são ${bg?'grandes':'pequenos'}. O número ${pos+1} é ${o[2]?'grande':'pequeno'}.`;
+    return{skill:'Classificar',text:`Qual tem ${nome} diferente dos outros?`,visual:clLinha(its,true),desc:`dif ${at} ${its.map(x=>x.join('')).join(' ')}`,optClass:'txt',
+      options:[0,1,2,3].map(k=>({v:k,label:String(k+1),ok:k===pos,type:k===pos?null:'não viu a regra do grupo'})),
+      hint:`Olhe só ${nome.toLowerCase()} de cada figura. Esqueça o resto!`,explain:exp}},
+  classRegra(){const r=pick(['cor','forma','tamanho']),c=rnd(0,5),f=rnd(0,2),fs=shuffle([0,1,2]),cs=shuffle([0,1,2,3,4,5]).slice(0,3),g=Math.random()<.5,gs=shuffle(Math.random()<.5?[true,true,false]:[true,false,false]);
+    const its=r==='cor'?fs.map((x,k)=>[c,x,gs[k]]):r==='forma'?cs.map((x,k)=>[x,f,gs[k]]):cs.map((x,k)=>[x,fs[k],g]);
+    const cert={cor:'A mesma cor',forma:'A mesma forma',tamanho:'O mesmo tamanho'}[r];
+    const exp=r==='cor'?`Todas são de cor ${CL_CORES[c][0]}, mas as formas e os tamanhos mudam.`:r==='forma'?`Todas têm a forma de ${CL_FORMAS[f]}, mas as cores e os tamanhos mudam.`:`Todas são ${g?'grandes':'pequenas'}, mas as cores e as formas mudam.`;
+    return{skill:'Regra do grupo',text:'O que estas figuras têm em comum?',visual:clLinha(its,false),desc:`regra ${r} ${its.map(x=>x.join('')).join(' ')}`,optClass:'sent',
+      options:shuffle(['A mesma cor','A mesma forma','O mesmo tamanho'].map(v=>({v,label:v,ok:v===cert,type:v===cert?null:'não viu a regra do grupo'}))),
+      hint:'Pergunte uma coisa de cada vez: as cores são iguais? As formas? Os tamanhos?',explain:exp}},
+  classGrupo:bk('Separar em grupos','não viu a regra do grupo',[
+    ['Qual destes NÃO é uma fruta?','🚗 Carro',['🍎 Maçã','🍌 Banana'],'🧺','Maçã e banana são frutas. Carro é um meio de transporte.'],
+    ['Qual destes NÃO é um animal que voa?','🐄 Vaca',['🦅 Águia','🐝 Abelha'],'🪽','Águia e abelha voam. A vaca anda no pasto.'],
+    ['Qual destes NÃO é uma roupa?','🥄 Colher',['👕 Camiseta','🧦 Meia'],'👗','Camiseta e meia vestimos. Colher é de comer.'],
+    ['Qual destes NÃO vive na água?','🦒 Girafa',['🐟 Peixe','🐙 Polvo'],'🌊','Peixe e polvo vivem na água. A girafa vive na savana.'],
+    ['Qual destes NÃO é um meio de transporte?','🍕 Pizza',['🚌 Ônibus','🚲 Bicicleta'],'🛣️','Ônibus e bicicleta levam pessoas. Pizza é comida!'],
+    ['Qual destes NÃO é material da escola?','🛁 Banheira',['✏️ Lápis','📏 Régua'],'🎒','Lápis e régua vão na mochila. Banheira fica no banheiro.'],
+    ['Qual destes NÃO é um instrumento musical?','🧹 Vassoura',['🥁 Tambor','🎸 Violão'],'🎵','Tambor e violão fazem música. A vassoura varre.'],
+    ['Qual destes NÃO é redondo?','📏 Régua',['⚽ Bola','🍊 Laranja'],'⚪','Bola e laranja são redondas. A régua é comprida e reta.'],
+    ['Qual destes NÃO é gelado?','☕ Café quentinho',['🍦 Sorvete','🧊 Gelo'],'❄️','Sorvete e gelo são gelados. O café quentinho é quente.'],
+    ['Qual destes NÃO tem rodas?','🪑 Cadeira comum',['🚗 Carro','🛹 Skate'],'🛞','Carro e skate têm rodas. A cadeira comum tem pés.'],
+    ['Qual destes NÃO é um legume ou verdura?','🍬 Bala',['🥕 Cenoura','🥬 Alface'],'🥗','Cenoura e alface vêm da horta. Bala é doce de fábrica.'],
+    ['Qual destes NÃO tem penas?','🐶 Cachorro',['🐔 Galinha','🦜 Papagaio'],'🪶','Galinha e papagaio são aves e têm penas. O cachorro tem pelos.'],
+    ['Qual destes NÃO serve para escrever?','🍴 Garfo',['🖊️ Caneta','🖍️ Giz de cera'],'📝','Caneta e giz de cera escrevem. O garfo é para comer.'],
+    ['Qual destes NÃO é usado na chuva?','🕶️ Óculos de sol',['☂️ Guarda-chuva','🥾 Bota de borracha'],'🌧️','Guarda-chuva e bota protegem da chuva. Óculos de sol são para dias de sol.']]),
+});
+LOG_LESSONS.push(
+  {id:'classificar',titulo:'Classificar por cor, forma e tamanho',icone:'🔷',bncc:'EF02MA10',
+   slides:[{t:'Classificar é juntar as coisas que se parecem. Podemos juntar pela cor: todos os vermelhos juntos!',v:clLinha([[0,0,true],[0,1,false],[0,2,true]],false)},
+    {t:'Também podemos juntar pela forma, como todos os corações, mesmo de cores diferentes. Ou pelo tamanho: os grandes de um lado, os pequenos do outro.',v:clLinha([[4,2,true],[3,2,false],[2,2,true]],false)+clLinha([[1,0,true],[5,1,true],[3,0,true]],false)},
+    {t:'O truque: olhe uma coisa de cada vez. Primeiro só a cor. Depois só a forma. Depois só o tamanho.',v:'<div class="emo" style="font-size:48px">🎨 → 🔷 → 📏</div>'}],
+   practice:['classDiferente','classRegra','classGrupo','classDiferente','classRegra','classGrupo'],quiz:['classRegra','classDiferente','classGrupo','classDiferente','classRegra']});
+
+/* ---- Bancos ampliados (ela já viu metade ou mais das perguntas) ---- */
+L_SSS.push(['a','ss','ustar','😨','assustar'],['pa','ss','ear','🚶','passear'],['ma','ss','agem','💆','massagem'],['o','ss','inho','🦴','ossinho'],['a','ss','oprar','💨','assoprar'],['pa','ss','agem','🎫','passagem'],['so','ss','egado','😌','sossegado'],
+  ['ro','s','eira','🌹','roseira'],['ca','s','amento','💒','casamento'],['pre','s','ilha','🎀','presilha'],['ca','s','ulo','🐛','casulo'],['me','s','inha','🪑','mesinha'],['vi','s','ita','🙋','visita'],['mu','s','eu','🏛️','museu'],['ga','s','olina','⛽','gasolina'],['lou','s','a','🧑‍🏫','lousa']);
+FRASES_PONT.push(['Você viu o meu gato','?'],['Por que o céu é azul','?'],['Quando vamos viajar','?'],['Onde mora a sua avó','?'],
+  ['Que dia lindo','!'],['Ai, que dor','!'],['Uau, que castelo enorme','!'],['Que delícia de pipoca','!'],
+  ['A vaca dá leite','.'],['Eu escovo os dentes depois do almoço','.'],['O cachorro late no quintal','.'],['Minha mãe faz bolo de cenoura','.']);
+PLURAL.push(['papel','papéis','papels','m'],['anel','anéis','anels','m'],['jornal','jornais','jornals','m'],['animal','animais','animals','m'],['nariz','narizes','narizs','m'],['luz','luzes','luzs','f'],
+  ['cor','cores','cors','f'],['limão','limões','limãos','m'],['irmão','irmãos','irmões','m'],['caminhão','caminhões','caminhãos','m'],['pastel','pastéis','pastels','m'],['tênis','tênis','tênises','m']);
+PREPOS.push(['Fui à praia ___ meus pais.','com',['contra','desde']],['Eu nasci ___ dezembro.','em',['contra','entre']],['Corri ___ o portão.','até',['com','desde']],['A casa é ___ madeira.','de',['contra','após']],
+  ['Choveu ___ a manhã.','desde',['contra','entre']],['A bola bateu ___ a parede.','contra',['entre','desde']],['A ponte fica ___ as duas margens do rio.','entre',['contra','desde']],['Ela escreve ___ lápis.','com',['contra','desde']],
+  ['Vamos ao cinema ___ o jantar.','após',['contra','entre']],['O gatinho dormiu ___ os dois travesseiros.','entre',['contra','desde']],['O copo é ___ vidro.','de',['após','contra']]);
+addBanco('cc1s4Fatos',[
+ ['A Grande Muralha foi construída na...','China',['Grécia','Itália'],'🧱','A Grande Muralha da China é enorme e foi feita para proteger o país.'],
+ ['Os romanos se divertiam vendo corridas de carrinhos puxados por...','Cavalos',['Elefantes','Cachorros'],'🐎','Nas corridas romanas, os carros eram puxados por cavalos.'],
+ ['O Coliseu, um grande estádio antigo, fica na cidade de...','Roma',['Atenas','Babilônia'],'🏟️','O Coliseu foi construído pelos romanos e ainda está lá, em Roma.'],
+ ['Os egípcios antigos escreviam em folhas feitas de uma planta chamada...','Papiro',['Bambu','Algodão'],'📜','O papiro crescia na beira do rio Nilo e virava folhas para escrever.'],
+ ['Alexandre, o Grande, foi um rei que veio da...','Macedônia, perto da Grécia',['China','América'],'👑','Alexandre era da Macedônia e conquistou muitas terras.'],
+ ['Os fenícios faziam uma tinta famosa para tecidos, da cor...','Roxa',['Verde-limão','Prateada'],'🟣','A tinta roxa dos fenícios era tão cara que só os reis usavam.'],
+ ['Depois das cheias do rio Nilo, a terra do Egito ficava...','Boa para plantar',['Cheia de neve','Dura como vidro'],'🌾','A cheia deixava uma lama boa na terra, e as plantações cresciam.'],
+ ['Os romanos chamavam o Mar Mediterrâneo de "nosso mar" porque...','O império deles ficava todo em volta dele',['Eles inventaram o mar','O mar era pequeno como um lago'],'🌊','As terras dos romanos rodeavam o Mediterrâneo.'],
+ ['Na Grécia antiga, a cidade de Esparta era famosa pelos seus...','Soldados',['Pianos','Aviões'],'🛡️','Os espartanos treinavam muito e eram soldados fortes.'],
+ ['As múmias do Egito eram corpos...','Guardados com cuidado, enrolados em faixas',['Feitos de chocolate','De pessoas de hoje'],'🧻','Os egípcios enrolavam os corpos em faixas para guardá-los por muito tempo.']],'confundiu os povos antigos');
+addBanco('poteQual',[
+ ['Você ganhou R$ 5 de presente. Qual é uma boa ideia?','Dividir entre os três potes',['Gastar tudo agora','Deixar cair no caminho'],'🎁','Dividindo, um pouco serve para hoje, um pouco para a meta e um pouco cresce.'],
+ ['Comprar pipoca no circo hoje sai de qual pote?','Gastar',['Investir','Guardar'],'🍿','Coisas para agora saem do pote Gastar.'],
+ ['Juntar para comprar patins daqui a dois meses é qual pote?','Guardar',['Gastar','Investir'],'🛼','Juntar para uma compra futura é o pote Guardar.'],
+ ['O dinheiro do pote Investir fica parado, sem mudar?','Não, ele vai crescendo com o rendimento',['Sim, ele dorme','Ele diminui sozinho'],'🌱','O investimento ganha um pouquinho a mais com o tempo.'],
+ ['Se você tirar dinheiro do pote Guardar para comprar balas, a meta...','Demora mais para chegar',['Chega mais rápido','Não muda nada'],'🍬','Tirando do Guardar, o pote fica mais vazio e a meta fica mais longe.'],
+ ['Quem cuida do pote Investir junto com você?','Um adulto da família',['Um desconhecido','Ninguém'],'👨‍👧','Investir é coisa séria: um adulto da família ajuda.'],
+ ['Você guardou R$ 3 por semana durante 3 semanas. Quanto juntou?','R$ 9',['R$ 6','R$ 33'],'🐷','3 + 3 + 3 = 9. Você juntou R$ 9.'],
+ ['Usar o pote Gastar com cuidado quer dizer...','Pensar antes de comprar',['Comprar a primeira coisa que vê','Esconder o pote'],'🤔','Pensar antes ajuda a gastar com o que vale a pena.'],
+ ['Escrever o nome em cada pote ajuda a...','Lembrar para que serve aquele dinheiro',['Deixar o dinheiro mais pesado','Fazer o dinheiro sumir'],'🏷️','Com o nome no pote, a gente lembra o objetivo de cada um.'],
+ ['Repartir um pouquinho com quem precisa é um bom jeito de usar o dinheiro?','Sim, repartir é um gesto de amor',['Não, nunca','Só se ganhar algo em troca'],'💝','Ajudar quem precisa também é usar bem o dinheiro.']],'confundiu os potes');
+GEN.precisarQuerer.P.push(['🛏️','Cama para dormir'],['🧼','Sabonete para o banho'],['🥦','Verduras no jantar'],['🎒','Mochila para levar o material da escola'],['☂️','Guarda-chuva num dia de chuva forte'],['🩹','Curativo num machucado']);
+GEN.precisarQuerer.Q.push(['🎈','Mais um balão colorido'],['🍿','Pipoca no cinema'],['🦄','Uma pelúcia gigante'],['💅','Esmalte com brilho'],['🛝','Um escorregador no quintal'],['🍭','Um pirulito gigante']);
+
+MISSOES.push(
+  {icone:'🏷️',materia:'Dinheiro',texto:'No mercado ou na farmácia, escolha um produto e procure o preço dele em duas marcas ou dois lugares. Qual é mais barato? Quanto economiza?'},
+  {icone:'🔷',materia:'Lógica',texto:'Junte botões, tampinhas ou blocos e separe em grupos: primeiro pela cor, depois pela forma, depois pelo tamanho. Peça para alguém adivinhar a sua regra!'});
+
+LUMI_CURIOSIDADES.push(
+  'A aranha não é um inseto: ela tem oito patas, e os insetos têm seis.','A joaninha come pulgões, bichinhos que estragam as plantas. Por isso os jardineiros gostam dela!',
+  'O vaga-lume acende uma luzinha no próprio corpo para conversar com outros vaga-lumes.','Não existem duas zebras com as listras iguaizinhas.',
+  'O caranguejo costuma andar de lado.','O cheiro ajuda a sentir o gosto da comida. Com o nariz entupido, a comida parece sem graça!',
+  'A barriga ronca porque o estômago e o intestino se mexem, empurrando ar e comida.','A Terra é chamada de planeta azul porque a maior parte dela é coberta de água.',
+  'As estrelas parecem piscar por causa do ar que se mexe em volta da Terra.','O girassol novinho vira a cabeça seguindo o Sol durante o dia.',
+  'No caju, a parte que comemos é o pedúnculo. A fruta de verdade é a castanha!','O Pico da Neblina, no Amazonas, é a montanha mais alta do Brasil.',
+);
+LUMI_ADIVINHAS.push(['O que é, o que é? Anda sempre com você, mas some quando fica escuro.','A sombra!'],['O que é, o que é? Tem uma perna só e roda sem parar.','O pião!']);
 MAT_LESSONS.forEach(l=>l.subject='Matemática');POR_LESSONS.forEach(l=>l.subject='Português');CIE_LESSONS.forEach(l=>l.subject='Ciências');FIN_LESSONS.forEach(l=>l.subject='Dinheiro');LOG_LESSONS.forEach(l=>l.subject='Lógica');ING_LESSONS.forEach(l=>l.subject='Inglês');HIS_LESSONS.forEach(l=>l.subject='História');GEO_LESSONS.forEach(l=>l.subject='Geografia');
 SUBJECTS[0].lessons=MAT_LESSONS;Object.assign(SUBJECTS[1],{lessons:POR_LESSONS,ready:true,ano:'2º ano'});
 Object.assign(SUBJECTS[2],{lessons:CIE_LESSONS,ready:true,ano:'2º ano'});

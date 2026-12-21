@@ -75,7 +75,7 @@ Revisão de 30/11/2026: o plano cobre todas as habilidades da BNCC do 2º ano. A
 - [x] Aumentativo e diminutivo (EF02LP11)
 - [x] Masculino e feminino, singular e plural
 - [x] Trocar e tirar sílabas para criar palavras (EF02LP02) · lote 20
-- [ ] Sílabas mais difíceis: prato, porta, blusa (EF02LP04)
+- [x] Sílabas mais difíceis: prato, porta, blusa (EF02LP04) · lote 21
 - [ ] Sons nasais: til, M e N (EF02LP05)
 - [ ] C e QU, G e GU (EF02LP03)
 - [ ] O ou U, E ou I no fim das palavras (EF02LP03)
@@ -124,7 +124,7 @@ Atividades em ESCRITA (conteudo.js): o app orienta, ela escreve no caderno e o p
 - [x] Materiais e segurança em casa (EF02CI01/03) · lote 14
 - [x] Do que são feitos os objetos: da natureza ou fabricados, e o jeito de cada material (EF02CI01) · lote 19
 - [x] O material certo para cada objeto (EF02CI02) · lote 20
-- [ ] Acidentes em casa: como prevenir (EF02CI03)
+- [x] Acidentes em casa: como prevenir (EF02CI03) · lote 21
 - [ ] Ciclo de vida de plantas e animais (EF02CI04)
 - [ ] Animais do Brasil e seus ambientes (EF02CI04)
 - [ ] Água e luz para as plantas: experimento (EF02CI05)
@@ -169,7 +169,7 @@ Atividades em ESCRITA (conteudo.js): o app orienta, ela escreve no caderno e o p
 - [x] Precisar, querer e guardar
 - [x] Os 3 potes: gastar, guardar e investir (o dinheiro que cresce) · lote 14
 - [x] De onde vem o dinheiro: trabalho e esforço · lote 19
-- [ ] Comparar preços e escolher
+- [x] Comparar preços e escolher · lote 21
 - [ ] Planejar uma compra (meta e semanas)
 
 ### Lógica e pensamento computacional
@@ -178,7 +178,7 @@ Atividades em ESCRITA (conteudo.js): o app orienta, ela escreve no caderno e o p
 - [x] Passo a passo (algoritmos do dia a dia)
 - [x] Repetição: o robô com "repita 3 vezes" · lote 14
 - [x] Reforço: repetição, passo a passo (abrir o bloco e a trilha) · lote 19
-- [ ] Classificar por cor, forma e tamanho
+- [x] Classificar por cor, forma e tamanho · lote 21
 - [ ] Se... então... (condições simples)
 
 ### Inglês
